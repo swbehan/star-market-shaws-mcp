@@ -100,9 +100,16 @@ D. Claude Code only in v1.
 
 - The user logs in to starmarket.com / shaws.com in their own Chrome, as usual. The
   project never sees or stores a password, cookie, or token.
-- The extension's content script runs on the banner's pages and performs each site call
-  with `fetch` from the page (same origin, the user's own session). If no store tab is
-  open, the extension opens one in the background.
+- The extension's content script runs on the banner's pages and performs direct site
+  calls (product details, coupons, cart) with `fetch` from the page (same origin, the
+  user's own session). Cart calls add the page's own login token (`SWY_SHOP_TOKEN` from
+  `userinfo`), which never leaves the extension.
+- Search is different (decided with author after the Phase 1 spike): the site checks a
+  `request-id` computed by its own page code, and we don't reproduce it. The extension
+  keeps one background tab of its own, loads the site's search results page there, and
+  reads the reply to the page's own search request. A few seconds per search; nothing
+  for the user to do.
+- If no store tab is open, the extension opens its own in the background.
 - The MCP server and extension connect over a WebSocket on `127.0.0.1`. The server
   accepts only connections whose `Origin` is the extension's fixed ID
   (`chrome-extension://<id>`, pinned with the manifest `key`) and that present a pairing

@@ -32,6 +32,36 @@ the MCP server never sees them.
   last three is not yet confirmed; to be found in the Phase 1 extension spike.
 - `storeId` is the user's chosen store (a number such as `9001`).
 
+## Findings from the live extension test (2026-12-05)
+
+Tested with a throwaway extension in the author's logged-in Chrome (content script,
+same-origin `fetch`).
+
+- **Account context:** `GET /bin/safeway/unified/userinfo` (same origin, cookies only)
+  returns JSON with `shopStoreId`, `customerId`, `UUID`, `shopZipcode` and
+  `SWY_SHOP_TOKEN` (a JWT), among personal fields we never read (name, email, phone,
+  addresses, club card). All of these stay inside the extension.
+- **Direct calls that work from the content script:** store lookup, product details
+  (`pdpdata`), products by ID (`products-by-bpn`), the coupon list
+  (`companiongalleryoffer`, 379 offers), and the cart.
+- **Cart calls need `Authorization: Bearer <SWY_SHOP_TOKEN>`.** Without it they return 401. With it, cart read and add return 200. (Chrome's sanitized HAR export strips
+  `Authorization`, which is why the recording didn't show it.) The page also sends
+  `x-swy-client-id`, `slotsRequired`, `Sort-Order`, `includeUnselectedItems`,
+  `allowselectivecartexperience`, `Ocp-Apim-Trace`; not needed for read/add.
+- **Cart replies return `itemId` as a number** even though requests send it as a string.
+  Compare as strings.
+- **Search cannot be called directly.** `pgmsearch` requires a 19-digit `request-id`
+  whose first 13 digits are computed by the site's own page code and checked by the
+  server (a fresh value returns `appCode 400, "Search encountered a problem ...
+OSSR0033-R"`). It isn't a timestamp and isn't stored in cookies or storage. We do not
+  reproduce it. Instead, the extension loads the site's search results page
+  (`/shop/search-results.html?q=<text>&tab=products`) in its own background tab and
+  reads the reply to the page's own `pgmsearch` request.
+- Search doesn't need the account IDs or a login token.
+- Coupon clipping headers (`x-ibm-client-id`, `x-ibm-client-secret`,
+  `x-swyconsumerdirectorypro`) were not found in storage or cookies; to be worked out
+  in Phase 3 (the site's own coupon page may have to do the clipping).
+
 ## Calls
 
 ### Store lookup by ZIP (no login needed)
