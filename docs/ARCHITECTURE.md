@@ -80,7 +80,7 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   the quantity they asked for with the one they got and say so.
 - `AddedItemsStore` keeps the product ids Claude added in `added-items.json` in the config
   folder. `update_cart_item` and `remove_from_cart` need `user_asked: true` for anything
-  else. `get_cart` drops ids that are no longer in the cart.
+  else. Every cart reply drops ids that are no longer in the cart, so an item you add back yourself counts as yours.
 - Read-only mode (`STORE_MCP_READ_ONLY=1`): every tool with `writes: true` is refused by
   `ToolRegistry` before it reaches the bridge.
 - `RequestGuard` also refuses writes to `/cart/preferences` (the cart's store and service

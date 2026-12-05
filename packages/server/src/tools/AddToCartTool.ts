@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import type { AddedItemsStore } from "../config/AddedItemsStore";
 import { productIdInput, quantityInput } from "./cartInputs";
-import { changeText, markWhoAdded, readCart } from "./cartResult";
+import { changeText, inCart, markWhoAdded, readCart } from "./cartResult";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 
@@ -21,6 +21,10 @@ export class AddToCartTool implements Tool<Input> {
   async execute(input: Input, bridge: ExtensionBridge): Promise<ToolResult> {
     const params = { productId: input.product_id, quantity: input.quantity };
     const reply = readCart(await bridge.call("cart-add", params), this.added);
+    if (!inCart(reply, input.product_id)) {
+      const text = changeText(`The store didn't add ${input.product_id}.`, reply, input.product_id);
+      return { text, data: reply };
+    }
     this.added.add(reply.banner, input.product_id);
     const cart = markWhoAdded(reply, this.added);
     const summary = `Added ${input.product_id} × ${input.quantity}.`;

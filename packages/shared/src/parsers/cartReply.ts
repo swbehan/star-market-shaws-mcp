@@ -34,17 +34,29 @@ const CartReplySchema = z.object({
 export type CartReply = z.infer<typeof CartReplySchema>;
 export type CartItem = z.infer<typeof CartItemSchema>;
 
+const RefusalSchema = z.object({ errors: z.array(z.unknown()).min(1) });
+/** Digit runs, emails, tokens and UUIDs could be account data, so such a reason is never passed on. */
+const MAY_HOLD_ACCOUNT_DATA = /\d{4,}|@|eyJ|[0-9a-f]{8}-[0-9a-f]{4}/i;
+
 function reasonOf(error: unknown): string {
   const message = (error as { message?: unknown } | null)?.message;
-  return typeof message === "string" && message.trim() ? message.slice(0, 200) : "no reason given";
+  if (typeof message !== "string" || !message.trim()) return "no reason given";
+  if (MAY_HOLD_ACCOUNT_DATA.test(message)) return "no reason given";
+  return message.slice(0, 200);
+}
+
+/** The store's refusal in a reply body, whatever else the body holds or lacks. */
+export function rejectionIn(raw: unknown): CartRejectedError | null {
+  const refusal = RefusalSchema.safeParse(raw);
+  return refusal.success ? new CartRejectedError(reasonOf(refusal.data.errors[0])) : null;
 }
 
 /** Validates the site's cart reply. A listed error is the store refusing; any other mismatch is a changed site. */
 export function readCartReply(raw: unknown, operation = "cart"): CartReply {
+  const rejection = rejectionIn(raw);
+  if (rejection) throw rejection;
   const reply = CartReplySchema.safeParse(raw);
   if (!reply.success) throw new ApiChangedError(operation);
-  const [firstError] = reply.data.errors ?? [];
-  if (firstError !== undefined) throw new CartRejectedError(reasonOf(firstError));
   return reply.data;
 }
 

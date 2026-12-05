@@ -90,6 +90,23 @@ describe("cartFromReply", () => {
     );
   });
 
+  it("passes on a refusal that comes without a cart", () => {
+    expect(() =>
+      cartFromReply({ errors: [{ message: "Item not available" }] }, "starmarket"),
+    ).toThrow(new CartRejectedError("Item not available"));
+  });
+
+  it.each([
+    "Cart not found for customer 555-000-1111",
+    "No cart for someone@example.com",
+    "Bad token eyJfake.token.value",
+  ])("never passes on a reason that may hold account data: %s", (message) => {
+    const refused = { ...reply("cart-get-empty"), errors: [{ message }] };
+    expect(() => cartFromReply(refused, "starmarket")).toThrow(
+      new CartRejectedError("no reason given"),
+    );
+  });
+
   it("says so when the store lists errors without a reason", () => {
     const refused = { ...reply("cart-get-empty"), errors: [{ code: 7 }] };
     expect(() => cartFromReply(refused, "starmarket")).toThrow(

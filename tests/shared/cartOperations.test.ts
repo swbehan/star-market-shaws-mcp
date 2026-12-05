@@ -100,6 +100,14 @@ describe("AddToCartOperation", () => {
     ).rejects.toThrow(CartRejectedError);
   });
 
+  it("passes on a refusal sent with an error status", async () => {
+    const refused = { status: 400, body: { errors: [{ message: "Item not available" }] } };
+    const runtime = new FakeRuntime([ok("cart-get-empty"), refused]);
+    await expect(
+      operation.run(ctx, { productId: "970004172", quantity: 1 }, runtime),
+    ).rejects.toThrow(new CartRejectedError("Item not available"));
+  });
+
   it.each([
     [{ productId: "970004172", quantity: 0 }],
     [{ productId: "abc", quantity: 1 }],

@@ -2,11 +2,23 @@ import { ApiChangedError, type Cart, CartSchema } from "@smsmcp/shared";
 import type { AddedItemsStore } from "../config/AddedItemsStore";
 import { formatCart } from "./formatCart";
 
-/** Checks the extension's cart reply and marks who added each line. */
+/**
+ * Checks the extension's cart reply, forgets Claude's items that are no longer in it (so an
+ * item the user later adds back counts as theirs), and marks who added each line.
+ */
 export function readCart(raw: unknown, added: AddedItemsStore): Cart {
   const reply = CartSchema.safeParse(raw);
   if (!reply.success) throw new ApiChangedError("cart");
-  return markWhoAdded(reply.data, added);
+  const cart = reply.data;
+  added.keepOnly(
+    cart.banner,
+    cart.lines.map((line) => line.productId),
+  );
+  return markWhoAdded(cart, added);
+}
+
+export function inCart(cart: Cart, productId: string): boolean {
+  return cart.lines.some((line) => line.productId === productId);
 }
 
 export function markWhoAdded(cart: Cart, added: AddedItemsStore): Cart {

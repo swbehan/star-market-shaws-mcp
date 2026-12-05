@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import type { AddedItemsStore } from "../config/AddedItemsStore";
 import { productIdInput, userAskedInput } from "./cartInputs";
-import { changeText, readCart, userItemRefusal } from "./cartResult";
+import { changeText, inCart, readCart, userItemRefusal } from "./cartResult";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 
@@ -23,7 +23,11 @@ export class RemoveFromCartTool implements Tool<Input> {
     if (refusal) return { text: refusal };
     const raw = await bridge.call("cart-remove", { productId: input.product_id });
     const cart = readCart(raw, this.added);
-    this.added.remove(cart.banner, input.product_id);
-    return { text: changeText(`Removed ${input.product_id}.`, cart, input.product_id), data: cart };
+    const stillThere = inCart(cart, input.product_id);
+    if (!stillThere) this.added.remove(cart.banner, input.product_id);
+    const summary = stillThere
+      ? `${input.product_id} is still in your cart.`
+      : `Removed ${input.product_id}.`;
+    return { text: changeText(summary, cart, input.product_id), data: cart };
   }
 }

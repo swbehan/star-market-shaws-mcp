@@ -17,10 +17,6 @@ export class GetCartTool implements Tool<Record<string, never>> {
 
   async execute(_input: Record<string, never>, bridge: ExtensionBridge): Promise<ToolResult> {
     const cart = readCart(await bridge.call("cart", {}), this.added);
-    this.added.keepOnly(
-      cart.banner,
-      cart.lines.map((line) => line.productId),
-    );
     return { text: formatCart(cart), data: cart };
   }
 }
