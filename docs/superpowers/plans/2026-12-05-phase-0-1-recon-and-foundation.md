@@ -65,10 +65,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 1: Scaffold, coding rules, and PII scrubber
 
 **Files:**
+
 - Create: `package.json`, `tsconfig.json`, `eslint.config.js`, `.prettierrc`, `vitest.config.ts`, `.gitignore`, `.github/workflows/ci.yml`, `AGENTS.md`, `scripts/scrub.ts`
 - Test: `tests/scripts/scrub.test.ts`
 
 **Interfaces:**
+
 - Produces: `scrub(value: unknown): unknown` (deep copy, PII replaced) in `scripts/scrub.ts`; CLI `npx tsx scripts/scrub.ts <in.json> <out.json>`.
 
 - [ ] **Step 1:** Scaffold. `package.json`: name `star-market-shaws-mcp`, `"type": "module"`, `"bin": {"star-market-shaws-mcp": "dist/main.js"}`, `engines.node ">=20"`, `files: ["dist"]`, scripts `build`, `test` (vitest run), `lint`, `typecheck`, `format`, `format:check`. Deps: `@modelcontextprotocol/sdk`, `zod`, `playwright-core`. Dev: `typescript`, `tsx`, `vitest`, `eslint`, `@eslint/js`, `typescript-eslint`, `prettier`, `@types/node`. tsconfig: `NodeNext`, `strict`, `outDir dist`, `rootDir src`. ESLint config sets the code rules from Global Constraints (`max-classes-per-file: 1`, `max-lines: [error, {max: 150, skipBlankLines: true, skipComments: true}]`, `max-lines-per-function: 40`, `max-depth: 3`, `complexity: 10`, `no-restricted-exports` default, plus typescript-eslint recommended). `.gitignore`: `node_modules`, `dist`, `recon/`, `*.har`, `coverage`. CI: push + PR, Node 20 and 22, `npm ci`, lint, typecheck, format:check, test, build.
@@ -82,11 +84,13 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 2: Record and document the site's internal API (with the author)
 
 **Files:**
+
 - Create: `scripts/recon.ts`, `docs/api-notes.md`, `tests/fixtures/{starmarket,shaws}/*.json`
 
 **Interfaces:**
+
 - Consumes: `scrub`.
-- Produces: `docs/api-notes.md` listing per action (store lookup by ZIP, choose store, search, product, coupons/for U, clip, cart read, cart add/update/remove) the method, URL pattern, required header and cookie *names*, params, response shape, banner differences; plus the URL patterns of checkout/order/payment/slot calls for the guard's denylist; and the name of the cookie that shows a user is logged in. Fixtures: `stores-by-zip.json`, `search-bananas.json`, `search-empty.json`, `search-weighed.json`, `product.json`, and `session-expired.json` if observable.
+- Produces: `docs/api-notes.md` listing per action (store lookup by ZIP, choose store, search, product, coupons/for U, clip, cart read, cart add/update/remove) the method, URL pattern, required header and cookie _names_, params, response shape, banner differences; plus the URL patterns of checkout/order/payment/slot calls for the guard's denylist; and the name of the cookie that shows a user is logged in. Fixtures: `stores-by-zip.json`, `search-bananas.json`, `search-empty.json`, `search-weighed.json`, `product.json`, and `session-expired.json` if observable.
 
 - [ ] **Step 1:** `scripts/recon.ts <banner>`: headed Chrome (`chromium.launch({channel: "chrome", headless: false})`), context recording HAR to `recon/<banner>-<timestamp>.har` (gitignored) with `urlFilter` on the banner's domains; prints instructions; exits when the window closes.
 - [ ] **Step 2:** Heavy-job check. With the author on Star Market: log in; search "bananas", a nonsense word, and "ground beef"; open a product; store lookup by ZIP; view coupons; clip one coupon; add one item, change quantity, remove it; open (not submit) the cart page. Shorter pass on Shaw's. The author never clicks "Place order".
@@ -107,10 +111,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 4: Errors, config, and banners
 
 **Files:**
+
 - Create: `src/errors/*.ts`, `src/config/{ConfigPaths,Config,ConfigStore}.ts`, `src/banners/{Banner,AlbertsonsBanner,StarMarketBanner,ShawsBanner,BannerRegistry}.ts`
 - Test: `tests/errors/errors.test.ts`, `tests/config/ConfigStore.test.ts`, `tests/banners/BannerRegistry.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `abstract class StoreMcpError extends Error { abstract userMessage(banner: Banner): string }`. Subclasses and their exact `userMessage` text (`{name}` = `banner.displayName`):
     - `NotLoggedInError`, `SessionExpiredError` → "You're not logged in to {name} (or your session expired). Ask the user to run `npx star-market-shaws-mcp login` in a terminal."
@@ -133,10 +139,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 5: Session storage and browser login
 
 **Files:**
+
 - Create: `src/session/{Session,SessionStore,BrowserLogin}.ts`
 - Test: `tests/session/SessionStore.test.ts`, `tests/fakes/InMemorySessionStore.ts`
 
 **Interfaces:**
+
 - Consumes: `ConfigPaths`, `Banner`.
 - Produces:
   - `type Cookie = { name: string; value: string; domain: string; path: string; expires: number }`; `type Session = { bannerId: BannerId; cookies: Cookie[]; savedAt: string }`
@@ -151,10 +159,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 6: Endpoints, request guard, and store client
 
 **Files:**
+
 - Create: `src/endpoints/{EndpointKind,Endpoint}.ts`, `src/http/{RateLimiter,RequestGuard,StoreClient}.ts`
 - Test: `tests/http/RequestGuard.test.ts`, `tests/http/StoreClient.test.ts`, `tests/fakes/FakeFetch.ts`
 
 **Interfaces:**
+
 - Consumes: errors, `Banner`, `SessionRepository`.
 - Produces:
   - `type EndpointKind = "stores" | "search" | "product" | "coupons" | "clip" | "cart-read" | "cart-write"`; `isWrite(kind: EndpointKind): boolean` (`clip`, `cart-write`).
@@ -171,10 +181,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 7: Store lookup endpoint
 
 **Files:**
+
 - Create: `src/domain/Store.ts`, `src/endpoints/StoresEndpoint.ts`
 - Test: `tests/endpoints/StoresEndpoint.test.ts`
 
 **Interfaces:**
+
 - Produces: `type Store = { id: string; name: string; address: string; city: string; distanceMiles: number | null }`; `class StoresEndpoint extends Endpoint<{ zip: string }, Store[]>` (kind `stores`, URL/schema from api-notes).
 
 - [ ] **Step 1: Failing tests:** fixture → `Store[]`; empty response → `[]`; `buildRequest` builds the recorded URL for each banner.
@@ -184,10 +196,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 8: Search and product endpoints
 
 **Files:**
+
 - Create: `src/domain/Product.ts`, `src/endpoints/{SearchEndpoint,ProductEndpoint}.ts`
 - Test: `tests/endpoints/SearchEndpoint.test.ts`, `tests/endpoints/ProductEndpoint.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `type Product = { id: string; name: string; size: string | null; regularPrice: number | null; memberPrice: number | null; unitPrice: { amount: number; unit: string } | null; soldByWeight: boolean; inStock: boolean | null; dealIds: string[] }`
   - `class SearchEndpoint extends Endpoint<{ storeId: string; query: string; limit: number }, Product[]>` (kind `search`)
@@ -200,10 +214,12 @@ tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  
 ### Task 9: Tools, MCP adapter, CLI, and docs
 
 **Files:**
+
 - Create: `src/tools/*.ts`, `src/mcp/McpServerAdapter.ts`, `src/cli/*.ts`, `src/main.ts`, `README.md`, `docs/{ARCHITECTURE,ADDING-A-TOOL,ADDING-A-STORE,PRIVACY,CONTRIBUTING}.md`
 - Test: `tests/tools/*.test.ts`, `tests/tools/ToolRegistry.test.ts`, `tests/cli/CommandRouter.test.ts`
 
 **Interfaces:**
+
 - Consumes: everything above.
 - Produces:
   - `type ToolResult = { text: string; data?: unknown }`

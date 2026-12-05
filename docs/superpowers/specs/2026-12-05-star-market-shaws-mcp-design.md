@@ -85,6 +85,7 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
 ## Decided design
 
 ### Login and session
+
 - Stores what the browser itself keeps to stay logged in (including a refresh token if
   the site uses one), nothing more; the README states this.
 - `npx star-market-shaws-mcp login` (terminal command) opens a visible browser window
@@ -99,6 +100,7 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
 - `logout` command deletes the session file.
 
 ### Cart behavior (decided with author)
+
 - Claude proposes first: the `plan_my_order` prompt makes Claude show the proposed cart
   and cost breakdown and wait for the user's yes before calling `add_to_cart` or
   `clip_coupons`.
@@ -110,6 +112,7 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
   the cart or being added in the same call.
 
 ### Trust features for people who don't know the author
+
 - Read-only mode (`STORE_MCP_READ_ONLY=1`): search, deals and cart viewing work; every
   write (cart changes, clipping) is refused. Lets cautious users try it first.
 - No telemetry, no network calls except to the chosen store's own domains (enforced by
@@ -121,6 +124,7 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
 - Small, readable codebase: the guard and the tool list are easy to audit.
 
 ### Store and banner
+
 - Config (env var or config file written by a `setup` command): banner
   (`starmarket` | `shaws`) and store ID. A `find_stores` tool searches by ZIP code so the
   user can pick a store without giving an address.
@@ -128,6 +132,7 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
 Store choice is local config when the site allows it.
 
 ### MCP tools (v1)
+
 - `login_status`
 - `find_stores(zip)`, `set_store(store_id)`
 - `search_products(query, limit?)` → name, product ID, size, regular price, member
@@ -138,21 +143,24 @@ Store choice is local config when the site allows it.
 - `clip_coupons(coupon_ids)` → only for coupons tied to products being added; paced
   (about one request per second)
 - `get_cart`, `add_to_cart(product_id, quantity)`, `update_cart_item(product_id,
-  quantity)`, `remove_from_cart(product_id)`
+quantity)`, `remove_from_cart(product_id)`
 - No checkout, slot, payment, or order tools.
 
 ### MCP prompt
+
 - `plan_my_order`: arguments for the list or meal, how long it must last, household
   size, optional budget. Encodes the planning steps listed in Goals, including
   "always clip matching coupons" and ending with the cost breakdown.
 
 ### Safety guard
+
 - Every outgoing request passes through one HTTP client with an allowlist of endpoint
   patterns (search, product, store, coupon, cart). Anything else, and specifically any
   checkout/order/payment path, is refused with an error. Covered by tests.
 - Simple client-side rate limit for all calls.
 
 ### Tech
+
 - TypeScript, official MCP TypeScript SDK, Playwright (login only; prefer the user's
   installed Chrome channel to avoid a large browser download when possible), Vitest.
 - Published to npm; Claude Code install is one `claude mcp add` line in the README.
@@ -179,7 +187,7 @@ clear boundaries. Extension must mean adding a file, not editing a large one.
   checkout-path endpoint can be registered.
 - Classes only where something varies; small helpers stay plain functions.
 - Comments: brief TSDoc on public interfaces (contract and why); no narrating comments.
-- Enforced by ESLint in CI: `max-classes-per-file: 1`, `max-lines` 150, 
+- Enforced by ESLint in CI: `max-classes-per-file: 1`, `max-lines` 150,
   `max-lines-per-function` 40, `max-depth` 3, `complexity` 10, no default exports.
 - Docs modeled on the author's Stewart project: `README.md` (quickstart, can/can't,
   privacy), `AGENTS.md` (these rules), `docs/ARCHITECTURE.md`, `docs/ADDING-A-TOOL.md`,
