@@ -1869,8 +1869,8 @@
       },
       {
         "code": "SR-1010",
-        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/<redacted>,02138",
-        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/<redacted>,02138",
+        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/<redacted>",
+        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/<redacted>",
         "statusCode": 500
       }
     ]
