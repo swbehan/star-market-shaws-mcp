@@ -9,6 +9,9 @@ Everything a tool returns, and nothing else:
 - Products: id, UPC, name, size, price, regular price, sale flag and text, sale end date,
   unit price, sold-by-weight and average weight, stock, aisle, purchase limit, linked
   coupon ids.
+- Cart: for each line the product id, UPC, name, quantity, price, regular price, line
+  total, sold-by-weight and estimated weight, whether it's available, and whether Claude
+  or you added it; plus the store's totals (regular, savings, estimated, with fees).
 - Connection status: whether the extension is connected, which site (Star Market or
   Shaw's), your store's public town name, and whether you're logged in.
 - Error messages, which never include account data.
@@ -19,8 +22,9 @@ through it.
 
 ## What stays in Chrome
 
-To make requests, the extension reads four values from the store site's own account
-endpoint: your store id, customer id, ZIP code and session token. They are kept in
+To make requests, the extension reads five values from the store site's own account
+endpoint: your store id, customer id, ZIP code, delivery/pickup choice and session
+token. They are kept in
 memory in the store tab, used only in requests to the store's own website, and never
 sent to the server. The extension doesn't read your name, email, phone, address or
 loyalty card number.
@@ -29,8 +33,11 @@ loyalty card number.
 
 - Your password. You log in on the store's site yourself.
 - Your home address or ZIP code. The store you already chose on your account is used.
-- Nothing is written to disk by the server. No logs with personal data, no telemetry, no
-  analytics. The only network traffic is between your browser and the store's website,
+- The server writes one file: `~/.config/star-market-shaws-mcp/added-items.json` (or
+  under `$XDG_CONFIG_HOME`), readable only by you. It lists the product ids Claude added
+  to each store's cart, like `{"starmarket":["970004172"]}`, so Claude can tell its items
+  from yours. Nothing else. Delete it any time; Claude then treats every item as yours.
+- No logs with personal data, no telemetry, no analytics. The only network traffic is between your browser and the store's website,
   plus the local `127.0.0.1` connection between the extension and the server.
 
 ## Extension permissions

@@ -25,12 +25,16 @@ scope, and `RequestGuard` will refuse it anyway.
     Account values from `ctx` may go into the request; they must never go into the reply.
   - `parse(body, params)`: validate the reply with zod, throw `ApiChangedError(this.name)`
     when it doesn't match, and return only what the tool needs.
-- Test it against the fixture with `FakeRuntime` (`tests/shared/`).
+    For a change to one cart line, extend `CartLineOperation` instead: it reads the cart,
+    finds the line, and calls your `write(ctx, params, line)`.
+- Test it against the fixture with `FakeRuntime` (`tests/shared/`). Give it a list of
+  replies for operations that make more than one call.
 - Register it in `packages/extension/src/content/entry.ts` (`OperationRegistry`).
 
 ## 3. Add the tool (`packages/server/src/tools/`)
 
-- Create `<Name>Tool.ts` implementing `Tool`: `name` (snake_case), a `description`
+- Create `<Name>Tool.ts` implementing `Tool`: `name` (snake_case), `writes` (true if it
+  changes anything in the user's account; read-only mode refuses those), a `description`
   written for Claude, an `input` zod object (with `.describe()` on each field), and
   `execute(input, bridge)`.
 - Validate the extension's reply again with a strict schema from `shared/src/domain`.

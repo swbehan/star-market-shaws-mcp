@@ -1,7 +1,7 @@
 # star-market-shaws-mcp
 
 Let Claude help with your Star Market or Shaw's grocery order. Claude can search your
-store, compare prices and unit prices, and (in later versions) fill your online cart and
+store, compare prices and unit prices, fill your online cart, and (in a later version)
 clip the coupons that match it. **It never checks out.** You review the cart and place the
 order yourself, or use it as a shopping list.
 
@@ -15,17 +15,36 @@ Not affiliated with Albertsons, Star Market or Shaw's. See [Terms and risk](#ter
 | Show price, sale price, unit price, size, stock | Touch payment                                          |
 | Look up one product's details                   | See your password (you log in on the store's own site) |
 | Check that it's connected and you're logged in  | Send anything anywhere except the store's own website  |
+| Read your cart and add, change or remove items  | Change your store or delivery/pickup choice            |
 
-Coming next: read and fill your cart (Phase 2), coupons, "for U" deals and an order
-planner with a cost breakdown (Phase 3).
+Claude leaves items you added yourself alone unless you ask it to change them.
+
+Coming next: coupons, "for U" deals and an order planner with a cost breakdown (Phase 3).
 
 ### Tools
 
-| Tool                | What it does                                               |
-| ------------------- | ---------------------------------------------------------- |
-| `connection_status` | Is the extension connected, which store, are you logged in |
-| `search_products`   | Search your store (`query`, optional `limit` 1–30)         |
-| `get_product`       | Details for one product by the id from a search            |
+| Tool                | What it does                                                 |
+| ------------------- | ------------------------------------------------------------ |
+| `connection_status` | Is the extension connected, which store, are you logged in   |
+| `search_products`   | Search your store (`query`, optional `limit` 1–30)           |
+| `get_product`       | Details for one product by the id from a search              |
+| `get_cart`          | Your whole cart, who added each item, and the store's totals |
+| `add_to_cart`       | Add a product that isn't in the cart yet (`quantity` 1–99)   |
+| `update_cart_item`  | Set a cart item's quantity                                   |
+| `remove_from_cart`  | Remove a cart item                                           |
+
+For items sold by weight, the quantity counts pieces; the cart shows the estimated weight.
+
+### Read-only mode
+
+To try it without letting Claude change your cart, add the server with
+`STORE_MCP_READ_ONLY=1`:
+
+```sh
+claude mcp add star-market -e STORE_MCP_READ_ONLY=1 -- node "$PWD/packages/server/dist/main.js"
+```
+
+Search, product details and `get_cart` work; the three cart-changing tools refuse.
 
 ## How it works
 
@@ -72,8 +91,8 @@ and reads the results the page loads. It reuses that tab.
 
 ## Privacy
 
-Only product and price information goes to Claude: names, prices, sizes, stock, coupon
-counts, and your store's public name and town. Your name, email, address, ZIP code,
+Only product, price and cart information goes to Claude: names, prices, sizes, stock,
+coupon counts, cart lines and totals, and your store's public name and town. Your name, email, address, ZIP code,
 customer IDs and login token stay inside the extension. Details:
 [docs/PRIVACY.md](docs/PRIVACY.md).
 
