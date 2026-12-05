@@ -11,7 +11,7 @@
     "url": "git+https://github.com/swbehan/star-market-shaws-mcp.git"
   },
   "scripts": {
-    "build": "npm run build -w packages/server && npm run build -w packages/extension",
+    "build": "npm run build -w packages/extension && npm run build -w packages/server",
     "test": "vitest run",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

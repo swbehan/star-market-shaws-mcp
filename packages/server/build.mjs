@@ -1,3 +1,4 @@
+import { cp } from "node:fs/promises";
 import { build } from "esbuild";
 
 await build({
@@ -12,3 +13,5 @@ await build({
   banner: { js: "#!/usr/bin/env node" },
   sourcemap: true,
 });
+
+await cp("../extension/dist", "dist/extension", { recursive: true });

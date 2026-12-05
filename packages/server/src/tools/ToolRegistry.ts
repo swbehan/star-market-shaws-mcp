@@ -1,0 +1,29 @@
+import { InvalidInputError, StoreMcpError } from "@smsmcp/shared";
+import type { ExtensionBridge } from "../bridge/ExtensionBridge";
+import type { Tool } from "./Tool";
+import type { ToolResult } from "./ToolResult";
+
+/** Used in error messages, since the server can't know which of the two sites the browser uses. */
+export const STORE_NAME = "Star Market/Shaw's";
+
+export class ToolRegistry {
+  constructor(private readonly tools: readonly Tool[]) {}
+
+  list(): readonly Tool[] {
+    return this.tools;
+  }
+
+  async run(name: string, rawInput: unknown, bridge: ExtensionBridge): Promise<ToolResult> {
+    try {
+      const tool = this.tools.find((candidate) => candidate.name === name);
+      if (!tool) throw new InvalidInputError(`unknown tool "${name}"`);
+      const input = tool.input.safeParse(rawInput ?? {});
+      if (!input.success)
+        throw new InvalidInputError(input.error.issues[0]?.message ?? "bad input");
+      return await tool.execute(input.data, bridge);
+    } catch (error) {
+      if (error instanceof StoreMcpError) return { text: error.userMessage(STORE_NAME) };
+      return { text: "Unexpected error." };
+    }
+  }
+}
