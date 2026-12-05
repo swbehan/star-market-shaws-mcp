@@ -16,7 +16,7 @@ Rules for anyone changing code here, human or agent.
   pickup or delivery slot, or touch payment. `RequestGuard` refuses those paths even
   if someone registers them; don't weaken it.
 - **Never take a password.** No tool argument, CLI flag, or env var accepts
-  credentials. People log in in their own browser with the `login` command.
+  credentials. People log in on the store's own site, in their own Chrome.
 - **Never contact anything but the store.** Requests go only to the selected
   store's own hosts, through `StoreClient`. No telemetry, no analytics, no other
   services.

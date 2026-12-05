@@ -61,10 +61,13 @@ story must be clear enough that people trust it.
   internal JSON calls starmarket.com / shaws.com make from the browser. These can change
   without notice and automation likely conflicts with the sites' terms; the README says
   so plainly, along with "not affiliated with Albertsons."
-- Local stdio MCP server only (Claude Code). Runs on the user's machine; nothing is sent
-  anywhere except the store's own site.
-- Author's laptop is memory-constrained and often runs other heavy jobs; the server
-  should be light at rest (no browser running except during login).
+- Local stdio MCP server only (Claude Code), plus a Chrome extension in the user's own
+  browser. Nothing is sent anywhere except the store's own site.
+- **The sites sit behind Imperva bot protection** (found in Phase 0, 2026-12-05): a
+  script-controlled Chrome was blocked with "Error 15" during sign-in. We do not evade
+  bot protection (no stealth plugins, spoofed fingerprints, or copied cookies replayed
+  from Node). All site calls are made from the user's real, logged-in browser.
+- Author's laptop is memory-constrained; nothing heavy runs at rest.
 
 ## Approaches considered
 
@@ -79,25 +82,38 @@ story must be clear enough that people trust it.
   logged-in store session on someone's server; conflicts with the privacy goal and costs
   money to run. Deferred until a frontend app exists.
 
-Picked A, for Claude Code only in v1. If a specific action (e.g. clip or add-to-cart)
-turns out to be blocked over plain HTTP, fall back to the browser for that action only.
+- **D. Chrome extension bridge (chosen after Phase 0).** A Manifest V3 extension in the
+  user's normal Chrome makes the site's own data calls from inside a starmarket.com /
+  shaws.com tab, with the user's normal login. The MCP server talks to it over a local
+  connection. Keeps A's speed and code-enforced guarantees without automating a browser.
+  Trade-off: users install an extension; Albertsons could still object under its terms.
+- **E. Claude in Chrome plus a planning skill.** Almost no code, but slow and "never buy"
+  would be an instruction, not a code-enforced block. Not chosen; mentioned in the README
+  as an alternative.
+
+A was picked first, then blocked by Imperva at sign-in during Phase 0. The author chose
+D. Claude Code only in v1.
 
 ## Decided design
 
-### Login and session
+### Browser bridge and login
 
-- Stores what the browser itself keeps to stay logged in (including a refresh token if
-  the site uses one), nothing more; the README states this.
-- `npx star-market-shaws-mcp login` (terminal command) opens a visible browser window
-  on the chosen store's sign-in page. The user logs in normally (including any 2FA). The
-  tool saves only the session cookies/tokens it needs to a local file, then closes the
-  browser.
-- Session file lives in the user's config dir (e.g. `~/.config/star-market-shaws-mcp/`),
-  file mode 600, never logged.
-- A `login_status` MCP tool reports whether the session is valid; when it isn't, the
-  tool's message tells Claude to ask the user to run the login command. The server never
-  accepts credentials as tool arguments.
-- `logout` command deletes the session file.
+- The user logs in to starmarket.com / shaws.com in their own Chrome, as usual. The
+  project never sees or stores a password, cookie, or token.
+- The extension's content script runs on the banner's pages and performs each site call
+  with `fetch` from the page (same origin, the user's own session). If no store tab is
+  open, the extension opens one in the background.
+- The MCP server and extension connect over a WebSocket on `127.0.0.1`. The server
+  accepts only connections whose `Origin` is the extension's fixed ID
+  (`chrome-extension://<id>`, pinned with the manifest `key`) and that present a pairing
+  token. (Builder may use Chrome native messaging instead if it proves simpler; the
+  security bar is the same: only our extension can connect.)
+- The pairing token is created on first run, stored in the config dir (mode 600), and
+  pasted once into the extension's popup by the user. (Builder's call; recheck with the
+  author if a smoother pairing appears.)
+- A `connection_status` MCP tool reports: extension connected or not, store tab found,
+  logged in or not, banner. Its messages tell Claude what the user should do (install or
+  pair the extension, open the site, log in).
 
 ### Cart behavior (decided with author)
 
@@ -107,7 +123,7 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
 - Claude can read the whole cart, including items the user added, to avoid duplicates
   and include them in the breakdown. It changes or removes items it did not add only
   when the user asks. The server records which product IDs it added (local file, next
-  to the session) so tools and the breakdown can tell the two apart.
+  to the config) so tools and the breakdown can tell the two apart.
 - `clip_coupons` is enforced in code: it refuses coupon IDs not linked to a product in
   the cart or being added in the same call.
 
@@ -117,8 +133,8 @@ turns out to be blocked over plain HTTP, fall back to the browser for that actio
   write (cart changes, clipping) is refused. Lets cautious users try it first.
 - No telemetry, no network calls except to the chosen store's own domains (enforced by
   the guarded HTTP client's host allowlist).
-- README "What this can and can't do" section near the top, plus where the session file
-  lives and how to delete it (`logout`).
+- README "What this can and can't do" section near the top, plus exactly what the
+  extension can access (only the two store sites) and what the config dir holds.
 - npm releases published from GitHub Actions with provenance, so the published package
   is traceably built from the public source.
 - Small, readable codebase: the guard and the tool list are easy to audit.
@@ -133,7 +149,7 @@ Store choice is local config when the site allows it.
 
 ### MCP tools (v1)
 
-- `login_status`
+- `connection_status`
 - `find_stores(zip)`, `set_store(store_id)`
 - `search_products(query, limit?)` → name, product ID, size, regular price, member
   price, unit price, in stock, any attached deal/coupon IDs
@@ -154,19 +170,22 @@ quantity)`, `remove_from_cart(product_id)`
 
 ### Safety guard
 
-- Every outgoing request passes through one HTTP client with an allowlist of endpoint
-  patterns (search, product, store, coupon, cart). Anything else, and specifically any
-  checkout/order/payment path, is refused with an error. Covered by tests.
-- Simple client-side rate limit for all calls.
+- Endpoints are defined once in shared code used by both the server and the extension.
+  Both sides check every call against the registered endpoints and the banner's hosts,
+  and both refuse any checkout/order/payment/slot path. The extension's manifest grants
+  host access only to the store sites. Covered by tests on both sides.
+- Simple rate limit for all calls (in the extension, since it makes them).
 
 ### Tech
 
-- TypeScript, official MCP TypeScript SDK, Playwright (login only; prefer the user's
-  installed Chrome channel to avoid a large browser download when possible), Vitest.
+- TypeScript throughout, npm workspaces: `packages/shared` (banners, endpoints, guard,
+  errors, schemas), `packages/server` (MCP server, tools, bridge, CLI), `packages/extension`
+  (MV3 extension). Official MCP TypeScript SDK, zod, `ws`, Vitest. No Playwright.
+- v1 extension install: "Load unpacked" from a folder the CLI prints
+  (`npx star-market-shaws-mcp extension`). Chrome Web Store listing is a later phase.
 - Published to npm; Claude Code install is one `claude mcp add` line in the README.
-- Tests run against recorded responses (fixtures) scrubbed of personal data; no test
-  hits the live site in CI. A separate opt-in script exercises the live site.
-- GitHub Actions: lint, typecheck, tests.
+- Tests run against recorded, scrubbed responses; no test hits the live site in CI.
+- GitHub Actions: lint, typecheck, format, tests, build.
 
 ## Code structure and conventions (decided with author)
 
@@ -177,7 +196,7 @@ clear boundaries. Extension must mean adding a file, not editing a large one.
   interface and its implementations: `banners/` (Banner, AlbertsonsBanner, StarMarketBanner,
   ShawsBanner), `tools/` (Tool, ToolRegistry, one class per MCP tool), `endpoints/`
   (Endpoint base: request, response schema, parsing; one class per site call), `http/`
-  (StoreClient, RequestGuard, RateLimiter), `session/` (SessionStore, BrowserLogin),
+  (StoreClient, RequestGuard, RateLimiter), `bridge/` (BridgeServer, BridgeClient, message types),
   `errors/` (StoreMcpError base with `userMessage()`, one subclass per error), `cli/`
   (Command interface, one class per command), `config/` (ConfigStore).
 - Dependencies are passed in through constructors; no module-level singletons.
@@ -196,17 +215,14 @@ clear boundaries. Extension must mean adding a file, not editing a large one.
 
 ## Phases (each ends with a check-in with the author)
 
-0. **Recon.** Done once by the author on their own Star Market and Shaw's accounts
-   (approved: may add/remove a test item and clip one coupon); end users never do this.
-   Go/no-go: if plain HTTP is blocked broadly (not just one action), stop and decide
-   with the author (keep a browser running, or switch to approach B). If changing
-   store turns out to write to the account or reprice/clear the cart, raise it here.
-   Log in to starmarket.com and shaws.com in a browser, record the internal
-   calls for store lookup, search, product, coupons, clip, and cart. Write findings to
-   `docs/api-notes.md` (no personal data). Confirm Star Market and Shaw's share them.
-1. **Foundation.** Project scaffold, login/logout commands, session storage, store
-   config, guarded HTTP client, `login_status`, `find_stores`, `set_store`,
-   `search_products`, `get_product`. Read-only.
+0. **Recon.** Done once by the author in their normal Chrome with DevTools' network
+   recorder (after logging in, so sign-in is never captured), on Star Market then
+   Shaw's. Write findings to `docs/api-notes.md` (no personal data) and keep scrubbed
+   fixtures. Confirm the banners share endpoints and whether choosing a store writes to
+   the account or reprices/clears the cart.
+1. **Foundation.** Workspaces scaffold, shared banners/endpoints/guard, extension that
+   connects and runs a read-only call in the store tab, server bridge, `connection_status`,
+   `find_stores`, `set_store`, `search_products`, `get_product`. Read-only.
 2. **Cart.** Cart tools; checkout guard tests.
 3. **Savings.** Coupon tools, pacing, `plan_my_order` prompt, cost breakdown.
 4. **Release.** README (install, privacy, ToS caveat, not-affiliated note), CI,
