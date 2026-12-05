@@ -1,0 +1,543 @@
+{
+  "response": {
+    "multiCartSummary": {
+      "originalTransactionTotal": 412.5,
+      "transactionTotal": 282.88,
+      "finalTransactionTotal": 282.88,
+      "totalEstimatedSavings": 129.62,
+      "totalAvailableCarts": 1,
+      "totalAvailableItems": 2,
+      "totalAvailableQuantity": 100,
+      "totalPackageQty": 0
+    },
+    "carts": [
+      {
+        "_id": "000000000000000000000001",
+        "cartId": 100000001,
+        "storeId": 9001,
+        "banner": "starmarket",
+        "status": "Active",
+        "cartSource": "ABS",
+        "serviceType": "Delivery",
+        "deliveryType": "Attended",
+        "customerId": "<redacted>",
+        "orderId": 0,
+        "isAvailable": true,
+        "createDate": "2026-11-26T03:37:44.344Z",
+        "updateDate": "2026-12-05T19:03:04.046Z",
+        "cartCategory": "1P",
+        "isMFC": false,
+        "timeZoneId": "America/New_York",
+        "isWYSIWYGEnabled": true,
+        "isRolloutWYSIWYGEnabled": true,
+        "isItemAvailablityEnabled": true,
+        "isPricingDown": false,
+        "isSubstitutions2Enabled": true,
+        "isMTOOrder": true,
+        "mtoMaxPrepTime": 15,
+        "isSNAP2Eligible": false,
+        "memberId": "<redacted>",
+        "isSCPEnabled": true,
+        "zipCode": "<redacted>",
+        "isSnapUser": false,
+        "isLbVsEachEnabled": true,
+        "uuid": "<redacted>",
+        "isOrderMinimumWaiverEnabled": true,
+        "summary": {
+          "itemCount": 2,
+          "totalItemQuantity": 100,
+          "totalBasePrice": 412.5,
+          "totalEstimatedPrice": 358,
+          "estimatedClubCardSavings": 54.5,
+          "qualifyingDollarValue": 0,
+          "qualifyingDollarValueWYSIWYG": 0,
+          "minCartThresholdValue": 30,
+          "hasRestrictedItems": false,
+          "transactionTotal": 282.88,
+          "totalCardSavings": 129.62,
+          "cardSavings": [
+            {
+              "savingsCategoryName": "Club Card Savings",
+              "savingsAmount": 54.5
+            },
+            {
+              "savingsCategoryName": "Just for U Savings",
+              "savingsAmount": 39.92
+            }
+          ],
+          "txnLevelSavings": [
+            {
+              "offerId": "85350299",
+              "externalOfferId": "85350299-D",
+              "calculateUsage": false,
+              "categoryId": 76,
+              "categoryName": "010-Basket Savings",
+              "source": "OMS Digital",
+              "programCode": "SC",
+              "startDate": 1796342400000,
+              "endDate": 1796515200000,
+              "discountAmount": 25,
+              "discountQty": 1,
+              "discountType": "Fixed Amount Off",
+              "description": "",
+              "discountMessage": "$25 Off Basket",
+              "discountLevel": "Basket Level",
+              "netPromotionAmount": 298.35,
+              "points": [],
+              "clipIds": [
+                "Once Per Offer",
+                "1000000000001"
+              ]
+            },
+            {
+              "offerId": "46150905",
+              "externalOfferId": "46150905-D",
+              "calculateUsage": false,
+              "categoryId": 76,
+              "categoryName": "010-Basket Savings",
+              "source": "OMS Digital",
+              "programCode": "SPD",
+              "startDate": 1796083200000,
+              "endDate": 1798675200000,
+              "discountAmount": 14.92,
+              "discountQty": 1,
+              "discountType": "Percent Off",
+              "description": "",
+              "discountMessage": "5% Off Basket",
+              "discountLevel": "Basket Level",
+              "netPromotionAmount": 283.43,
+              "points": [],
+              "clipIds": [
+                "Once Per Transaction",
+                "1000000000001"
+              ]
+            },
+            {
+              "offerId": "44646442",
+              "externalOfferId": "44646442-ND",
+              "calculateUsage": false,
+              "categoryId": 18,
+              "categoryName": "018-Fuel",
+              "source": "OMS Non-Digital",
+              "programCode": "SC",
+              "startDate": 1711929600000,
+              "endDate": 1924905600000,
+              "discountQty": 1,
+              "description": "44646442",
+              "points": [
+                {
+                  "programName": "Monthly Dollar Points Group",
+                  "earn": 0,
+                  "burn": 0
+                }
+              ],
+              "clipIds": [
+                "No Limit"
+              ]
+            }
+          ],
+          "serviceFee": 3.95,
+          "totalPackageQty": 0,
+          "grEligibleAmount": 282.88,
+          "qualifyingShippingDollarValue": 0,
+          "nonrestrictedItemTotal": 282.88,
+          "originalTransactionBalace": 412.5,
+          "finalTransactionTotal": 282.88,
+          "savingsOnServiceFee": 0
+        },
+        "cartItemsList": [
+          {
+            "entryId": 2,
+            "itemId": 104100028,
+            "upc": "0002113046655",
+            "name": "Signature SELECT Peanut Butter Chunky - 28 Oz",
+            "price": 3.49,
+            "basePrice": 3.99,
+            "basePricePer": 2.28,
+            "unitPrice": 3.49,
+            "qty": 99,
+            "selectedWeight": 99,
+            "totalPrice": 345.51,
+            "totalBasePrice": 395.01,
+            "substitutionPreference": "Same Brand Diff Size",
+            "substitutionPreferenceV2": "Best Available",
+            "comments": "",
+            "promoDescription": "Safeway Club Price: SIGNATURE SALE $3.49 SAVE up to: $0.5",
+            "promoEndDate": 1799366340000,
+            "restrictedValue": "None",
+            "unitOfMeasure": "OZ",
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "promoType": "P",
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/104100028",
+            "promoText": " SIGNATURE SALE $3.49 SAVE up to: $0.5",
+            "triggerQuantity": 1,
+            "aisleId": "1_20_1_6",
+            "aisleName": "Jam,Spreads & Condiments",
+            "departmentName": "Condiments, Spice & Bake",
+            "displayType": "-1",
+            "sellByWeight": "I",
+            "averageWeight": 0,
+            "isAvailable": true,
+            "isFound": true,
+            "createDate": "2026-12-05T18:45:03.398Z",
+            "updateDate": "2026-12-05T19:03:04.046Z",
+            "maxPurchaseQty": 99,
+            "snapEligible": true,
+            "linkPluNumber": "248500435549",
+            "promoStartDate": 1793232001000,
+            "itemPluNumber": "0",
+            "departmentId": 302,
+            "discountAllowed": true,
+            "pointsApplyItem": true,
+            "wic": false,
+            "netPromotionAmount": 272.49,
+            "netPromotionAmountPer": 2.75,
+            "epeUnitPrice": 3.49,
+            "quantityType": "EA",
+            "quantityValue": 99,
+            "savings": [
+              {
+                "offerId": "85350299",
+                "externalOfferId": "85350299-D",
+                "categoryId": 76,
+                "source": "OMS Digital",
+                "programCode": "SC",
+                "startDate": 1796342400000,
+                "endDate": 1796515200000,
+                "discountAmount": 24.03,
+                "discountQty": 1,
+                "discountType": "Fixed Amount Off",
+                "description": "",
+                "discountMessage": "$25 Off Basket",
+                "discountLevel": "Basket Level",
+                "netPromotionAmount": 286.83,
+                "categoryName": "010-Basket Savings",
+                "hasSavingsJ4Uoffer": false,
+                "isClippable": false,
+                "isDisplayable": false,
+                "clipIds": []
+              },
+              {
+                "offerId": "46150905",
+                "externalOfferId": "46150905-D",
+                "categoryId": 76,
+                "source": "OMS Digital",
+                "programCode": "SPD",
+                "startDate": 1796083200000,
+                "endDate": 1798675200000,
+                "discountAmount": 14.34,
+                "discountQty": 1,
+                "discountType": "Percent Off",
+                "description": "",
+                "discountMessage": "5% Off Basket",
+                "discountLevel": "Basket Level",
+                "netPromotionAmount": 272.49,
+                "categoryName": "010-Basket Savings",
+                "hasSavingsJ4Uoffer": false,
+                "isClippable": false,
+                "isDisplayable": false,
+                "clipIds": []
+              }
+            ],
+            "extendedPrice": 345.51,
+            "shelfId": "1_20_1_6",
+            "shelfName": "Peanut Butter & Spreads",
+            "itemPackageQty": "1",
+            "itemSizeQty": "28.0",
+            "pricePer": 1.99,
+            "clubCardSaving": 49.5,
+            "isOOS": false,
+            "hasJ4uOffers": false,
+            "preparationTime": 0,
+            "smicCode": "0410010101",
+            "minWeight": 0,
+            "maxWeight": 0,
+            "incrementWeight": 0,
+            "alcoholVolumePct": 0,
+            "salesUnitNbr": 0,
+            "isPrepListRequired": false,
+            "isArProduct": true,
+            "snsSub": {
+              "isSnsSub": false
+            },
+            "containsAlcohol": false,
+            "isProductTrackingDisabled": false,
+            "isFreshPrep": false,
+            "multiCustomizations": false,
+            "isCustomizable": false,
+            "isCustomizationLimited": false,
+            "snsSavings": {
+              "offerId": "62753237",
+              "ecomDisplayText": "Schedule & Save 5%"
+            },
+            "isPreOrderItem": false,
+            "isAvailableInStore": true,
+            "isAvailableForPickup": true,
+            "selectedItem": true,
+            "isCustomCake": false,
+            "isCateringProduct": false,
+            "isMTOCustomBakery": false,
+            "isTBDItem": false
+          },
+          {
+            "entryId": 1,
+            "itemId": 960129398,
+            "upc": "0021350700000",
+            "name": "Dietz & Watson Oven Roasted Homestyle Turkey Breast",
+            "price": 2.5,
+            "basePrice": 3.5,
+            "basePricePer": 13.99,
+            "unitPrice": 9.99,
+            "qty": 5,
+            "selectedWeight": 1.25,
+            "selectedWeightType": "LB",
+            "totalPrice": 12.49,
+            "totalBasePrice": 17.49,
+            "selectedOptionsTotalPrice": 0,
+            "substitutionPreference": "Same Brand Diff Size",
+            "substitutionPreferenceV2": "Best Available",
+            "promoDescription": "Safeway Club Price: $9.99 lb SAVE up to: $4.0 lb",
+            "promoEndDate": 1796947140000,
+            "restrictedValue": "None",
+            "unitOfMeasure": "LB",
+            "unitQuantity": "LB",
+            "displayUnitQuantityText": "lb",
+            "displayEstimateText": "approx",
+            "promoType": "P",
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/960129398",
+            "promoText": " $9.99 lb SAVE up to: $4.0 lb",
+            "triggerQuantity": 1,
+            "aisleId": "1_12_4_4",
+            "aisleName": "Deli Meat",
+            "departmentName": "Deli",
+            "displayType": "3",
+            "sellByWeight": "P",
+            "averageWeight": 0.25,
+            "isAvailable": true,
+            "isFound": true,
+            "createDate": "2026-12-05T18:44:12.998Z",
+            "updateDate": "2026-12-05T19:03:04.046Z",
+            "maxPurchaseQty": 20,
+            "snapEligible": true,
+            "linkPluNumber": "248500455491",
+            "promoStartDate": 1796256001000,
+            "itemPluNumber": "0",
+            "departmentId": 309,
+            "discountAllowed": true,
+            "pointsApplyItem": true,
+            "wic": false,
+            "netPromotionAmount": 10.39,
+            "netPromotionAmountPer": 2.08,
+            "epeUnitPrice": 9.99,
+            "quantityType": "WV",
+            "quantityValue": 1.25,
+            "savings": [
+              {
+                "offerId": "85350299",
+                "externalOfferId": "85350299-D",
+                "categoryId": 76,
+                "source": "OMS Digital",
+                "programCode": "SC",
+                "startDate": 1796342400000,
+                "endDate": 1796515200000,
+                "discountAmount": 0.97,
+                "discountQty": 1,
+                "discountType": "Fixed Amount Off",
+                "description": "",
+                "discountMessage": "$25 Off Basket",
+                "discountLevel": "Basket Level",
+                "netPromotionAmount": 11.52,
+                "categoryName": "010-Basket Savings",
+                "hasSavingsJ4Uoffer": false,
+                "isClippable": false,
+                "isDisplayable": false,
+                "clipIds": []
+              },
+              {
+                "offerId": "46150905",
+                "externalOfferId": "46150905-D",
+                "categoryId": 76,
+                "source": "OMS Digital",
+                "programCode": "SPD",
+                "startDate": 1796083200000,
+                "endDate": 1798675200000,
+                "discountAmount": 0.58,
+                "discountQty": 1,
+                "discountType": "Percent Off",
+                "description": "",
+                "discountMessage": "5% Off Basket",
+                "discountLevel": "Basket Level",
+                "netPromotionAmount": 10.94,
+                "categoryName": "010-Basket Savings",
+                "hasSavingsJ4Uoffer": false,
+                "isClippable": false,
+                "isDisplayable": false,
+                "clipIds": []
+              }
+            ],
+            "extendedPrice": 12.49,
+            "shelfId": "1_12_4_4",
+            "shelfName": "Salami",
+            "itemPackageQty": "1",
+            "itemSizeQty": "1",
+            "pricePer": 9.99,
+            "clubCardSaving": 5,
+            "isOOS": false,
+            "hasJ4uOffers": false,
+            "isMtoProduct": true,
+            "preparationTime": 15,
+            "smicCode": "8203010201",
+            "minWeight": 0.25,
+            "maxWeight": 5,
+            "incrementWeight": 0.25,
+            "alcoholVolumePct": 0,
+            "salesUnitNbr": 0,
+            "incrementPriceList": [
+              {
+                "price": "2.50",
+                "weight": "0.25"
+              },
+              {
+                "price": "5.00",
+                "weight": "0.50"
+              },
+              {
+                "price": "7.49",
+                "weight": "0.75"
+              },
+              {
+                "price": "9.99",
+                "weight": "1.00"
+              },
+              {
+                "price": "12.49",
+                "weight": "1.25"
+              },
+              {
+                "price": "14.99",
+                "weight": "1.50"
+              },
+              {
+                "price": "17.48",
+                "weight": "1.75"
+              },
+              {
+                "price": "19.98",
+                "weight": "2.00"
+              },
+              {
+                "price": "22.48",
+                "weight": "2.25"
+              },
+              {
+                "price": "24.98",
+                "weight": "2.50"
+              },
+              {
+                "price": "27.47",
+                "weight": "2.75"
+              },
+              {
+                "price": "29.97",
+                "weight": "3.00"
+              },
+              {
+                "price": "32.47",
+                "weight": "3.25"
+              },
+              {
+                "price": "34.97",
+                "weight": "3.50"
+              },
+              {
+                "price": "37.46",
+                "weight": "3.75"
+              },
+              {
+                "price": "39.96",
+                "weight": "4.00"
+              },
+              {
+                "price": "42.46",
+                "weight": "4.25"
+              },
+              {
+                "price": "44.96",
+                "weight": "4.50"
+              },
+              {
+                "price": "47.45",
+                "weight": "4.75"
+              },
+              {
+                "price": "49.95",
+                "weight": "5.00"
+              }
+            ],
+            "options": [
+              {
+                "upcId": "0208203248200",
+                "name": "Sandwich cut",
+                "price": 0,
+                "isAvailable": true,
+                "isRequired": true,
+                "type": "Slicing Options",
+                "extendedPrice": 0
+              }
+            ],
+            "serviceDeptNum": "27",
+            "isPrepListRequired": false,
+            "isArProduct": true,
+            "containsAlcohol": false,
+            "isProductTrackingDisabled": false,
+            "isFreshPrep": false,
+            "multiCustomizations": false,
+            "isCustomizable": true,
+            "isCustomizationLimited": false,
+            "snsSavings": {
+              "offerId": "62753237",
+              "ecomDisplayText": "Schedule & Save 5%"
+            },
+            "isPreOrderItem": false,
+            "isAvailableInStore": true,
+            "isAvailableForPickup": true,
+            "selectedItem": true,
+            "isDigitalDeliDept": true,
+            "isCustomCake": false,
+            "isCateringProduct": false,
+            "isMTOCustomBakery": false,
+            "isTBDItem": false
+          }
+        ],
+        "isPrepListItemAvailable": false,
+        "isAutoReplenishmentEnabled": true,
+        "snsSubExists": false,
+        "isSNSCNCEnabled": true,
+        "isSNSB2BEnabled": false,
+        "alcDisclamer": false,
+        "isSharedCart": false,
+        "errors": [],
+        "isCustBagPreference": true,
+        "hasAlcohol": false,
+        "itemRetailSect": [],
+        "addresses": [],
+        "isGiftEnabled": true,
+        "isAutoClipEnabled": true,
+        "isPreOrder": false,
+        "selectiveCartEnabled": true,
+        "selectiveCartBannerEnabled": true,
+        "selectiveCart": false,
+        "hasMTOCustomBakery": false,
+        "counterPickup": [],
+        "hasCateringProduct": false,
+        "hasFutureOrderItems": false,
+        "hasHolidayItems": false,
+        "separateCheckoutRequired": false,
+        "separateCheckoutItemCount": 0,
+        "hasTBDItems": false
+      }
+    ],
+    "errors": []
+  }
+}
