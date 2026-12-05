@@ -17,9 +17,13 @@ Rules for anyone changing code here, human or agent.
   if someone registers them; don't weaken it.
 - **Never take a password.** No tool argument, CLI flag, or env var accepts
   credentials. People log in on the store's own site, in their own Chrome.
-- **Never contact anything but the store.** Requests go only to the selected
-  store's own hosts, through `StoreClient`. No telemetry, no analytics, no other
-  services.
+- **Never contact anything but the store.** Site requests go only to the store's own
+  host, from the user's tab, through an `Operation` checked by `RequestGuard`. The
+  server talks only to the extension on `127.0.0.1`. No telemetry, no analytics, no
+  other services.
+- **Never send account data to the server.** Customer ids, ZIP code and tokens stay in
+  the extension (`AccountContext`). The server rejects any reply field its strict
+  schemas don't list.
 - **Never keep or show personal data it doesn't need.** No email, name, address,
   phone, loyalty or customer IDs, or tokens in logs, tool output, errors, fixtures,
   issues, or pull requests.
@@ -33,11 +37,15 @@ adding a file, not growing one.
 
 - One class per file. Keep files around 100 lines (lint stops at 150) and functions
   under 40 lines.
-- Each folder has an interface and its implementations: `banners/`, `endpoints/`,
-  `tools/`, `cli/`, `errors/`. A new store, site call, MCP tool, command, or error is a
+- Three packages: `shared` (message format, schemas, errors, banners, operations,
+  parsers, guard), `server` (MCP tools, CLI, WebSocket bridge) and `extension` (Chrome
+  background worker, content script, page script, popup). See `docs/ARCHITECTURE.md`.
+- Each folder has an interface and its implementations: `banners/`, `operations/`,
+  `errors/`, `tools/`, `cli/`. A new store, site call, MCP tool, command, or error is a
   new class in the matching folder plus one line where it is registered.
 - Pass dependencies in through the constructor. No module-level singletons or hidden
-  globals; `src/main.ts` is the only place that builds the object graph.
+  globals; each package's `main.ts` or `entry.ts` files are the only places that build
+  the object graph.
 - Prefer polymorphism to `switch` and `if` chains: errors render their own message,
   tools describe themselves.
 - Add a class only where something varies. Small helpers stay plain functions, and

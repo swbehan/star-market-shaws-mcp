@@ -1,4 +1,4 @@
-import { BannerRegistry, BRIDGE_PORT, ShawsBanner, StarMarketBanner } from "@smsmcp/shared";
+import { BRIDGE_PORT, supportedBanners } from "@smsmcp/shared";
 import { BridgeConnection, type SocketLike } from "./BridgeConnection";
 import { ChromeTabsApi } from "./ChromeTabsApi";
 import { RequestDispatcher } from "./RequestDispatcher";
@@ -6,7 +6,7 @@ import { SearchPageRequests } from "./SearchPageRequests";
 import { SearchTab } from "./SearchTab";
 import { StoreTabLocator } from "./StoreTabLocator";
 
-const banners = new BannerRegistry([new StarMarketBanner(), new ShawsBanner()]);
+const banners = supportedBanners();
 const tabs = new ChromeTabsApi();
 const searchTab = new SearchTab(tabs);
 const searchPages = new SearchPageRequests(searchTab, banners);

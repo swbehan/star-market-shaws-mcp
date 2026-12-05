@@ -1,12 +1,10 @@
 import {
-  BannerRegistry,
   errorFromWire,
   OperationRegistry,
   ProductOperation,
   RequestGuard,
   SearchOperation,
-  ShawsBanner,
-  StarMarketBanner,
+  supportedBanners,
   type WireError,
 } from "@smsmcp/shared";
 import { AccountContextLoader } from "./AccountContextLoader";
@@ -29,7 +27,7 @@ async function loadSearchPage(url: URL, query: string): Promise<unknown> {
   return reply.body;
 }
 
-const banners = new BannerRegistry([new StarMarketBanner(), new ShawsBanner()]);
+const banners = supportedBanners();
 const guard = new RequestGuard();
 const fetcher = new SameOriginPageFetcher();
 const main = new ContentMain({
