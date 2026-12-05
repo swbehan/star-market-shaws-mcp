@@ -1,6 +1,7 @@
 import { ApiChangedError } from "./ApiChangedError";
 import { BlockedRequestError } from "./BlockedRequestError";
 import { BridgeBusyError } from "./BridgeBusyError";
+import { CartRejectedError } from "./CartRejectedError";
 import { InvalidInputError } from "./InvalidInputError";
 import { NoStoreTabError } from "./NoStoreTabError";
 import { NotConnectedError } from "./NotConnectedError";
@@ -19,6 +20,7 @@ const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
   "tab-not-ready": () => new TabNotReadyError(),
   "store-timeout": () => new StoreTimeoutError(),
   "no-store-tab": () => new NoStoreTabError(),
+  "cart-rejected": (detail) => new CartRejectedError(detail),
 };
 
 /** Rebuilds an error sent by the extension. Unknown codes count as a changed site. */
