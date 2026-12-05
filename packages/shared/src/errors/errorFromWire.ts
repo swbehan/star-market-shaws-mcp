@@ -1,0 +1,22 @@
+import { ApiChangedError } from "./ApiChangedError";
+import { BlockedRequestError } from "./BlockedRequestError";
+import { BridgeBusyError } from "./BridgeBusyError";
+import { InvalidInputError } from "./InvalidInputError";
+import { NotConnectedError } from "./NotConnectedError";
+import { NotLoggedInError } from "./NotLoggedInError";
+import type { StoreMcpError, WireError } from "./StoreMcpError";
+
+const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
+  "not-connected": () => new NotConnectedError(),
+  "bridge-busy": () => new BridgeBusyError(),
+  "not-logged-in": (detail) => new NotLoggedInError(detail),
+  "api-changed": (detail) => new ApiChangedError(detail),
+  "blocked-request": (detail) => new BlockedRequestError(detail),
+  "invalid-input": (detail) => new InvalidInputError(detail),
+};
+
+/** Rebuilds an error sent by the extension. Unknown codes count as a changed site. */
+export function errorFromWire(wire: WireError): StoreMcpError {
+  const factory = FACTORIES[wire.code];
+  return factory ? factory(wire.detail ?? "") : new ApiChangedError("unknown reply");
+}

@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import {
+  ApiChangedError,
+  BlockedRequestError,
+  BridgeBusyError,
+  InvalidInputError,
+  NotConnectedError,
+  NotLoggedInError,
+  StoreMcpError,
+  errorFromWire,
+} from "@smsmcp/shared";
+
+const cases: [StoreMcpError, string][] = [
+  [
+    new NotConnectedError(),
+    "The Star Market extension isn't connected. Open Chrome with the extension installed (see README).",
+  ],
+  [
+    new BridgeBusyError(),
+    "Another Claude Code session is using the Star Market extension right now. Close it or use that session.",
+  ],
+  [
+    new NotLoggedInError("https://www.starmarket.com/"),
+    "You're not logged in to Star Market. Log in at https://www.starmarket.com/ in Chrome, then try again.",
+  ],
+  [
+    new ApiChangedError("search"),
+    "Star Market's website changed (search). Update the package or report it at https://github.com/swbehan/star-market-shaws-mcp/issues.",
+  ],
+  [new BlockedRequestError("/checkout"), "Blocked: this tool never calls /checkout."],
+  [new InvalidInputError("query is empty"), "Invalid input: query is empty"],
+];
+
+describe("StoreMcpError subclasses", () => {
+  it.each(cases)("%o renders its user message", (error, message) => {
+    expect(error.userMessage("Star Market")).toBe(message);
+  });
+
+  it("use the banner name they are given", () => {
+    expect(new ApiChangedError("cart").userMessage("Shaw's")).toContain("Shaw's website changed");
+  });
+
+  it.each(cases)("%o survives a trip over the bridge", (error) => {
+    const back = errorFromWire(JSON.parse(JSON.stringify(error.toWire())));
+    expect(back).toBeInstanceOf(error.constructor);
+    expect(back.userMessage("Star Market")).toBe(error.userMessage("Star Market"));
+  });
+
+  it("turns an unknown wire code into an ApiChangedError", () => {
+    expect(errorFromWire({ code: "nope" })).toBeInstanceOf(ApiChangedError);
+  });
+});
