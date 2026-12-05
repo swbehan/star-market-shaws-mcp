@@ -1,0 +1,3394 @@
+{
+  "request": {
+    "query": {
+      "url": "https://www.starmarket.com",
+      "pageurl": "https://www.starmarket.com",
+      "pagename": "search",
+      "rows": "30",
+      "start": "0",
+      "search-type": "keyword",
+      "storeid": "2576",
+      "featured": "true",
+      "q": "bananas",
+      "sort": "",
+      "timezone": "America/New_York",
+      "dvid": "web-4.1search",
+      "channel": "instore",
+      "pp": "true",
+      "visitorId": "<redacted>",
+      "uuid": "<redacted>",
+      "pgm": "merch-banner",
+      "includeOffer": "true",
+      "banner": "starmarket"
+    }
+  },
+  "response": {
+    "appCode": "[PS: 200]",
+    "appMsg": "[PS: Success.]",
+    "banners": {
+      "appMsg": "Promo Keywords Not Found",
+      "appCode": "[MPK: 404]"
+    },
+    "dealIntent": false,
+    "primaryProducts": {
+      "response": {
+        "numFound": 1093,
+        "disableTracking": false,
+        "start": 0,
+        "isExactMatch": true,
+        "docs": [
+          {
+            "status": "active",
+            "name": "Mott’s Fruit Smoothie Strawberry Banana pouches - 8 - 4.2 oz",
+            "pid": "971262781",
+            "upc": "0001480000900",
+            "id": "971262781",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/971262781",
+            "rogCd": "ASHA",
+            "price": 8.99,
+            "promoDescription": "Safeway Club Price: $8.99 SAVE up to: $1.0",
+            "promoText": " $8.99 SAVE up to: $1.0",
+            "promoType": "P",
+            "promoEndDate": "2026-12-10T23:59:00",
+            "basePrice": 9.99,
+            "basePricePer": 4.76,
+            "pricePer": 4.28,
+            "displayType": "-1",
+            "aisleId": "1_24_4_1",
+            "aisleName": "Fruit Cups & Applesauce|1_24_4",
+            "departmentName": "Cookies, Snacks & Candy",
+            "shelfName": "Applesauce",
+            "shelfNameWithId": "Applesauce|1_24_4_1",
+            "aisleLocation": "Aisle 4",
+            "shelfXcoordinateNbr": "0",
+            "shelfYcoordinateNbr": "59",
+            "slotXcoordinateNbr": "125.23",
+            "slotYcoordinateNbr": "0",
+            "fixtureXcoordinateNbr": "5690.49",
+            "fixtureYcoordinateNbr": "3149.34",
+            "aislePositionTxt": "LEFT",
+            "shelfDimensionDpth": "22",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 99,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_24_4",
+            "idOfShelf": "1_24_4_1",
+            "idOfDepartment": "1_24",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "deliveryItemQty": 6,
+              "pickupItemQty": 6,
+              "instoreItemQty": 6,
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "0.0",
+              "reviewCount": "0",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "33.6",
+            "itemPackageQty": "1",
+            "dispItemSizeQty": "33.6",
+            "dispItemPackageQty": "1",
+            "dispUnitOfMeasure": "OZ",
+            "itemRetailSect": "302",
+            "labels": [
+              {
+                "labelName": "33.6 oz",
+                "accessibilityText": "33.6 Ounce",
+                "replacePlaceholder": false,
+                "isBoldText": true,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              },
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "REESE'S Banana Slices in Milk Chocolate and REESE'S Peanut Butter Chips - 8 Oz",
+            "pid": "970692250",
+            "upc": "0081006772798",
+            "id": "970692250",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/970692250",
+            "rogCd": "ASHA",
+            "price": 7.99,
+            "basePrice": 7.99,
+            "basePricePer": 15.98,
+            "pricePer": 15.98,
+            "displayType": "-1",
+            "aisleId": "1_15_6_2",
+            "aisleName": "Frozen Fruits & Berries|1_15_6",
+            "departmentName": "Frozen Foods",
+            "shelfName": "Frozen Dipped Fruit",
+            "shelfNameWithId": "Frozen Dipped Fruit|1_15_6_2",
+            "aisleLocation": "Aisle 12",
+            "shelfXcoordinateNbr": "0",
+            "shelfYcoordinateNbr": "52.5",
+            "slotXcoordinateNbr": "71.05",
+            "slotYcoordinateNbr": "0",
+            "fixtureXcoordinateNbr": "3579.75",
+            "fixtureYcoordinateNbr": "2217.16",
+            "aislePositionTxt": "RIGHT",
+            "shelfDimensionDpth": "22",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_15_6",
+            "idOfShelf": "1_15_6_2",
+            "idOfDepartment": "1_15",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "deliveryItemQty": 5,
+              "pickupItemQty": 5,
+              "instoreItemQty": 5,
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "4.6",
+              "reviewCount": "108",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "8.0",
+            "itemPackageQty": "1",
+            "dispItemSizeQty": "8.0",
+            "dispItemPackageQty": "1",
+            "dispUnitOfMeasure": "OZ",
+            "itemRetailSect": "317",
+            "labels": [
+              {
+                "labelName": "8 oz",
+                "accessibilityText": "8 Ounce",
+                "replacePlaceholder": false,
+                "isBoldText": true,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              },
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "Tru Fru Frozen Fresh Bananas in Milk Chocolate & Peanut Butter  - 8 Oz",
+            "pid": "971387496",
+            "upc": "0085004835818",
+            "id": "971387496",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/971387496",
+            "rogCd": "ASHA",
+            "price": 7.99,
+            "basePrice": 7.99,
+            "basePricePer": 15.98,
+            "pricePer": 15.98,
+            "displayType": "-1",
+            "aisleId": "1_15_6_2",
+            "aisleName": "Frozen Fruits & Berries|1_15_6",
+            "departmentName": "Frozen Foods",
+            "shelfName": "Frozen Dipped Fruit",
+            "shelfNameWithId": "Frozen Dipped Fruit|1_15_6_2",
+            "aisleLocation": "Aisle 12",
+            "shelfXcoordinateNbr": "0",
+            "shelfYcoordinateNbr": "17.5",
+            "slotXcoordinateNbr": "64.81",
+            "slotYcoordinateNbr": "0",
+            "fixtureXcoordinateNbr": "3579.75",
+            "fixtureYcoordinateNbr": "2217.16",
+            "aislePositionTxt": "RIGHT",
+            "shelfDimensionDpth": "22",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 99,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": false,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_15_6",
+            "idOfShelf": "1_15_6_2",
+            "idOfDepartment": "1_15",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "deliveryItemQty": 4,
+              "pickupItemQty": 4,
+              "instoreItemQty": 4,
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "0.0",
+              "reviewCount": "0",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "8.0",
+            "itemPackageQty": "1",
+            "dispItemSizeQty": "8.0",
+            "dispItemPackageQty": "1",
+            "dispUnitOfMeasure": "OZ",
+            "itemRetailSect": "317",
+            "labels": [
+              {
+                "labelName": "8 oz",
+                "accessibilityText": "8 Ounce",
+                "replacePlaceholder": false,
+                "isBoldText": true,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              },
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "Harvest Snaps Kids Crispy Bananas 2.10oz - 2.1 OZ",
+            "pid": "971077147",
+            "upc": "0007114600998",
+            "id": "971077147",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/971077147",
+            "rogCd": "ASHA",
+            "price": 7.99,
+            "basePrice": 7.99,
+            "basePricePer": 60.88,
+            "pricePer": 60.88,
+            "displayType": "-1",
+            "aisleId": "1_23_3_1",
+            "aisleName": "Nuts & Dried Fruits|1_23_3",
+            "departmentName": "Fruits & Vegetables",
+            "shelfName": "Dried Fruits",
+            "shelfNameWithId": "Dried Fruits|1_23_3_1",
+            "aisleLocation": "Aisle 11",
+            "shelfXcoordinateNbr": "0",
+            "shelfYcoordinateNbr": "39.5",
+            "slotXcoordinateNbr": "31.45",
+            "slotYcoordinateNbr": "0",
+            "fixtureXcoordinateNbr": "3944.52",
+            "fixtureYcoordinateNbr": "3210.3",
+            "aislePositionTxt": "RIGHT",
+            "shelfDimensionDpth": "22",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_23_3",
+            "idOfShelf": "1_23_3_1",
+            "idOfDepartment": "1_23",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "deliveryItemQty": 3,
+              "pickupItemQty": 3,
+              "instoreItemQty": 3,
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "3.0",
+              "reviewCount": "1",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "2.1",
+            "itemPackageQty": "1",
+            "itemRetailSect": "329",
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "Banana",
+            "pid": "184060007",
+            "upc": "0048406000701",
+            "id": "184060007",
+            "storeId": "2576",
+            "featured": false,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 1,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/184060007",
+            "rogCd": "ASHA",
+            "price": 0.19,
+            "basePrice": 0.19,
+            "basePricePer": 0.59,
+            "pricePer": 0.59,
+            "displayType": "1",
+            "aisleId": "1_23_1_3",
+            "aisleName": "Fresh Fruits|1_23_1",
+            "departmentName": "Fruits & Vegetables",
+            "shelfName": "Bananas",
+            "shelfNameWithId": "Bananas|1_23_1_3",
+            "aisleLocation": "Produce",
+            "snapEligible": true,
+            "unitOfMeasure": "LB",
+            "sellByWeight": "W",
+            "averageWeight": ["0.330"],
+            "unitQuantity": "LB",
+            "displayUnitQuantityText": "ea",
+            "displayEstimateText": "approx",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.330",
+            "maxWeight": "0.330",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_23_1",
+            "idOfShelf": "1_23_1_3",
+            "idOfDepartment": "1_23",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "4.2",
+              "reviewCount": "5116",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "1",
+            "itemPackageQty": "1",
+            "itemRetailSect": "329",
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          }
+        ]
+      },
+      "appCode": "[GR200#A-CT: 200] [PP: 200] [SD200]",
+      "appMsg": "[GR : SUCCESS., A-CT: Success.] [PP: Skipped Past Purchase service call.] [SD: Success.]",
+      "adRequestUrl": "/v2.3/products?determined-banner=rb&banner=rb&vt=Search&po=InGrid&ss=2,4,6,10,12,16,20,24,28,32,33,34,35,36,37,38&txid=ProductAlike&store=2576INS&q=bananas&rb=starmarket&rc=pn:search&dc=Web&txpath=1_23_1_3,1_15_6_7,1_15_6_2,1_1_4_9,1_24_4_1,1_15_6_6,1_5_5_16,1_23_3_1,1_11_8_4,1_15_12_3,1_1_4_3,1_7_1_1,1_5_5_18,1_2_1_2,1_1_4_2,1_23_3_3,1_11_8_5,1_7_2_3,1_2_4_1,1_7_1_3,1_12_5_5,1_2_8_3,1_15_12_8,1_15_5_3,1_102_5_2,1_24_14_1,1_20_16_1,1_2_8_2,1_102_5_6",
+      "pgmName": "search-products",
+      "order": "1",
+      "facet_counts": {
+        "facet_ranges": {
+          "price": [
+            {
+              "count": 0,
+              "start": "*",
+              "end": "0"
+            },
+            {
+              "count": 689,
+              "start": "0",
+              "end": "5"
+            },
+            {
+              "count": 380,
+              "start": "5",
+              "end": "10"
+            },
+            {
+              "count": 27,
+              "start": "10",
+              "end": "15"
+            },
+            {
+              "count": 5,
+              "start": "15",
+              "end": "25"
+            },
+            {
+              "count": 1,
+              "start": "25",
+              "end": "100"
+            }
+          ]
+        },
+        "dynamic_facets": [
+          {
+            "facetId": "offerType",
+            "displayText": "Offer Type",
+            "filters": [
+              {
+                "count": "736",
+                "name": "N"
+              },
+              {
+                "count": "357",
+                "name": "Y"
+              }
+            ]
+          },
+          {
+            "facetId": "departmentName",
+            "displayText": "Department",
+            "filters": [
+              {
+                "count": "234",
+                "name": "Dairy, Eggs & Cheese"
+              },
+              {
+                "count": "194",
+                "name": "Fruits & Vegetables"
+              },
+              {
+                "count": "181",
+                "name": "Frozen Foods"
+              },
+              {
+                "count": "145",
+                "name": "Condiments, Spice & Bake"
+              },
+              {
+                "count": "78",
+                "name": "Baby Care"
+              },
+              {
+                "count": "63",
+                "name": "Beverages"
+              },
+              {
+                "count": "62",
+                "name": "Bread & Bakery"
+              },
+              {
+                "count": "58",
+                "name": "Breakfast & Cereal"
+              },
+              {
+                "count": "51",
+                "name": "Cookies, Snacks & Candy"
+              },
+              {
+                "count": "9",
+                "name": "Nutrition & Wellness"
+              },
+              {
+                "count": "8",
+                "name": "Personal Care & Health"
+              },
+              {
+                "count": "4",
+                "name": "Paper, Cleaning & Home"
+              },
+              {
+                "count": "3",
+                "name": "Canned Goods & Soups"
+              },
+              {
+                "count": "2",
+                "name": "Deli"
+              },
+              {
+                "count": "1",
+                "name": "International Cuisine"
+              }
+            ]
+          },
+          {
+            "facetId": "fruit_type",
+            "displayText": "Fruit Type",
+            "filters": [
+              {
+                "count": "30",
+                "name": "Apple"
+              },
+              {
+                "count": "18",
+                "name": "Other"
+              },
+              {
+                "count": "8",
+                "name": "Grape"
+              },
+              {
+                "count": "8",
+                "name": "Melon"
+              },
+              {
+                "count": "7",
+                "name": "Orange"
+              },
+              {
+                "count": "6",
+                "name": "Citrus"
+              },
+              {
+                "count": "6",
+                "name": "Lemon & Lime"
+              },
+              {
+                "count": "6",
+                "name": "Pear"
+              },
+              {
+                "count": "6",
+                "name": "Strawberry"
+              },
+              {
+                "count": "5",
+                "name": "Blueberry"
+              },
+              {
+                "count": "3",
+                "name": "Avocado"
+              },
+              {
+                "count": "3",
+                "name": "Banana"
+              },
+              {
+                "count": "3",
+                "name": "Cranberry"
+              },
+              {
+                "count": "3",
+                "name": "Mango"
+              },
+              {
+                "count": "3",
+                "name": "Peach"
+              },
+              {
+                "count": "2",
+                "name": "Blackberry"
+              },
+              {
+                "count": "2",
+                "name": "Grapefruit"
+              },
+              {
+                "count": "2",
+                "name": "Honeydew"
+              },
+              {
+                "count": "2",
+                "name": "Pineapple"
+              },
+              {
+                "count": "2",
+                "name": "Plum"
+              },
+              {
+                "count": "2",
+                "name": "Pomegranate"
+              },
+              {
+                "count": "2",
+                "name": "Raspberry"
+              },
+              {
+                "count": "2",
+                "name": "Watermelon"
+              },
+              {
+                "count": "1",
+                "name": "Beet"
+              },
+              {
+                "count": "1",
+                "name": "Berry"
+              },
+              {
+                "count": "1",
+                "name": "Broccoli"
+              },
+              {
+                "count": "1",
+                "name": "Cantaloupe"
+              },
+              {
+                "count": "1",
+                "name": "Cherry"
+              },
+              {
+                "count": "1",
+                "name": "Figs"
+              },
+              {
+                "count": "1",
+                "name": "Sugar Snap Peas"
+              },
+              {
+                "count": "1",
+                "name": "Variety"
+              }
+            ]
+          },
+          {
+            "facetId": "condition",
+            "displayText": "Condition",
+            "filters": [
+              {
+                "count": "118",
+                "name": "Fresh"
+              },
+              {
+                "count": "10",
+                "name": "Frozen"
+              },
+              {
+                "count": "4",
+                "name": "Fresh Cut"
+              },
+              {
+                "count": "3",
+                "name": "Preserved"
+              }
+            ]
+          },
+          {
+            "facetId": "brand",
+            "displayText": "Brand",
+            "filters": [
+              {
+                "count": "72",
+                "name": "Signature Select"
+              },
+              {
+                "count": "62",
+                "name": "Chobani"
+              },
+              {
+                "count": "30",
+                "name": "GERBER"
+              },
+              {
+                "count": "28",
+                "name": "Jell-O"
+              },
+              {
+                "count": "22",
+                "name": "O Organics"
+              },
+              {
+                "count": "22",
+                "name": "Yoplait"
+              },
+              {
+                "count": "20",
+                "name": "DANNON"
+              },
+              {
+                "count": "20",
+                "name": "Lucerne"
+              },
+              {
+                "count": "14",
+                "name": "Beech-Nut"
+              },
+              {
+                "count": "14",
+                "name": "Krusteaz"
+              },
+              {
+                "count": "14",
+                "name": "Pillsbury"
+              },
+              {
+                "count": "13",
+                "name": "BodyArmor"
+              },
+              {
+                "count": "13",
+                "name": "Oreo"
+              },
+              {
+                "count": "12",
+                "name": "Coffee mate"
+              },
+              {
+                "count": "11",
+                "name": "Ben & Jerrys"
+              },
+              {
+                "count": "11",
+                "name": "BETTY CROCKER"
+              },
+              {
+                "count": "11",
+                "name": "Entenmann's"
+              },
+              {
+                "count": "11",
+                "name": "Thomas'"
+              },
+              {
+                "count": "10",
+                "name": "belVita"
+              },
+              {
+                "count": "10",
+                "name": "Happy Baby"
+              },
+              {
+                "count": "10",
+                "name": "MEZZETTA"
+              },
+              {
+                "count": "10",
+                "name": "Naked"
+              },
+              {
+                "count": "9",
+                "name": "Oikos"
+              },
+              {
+                "count": "9",
+                "name": "SNACK PACK"
+              },
+              {
+                "count": "9",
+                "name": "tru fru"
+              },
+              {
+                "count": "8",
+                "name": "Banana Boat"
+              },
+              {
+                "count": "8",
+                "name": "MARIE CALLENDER'S"
+              },
+              {
+                "count": "8",
+                "name": "Popsicle"
+              },
+              {
+                "count": "8",
+                "name": "Quaker"
+              },
+              {
+                "count": "7",
+                "name": "Baskin Robbins"
+              },
+              {
+                "count": "7",
+                "name": "Kodiak Cakes"
+              },
+              {
+                "count": "7",
+                "name": "KOZY SHACK"
+              },
+              {
+                "count": "7",
+                "name": "Post"
+              },
+              {
+                "count": "6",
+                "name": "General Mills"
+              },
+              {
+                "count": "6",
+                "name": "Haagen-Dazs"
+              },
+              {
+                "count": "6",
+                "name": "Light + Fit"
+              },
+              {
+                "count": "6",
+                "name": "Noosa Yoghurt"
+              },
+              {
+                "count": "6",
+                "name": "Outshine"
+              },
+              {
+                "count": "6",
+                "name": "Stonyfield Organic"
+              },
+              {
+                "count": "6",
+                "name": "V8"
+              },
+              {
+                "count": "5",
+                "name": "Dave's Killer Bread"
+              },
+              {
+                "count": "5",
+                "name": "DUNCAN HINES"
+              },
+              {
+                "count": "5",
+                "name": "Happy Tot"
+              },
+              {
+                "count": "5",
+                "name": "INTERNATIONAL DELIGHT"
+              },
+              {
+                "count": "5",
+                "name": "King's Hawaiian"
+              },
+              {
+                "count": "5",
+                "name": "LINDSAY"
+              },
+              {
+                "count": "5",
+                "name": "Pop Tarts"
+              },
+              {
+                "count": "5",
+                "name": "Siggis"
+              },
+              {
+                "count": "5",
+                "name": "Tillamook"
+              }
+            ]
+          },
+          {
+            "facetId": "nutritionContent",
+            "displayText": "Nutrition Content",
+            "filters": [
+              {
+                "count": "471",
+                "name": "Artificial Sweetener Free"
+              },
+              {
+                "count": "340",
+                "name": "No Artificial Preservatives"
+              },
+              {
+                "count": "277",
+                "name": "Low Sodium"
+              },
+              {
+                "count": "234",
+                "name": "Low Fat"
+              },
+              {
+                "count": "216",
+                "name": "No Artificial Colors"
+              },
+              {
+                "count": "161",
+                "name": "No Added Sugars"
+              },
+              {
+                "count": "108",
+                "name": "Protein Pick"
+              },
+              {
+                "count": "60",
+                "name": "Dietitian's Top Pick"
+              },
+              {
+                "count": "53",
+                "name": "Fiber Pick"
+              },
+              {
+                "count": "49",
+                "name": "No Artificial Flavors"
+              },
+              {
+                "count": "29",
+                "name": "Carb-Conscious"
+              },
+              {
+                "count": "25",
+                "name": "Organic"
+              },
+              {
+                "count": "13",
+                "name": "Whole Grain Pick"
+              },
+              {
+                "count": "5",
+                "name": "Non GMO"
+              }
+            ]
+          },
+          {
+            "facetId": "toppings",
+            "displayText": "Toppings",
+            "filters": [
+              {
+                "count": "30",
+                "name": "Fruit"
+              },
+              {
+                "count": "26",
+                "name": "No Toppings"
+              },
+              {
+                "count": "3",
+                "name": "Granola"
+              },
+              {
+                "count": "2",
+                "name": "Nuts"
+              },
+              {
+                "count": "1",
+                "name": "Banana"
+              },
+              {
+                "count": "1",
+                "name": "Cherry"
+              },
+              {
+                "count": "1",
+                "name": "Chocolate Chips"
+              },
+              {
+                "count": "1",
+                "name": "Honey"
+              },
+              {
+                "count": "1",
+                "name": "Mango"
+              },
+              {
+                "count": "1",
+                "name": "Mixed Berry"
+              },
+              {
+                "count": "1",
+                "name": "Passion Fruit"
+              },
+              {
+                "count": "1",
+                "name": "Streusel Topping"
+              }
+            ]
+          },
+          {
+            "facetId": "diet",
+            "displayText": "Diet",
+            "filters": [
+              {
+                "count": "520",
+                "name": "Vegetarian"
+              },
+              {
+                "count": "78",
+                "name": "Vegan"
+              },
+              {
+                "count": "75",
+                "name": "Plant Based"
+              },
+              {
+                "count": "73",
+                "name": "Diabetes Lifestyle"
+              },
+              {
+                "count": "65",
+                "name": "GLP-1 Friendly"
+              },
+              {
+                "count": "56",
+                "name": "Heart Lifestyle"
+              },
+              {
+                "count": "39",
+                "name": "Pescatarian"
+              },
+              {
+                "count": "37",
+                "name": "Paleo Friendly"
+              },
+              {
+                "count": "32",
+                "name": "Keto Friendly"
+              },
+              {
+                "count": "20",
+                "name": "Kosher"
+              }
+            ]
+          },
+          {
+            "facetId": "dietaryRestriction",
+            "displayText": "Dietary Restriction",
+            "filters": [
+              {
+                "count": "312",
+                "name": "Gluten Free"
+              },
+              {
+                "count": "7",
+                "name": "Soy Free"
+              },
+              {
+                "count": "5",
+                "name": "Tree Nut Free"
+              },
+              {
+                "count": "3",
+                "name": "Peanut Free"
+              },
+              {
+                "count": "2",
+                "name": "Egg Free"
+              },
+              {
+                "count": "1",
+                "name": "Fish Free"
+              },
+              {
+                "count": "1",
+                "name": "Shellfish Free"
+              }
+            ]
+          },
+          {
+            "facetId": "fsa_eligible_ind",
+            "displayText": "FSA & HSA",
+            "filters": [
+              {
+                "count": "8",
+                "name": "FSA & HSA Eligible"
+              }
+            ]
+          },
+          {
+            "facetId": "is_snap_eligible",
+            "displayText": "SNAP",
+            "filters": [
+              {
+                "count": "1081",
+                "name": "SNAP eligible"
+              }
+            ]
+          },
+          {
+            "facetId": "price",
+            "displayText": "Price",
+            "filters": [
+              {
+                "count": "0",
+                "start": "*",
+                "end": "0"
+              },
+              {
+                "count": "689",
+                "start": "0",
+                "end": "5"
+              },
+              {
+                "count": "380",
+                "start": "5",
+                "end": "10"
+              },
+              {
+                "count": "27",
+                "start": "10",
+                "end": "15"
+              },
+              {
+                "count": "5",
+                "start": "15",
+                "end": "25"
+              },
+              {
+                "count": "1",
+                "start": "25",
+                "end": "100"
+              }
+            ]
+          }
+        ],
+        "facet_fields": {
+          "aisleName": [
+            {
+              "count": "150",
+              "name": "Yogurt & Pudding|1_11_8"
+            },
+            {
+              "count": "130",
+              "name": "Fresh Fruits|1_23_1"
+            },
+            {
+              "count": "103",
+              "name": "Ice Cream & Novelties|1_15_12"
+            },
+            {
+              "count": "88",
+              "name": "Baking Dough & Mixes|1_20_16"
+            },
+            {
+              "count": "78",
+              "name": "Formula & Baby Food|1_1_4"
+            },
+            {
+              "count": "70",
+              "name": "Milk & Cream|1_11_4"
+            },
+            {
+              "count": "47",
+              "name": "Frozen Fruits & Berries|1_15_6"
+            },
+            {
+              "count": "44",
+              "name": "Pickles, Relish & Olives|1_20_6"
+            },
+            {
+              "count": "38",
+              "name": "Cereal|1_7_2"
+            },
+            {
+              "count": "33",
+              "name": "Juice & Smoothies|1_5_5"
+            },
+            {
+              "count": "27",
+              "name": "Nuts & Dried Fruits|1_23_3"
+            },
+            {
+              "count": "25",
+              "name": "Packaged Produce|1_23_4"
+            },
+            {
+              "count": "22",
+              "name": "Cookies|1_24_2"
+            },
+            {
+              "count": "19",
+              "name": "Breakfast & Donuts|1_2_4"
+            },
+            {
+              "count": "19",
+              "name": "Frozen Desserts & Dough|1_15_5"
+            },
+            {
+              "count": "16",
+              "name": "Bagels & Muffins|1_2_1"
+            },
+            {
+              "count": "16",
+              "name": "Sports Drinks|1_5_8"
+            },
+            {
+              "count": "14",
+              "name": "Breakfast Bars & Bites|1_7_1"
+            },
+            {
+              "count": "14",
+              "name": "Cheese|1_11_11"
+            },
+            {
+              "count": "13",
+              "name": "Gelatin & Pudding|1_24_6"
+            },
+            {
+              "count": "11",
+              "name": "Fresh Vegetables & Herbs|1_23_2"
+            },
+            {
+              "count": "11",
+              "name": "Sandwich Breads|1_2_10"
+            },
+            {
+              "count": "10",
+              "name": "Baking Ingredients|1_20_14"
+            },
+            {
+              "count": "9",
+              "name": "Protein Supplements|1_102_5"
+            },
+            {
+              "count": "8",
+              "name": "Skin Care & Cosmetics|1_17_17"
+            },
+            {
+              "count": "7",
+              "name": "Water & Sparkling Water|1_5_10"
+            },
+            {
+              "count": "6",
+              "name": "Cookies & Bakery Snacks|1_2_7"
+            },
+            {
+              "count": "6",
+              "name": "Fruit Cups & Applesauce|1_24_4"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Breakfast|1_15_4"
+            },
+            {
+              "count": "5",
+              "name": "Toaster Pastries|1_7_7"
+            },
+            {
+              "count": "4",
+              "name": "Candy|1_24_14"
+            },
+            {
+              "count": "4",
+              "name": "Coffee|1_5_3"
+            },
+            {
+              "count": "4",
+              "name": "Frozen Vegetables|1_15_10"
+            },
+            {
+              "count": "4",
+              "name": "Kitchen Accessories|1_18_17"
+            },
+            {
+              "count": "3",
+              "name": "Buns & Rolls|1_2_5"
+            },
+            {
+              "count": "3",
+              "name": "Canned Fruit|1_9_2"
+            },
+            {
+              "count": "3",
+              "name": "Chips|1_24_1"
+            },
+            {
+              "count": "3",
+              "name": "Chocolate|1_24_16"
+            },
+            {
+              "count": "3",
+              "name": "Desserts & Cheesecakes|1_2_8"
+            },
+            {
+              "count": "3",
+              "name": "Jam,Spreads & Condiments|1_20_1"
+            },
+            {
+              "count": "2",
+              "name": "Drink Mix|1_5_11"
+            },
+            {
+              "count": "2",
+              "name": "Pitas & Flatbreads|1_2_9"
+            },
+            {
+              "count": "1",
+              "name": "Bakery Beverages & Snack|1_2_11"
+            },
+            {
+              "count": "1",
+              "name": "Bulk Foods|1_23_5"
+            },
+            {
+              "count": "1",
+              "name": "Custom Cakes & Cupcakes|1_2_13"
+            },
+            {
+              "count": "1",
+              "name": "Deli Cheese|1_12_2"
+            },
+            {
+              "count": "1",
+              "name": "Deli Specialty Foods|1_12_9"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Appetizers|1_15_2"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Bread|1_15_3"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Juices|1_15_7"
+            },
+            {
+              "count": "1",
+              "name": "Hispanic Foods|1_13_2"
+            },
+            {
+              "count": "1",
+              "name": "Pancake & Waffle Mix|1_7_5"
+            },
+            {
+              "count": "1",
+              "name": "Soft Drinks|1_5_7"
+            }
+          ],
+          "brand": [
+            {
+              "count": "72",
+              "name": "Signature Select"
+            },
+            {
+              "count": "62",
+              "name": "Chobani"
+            },
+            {
+              "count": "30",
+              "name": "GERBER"
+            },
+            {
+              "count": "28",
+              "name": "Jell-O"
+            },
+            {
+              "count": "22",
+              "name": "O Organics"
+            },
+            {
+              "count": "22",
+              "name": "Yoplait"
+            },
+            {
+              "count": "20",
+              "name": "DANNON"
+            },
+            {
+              "count": "20",
+              "name": "Lucerne"
+            },
+            {
+              "count": "14",
+              "name": "Beech-Nut"
+            },
+            {
+              "count": "14",
+              "name": "Krusteaz"
+            },
+            {
+              "count": "14",
+              "name": "Pillsbury"
+            },
+            {
+              "count": "13",
+              "name": "BodyArmor"
+            },
+            {
+              "count": "13",
+              "name": "Oreo"
+            },
+            {
+              "count": "12",
+              "name": "Coffee mate"
+            },
+            {
+              "count": "11",
+              "name": "Ben & Jerrys"
+            },
+            {
+              "count": "11",
+              "name": "BETTY CROCKER"
+            },
+            {
+              "count": "11",
+              "name": "Entenmann's"
+            },
+            {
+              "count": "11",
+              "name": "Thomas'"
+            },
+            {
+              "count": "10",
+              "name": "belVita"
+            },
+            {
+              "count": "10",
+              "name": "Happy Baby"
+            },
+            {
+              "count": "10",
+              "name": "MEZZETTA"
+            },
+            {
+              "count": "10",
+              "name": "Naked"
+            },
+            {
+              "count": "9",
+              "name": "Oikos"
+            },
+            {
+              "count": "9",
+              "name": "SNACK PACK"
+            },
+            {
+              "count": "9",
+              "name": "tru fru"
+            },
+            {
+              "count": "8",
+              "name": "Banana Boat"
+            },
+            {
+              "count": "8",
+              "name": "MARIE CALLENDER'S"
+            },
+            {
+              "count": "8",
+              "name": "Popsicle"
+            },
+            {
+              "count": "8",
+              "name": "Quaker"
+            },
+            {
+              "count": "7",
+              "name": "Baskin Robbins"
+            },
+            {
+              "count": "7",
+              "name": "Kodiak Cakes"
+            },
+            {
+              "count": "7",
+              "name": "KOZY SHACK"
+            },
+            {
+              "count": "7",
+              "name": "Post"
+            },
+            {
+              "count": "6",
+              "name": "General Mills"
+            },
+            {
+              "count": "6",
+              "name": "Haagen-Dazs"
+            },
+            {
+              "count": "6",
+              "name": "Light + Fit"
+            },
+            {
+              "count": "6",
+              "name": "Noosa Yoghurt"
+            },
+            {
+              "count": "6",
+              "name": "Outshine"
+            },
+            {
+              "count": "6",
+              "name": "Stonyfield Organic"
+            },
+            {
+              "count": "6",
+              "name": "V8"
+            },
+            {
+              "count": "5",
+              "name": "Dave's Killer Bread"
+            },
+            {
+              "count": "5",
+              "name": "DUNCAN HINES"
+            },
+            {
+              "count": "5",
+              "name": "Happy Tot"
+            },
+            {
+              "count": "5",
+              "name": "INTERNATIONAL DELIGHT"
+            },
+            {
+              "count": "5",
+              "name": "King's Hawaiian"
+            },
+            {
+              "count": "5",
+              "name": "LINDSAY"
+            },
+            {
+              "count": "5",
+              "name": "Pop Tarts"
+            },
+            {
+              "count": "5",
+              "name": "Siggis"
+            },
+            {
+              "count": "5",
+              "name": "Tillamook"
+            }
+          ],
+          "condition": [
+            {
+              "count": "118",
+              "name": "Fresh"
+            },
+            {
+              "count": "10",
+              "name": "Frozen"
+            },
+            {
+              "count": "4",
+              "name": "Fresh Cut"
+            },
+            {
+              "count": "3",
+              "name": "Preserved"
+            }
+          ],
+          "departmentName": [
+            {
+              "count": "234",
+              "name": "Dairy, Eggs & Cheese"
+            },
+            {
+              "count": "194",
+              "name": "Fruits & Vegetables"
+            },
+            {
+              "count": "181",
+              "name": "Frozen Foods"
+            },
+            {
+              "count": "145",
+              "name": "Condiments, Spice & Bake"
+            },
+            {
+              "count": "78",
+              "name": "Baby Care"
+            },
+            {
+              "count": "63",
+              "name": "Beverages"
+            },
+            {
+              "count": "62",
+              "name": "Bread & Bakery"
+            },
+            {
+              "count": "58",
+              "name": "Breakfast & Cereal"
+            },
+            {
+              "count": "51",
+              "name": "Cookies, Snacks & Candy"
+            },
+            {
+              "count": "9",
+              "name": "Nutrition & Wellness"
+            },
+            {
+              "count": "8",
+              "name": "Personal Care & Health"
+            },
+            {
+              "count": "4",
+              "name": "Paper, Cleaning & Home"
+            },
+            {
+              "count": "3",
+              "name": "Canned Goods & Soups"
+            },
+            {
+              "count": "2",
+              "name": "Deli"
+            },
+            {
+              "count": "1",
+              "name": "International Cuisine"
+            }
+          ],
+          "departmentname_id": [
+            {
+              "count": "234",
+              "name": "Dairy, Eggs & Cheese|1_11"
+            },
+            {
+              "count": "194",
+              "name": "Fruits & Vegetables|1_23"
+            },
+            {
+              "count": "181",
+              "name": "Frozen Foods|1_15"
+            },
+            {
+              "count": "145",
+              "name": "Condiments, Spice & Bake|1_20"
+            },
+            {
+              "count": "78",
+              "name": "Baby Care|1_1"
+            },
+            {
+              "count": "63",
+              "name": "Beverages|1_5"
+            },
+            {
+              "count": "62",
+              "name": "Bread & Bakery|1_2"
+            },
+            {
+              "count": "58",
+              "name": "Breakfast & Cereal|1_7"
+            },
+            {
+              "count": "51",
+              "name": "Cookies, Snacks & Candy|1_24"
+            },
+            {
+              "count": "9",
+              "name": "Nutrition & Wellness|1_102"
+            },
+            {
+              "count": "8",
+              "name": "Personal Care & Health|1_17"
+            },
+            {
+              "count": "4",
+              "name": "Paper, Cleaning & Home|1_18"
+            },
+            {
+              "count": "3",
+              "name": "Canned Goods & Soups|1_9"
+            },
+            {
+              "count": "2",
+              "name": "Deli|1_12"
+            },
+            {
+              "count": "1",
+              "name": "International Cuisine|1_13"
+            }
+          ],
+          "diet": [
+            {
+              "count": "520",
+              "name": "Vegetarian"
+            },
+            {
+              "count": "78",
+              "name": "Vegan"
+            },
+            {
+              "count": "75",
+              "name": "Plant Based"
+            },
+            {
+              "count": "73",
+              "name": "Diabetes Lifestyle"
+            },
+            {
+              "count": "65",
+              "name": "GLP-1 Friendly"
+            },
+            {
+              "count": "56",
+              "name": "Heart Lifestyle"
+            },
+            {
+              "count": "39",
+              "name": "Pescatarian"
+            },
+            {
+              "count": "37",
+              "name": "Paleo Friendly"
+            },
+            {
+              "count": "32",
+              "name": "Keto Friendly"
+            },
+            {
+              "count": "20",
+              "name": "Kosher"
+            }
+          ],
+          "dietaryRestriction": [
+            {
+              "count": "312",
+              "name": "Gluten Free"
+            },
+            {
+              "count": "7",
+              "name": "Soy Free"
+            },
+            {
+              "count": "5",
+              "name": "Tree Nut Free"
+            },
+            {
+              "count": "3",
+              "name": "Peanut Free"
+            },
+            {
+              "count": "2",
+              "name": "Egg Free"
+            },
+            {
+              "count": "1",
+              "name": "Fish Free"
+            },
+            {
+              "count": "1",
+              "name": "Shellfish Free"
+            }
+          ],
+          "fruit_type": [
+            {
+              "count": "30",
+              "name": "Apple"
+            },
+            {
+              "count": "18",
+              "name": "Other"
+            },
+            {
+              "count": "8",
+              "name": "Grape"
+            },
+            {
+              "count": "8",
+              "name": "Melon"
+            },
+            {
+              "count": "7",
+              "name": "Orange"
+            },
+            {
+              "count": "6",
+              "name": "Citrus"
+            },
+            {
+              "count": "6",
+              "name": "Lemon & Lime"
+            },
+            {
+              "count": "6",
+              "name": "Pear"
+            },
+            {
+              "count": "6",
+              "name": "Strawberry"
+            },
+            {
+              "count": "5",
+              "name": "Blueberry"
+            },
+            {
+              "count": "3",
+              "name": "Avocado"
+            },
+            {
+              "count": "3",
+              "name": "Banana"
+            },
+            {
+              "count": "3",
+              "name": "Cranberry"
+            },
+            {
+              "count": "3",
+              "name": "Mango"
+            },
+            {
+              "count": "3",
+              "name": "Peach"
+            },
+            {
+              "count": "2",
+              "name": "Blackberry"
+            },
+            {
+              "count": "2",
+              "name": "Grapefruit"
+            },
+            {
+              "count": "2",
+              "name": "Honeydew"
+            },
+            {
+              "count": "2",
+              "name": "Pineapple"
+            },
+            {
+              "count": "2",
+              "name": "Plum"
+            },
+            {
+              "count": "2",
+              "name": "Pomegranate"
+            },
+            {
+              "count": "2",
+              "name": "Raspberry"
+            },
+            {
+              "count": "2",
+              "name": "Watermelon"
+            },
+            {
+              "count": "1",
+              "name": "Beet"
+            },
+            {
+              "count": "1",
+              "name": "Berry"
+            },
+            {
+              "count": "1",
+              "name": "Broccoli"
+            },
+            {
+              "count": "1",
+              "name": "Cantaloupe"
+            },
+            {
+              "count": "1",
+              "name": "Cherry"
+            },
+            {
+              "count": "1",
+              "name": "Figs"
+            },
+            {
+              "count": "1",
+              "name": "Sugar Snap Peas"
+            },
+            {
+              "count": "1",
+              "name": "Variety"
+            }
+          ],
+          "fsa_eligible_ind": [
+            {
+              "count": "8",
+              "name": "FSA & HSA Eligible"
+            }
+          ],
+          "is_snap_eligible": [
+            {
+              "count": "1081",
+              "name": "SNAP eligible"
+            }
+          ],
+          "nutritionContent": [
+            {
+              "count": "471",
+              "name": "Artificial Sweetener Free"
+            },
+            {
+              "count": "340",
+              "name": "No Artificial Preservatives"
+            },
+            {
+              "count": "277",
+              "name": "Low Sodium"
+            },
+            {
+              "count": "234",
+              "name": "Low Fat"
+            },
+            {
+              "count": "216",
+              "name": "No Artificial Colors"
+            },
+            {
+              "count": "161",
+              "name": "No Added Sugars"
+            },
+            {
+              "count": "108",
+              "name": "Protein Pick"
+            },
+            {
+              "count": "60",
+              "name": "Dietitian's Top Pick"
+            },
+            {
+              "count": "53",
+              "name": "Fiber Pick"
+            },
+            {
+              "count": "49",
+              "name": "No Artificial Flavors"
+            },
+            {
+              "count": "29",
+              "name": "Carb-Conscious"
+            },
+            {
+              "count": "25",
+              "name": "Organic"
+            },
+            {
+              "count": "13",
+              "name": "Whole Grain Pick"
+            },
+            {
+              "count": "5",
+              "name": "Non GMO"
+            }
+          ],
+          "offerType": [
+            {
+              "count": "736",
+              "name": "N"
+            },
+            {
+              "count": "357",
+              "name": "Y"
+            }
+          ],
+          "shelfName": [
+            {
+              "count": "72",
+              "name": "Greek Yogurt"
+            },
+            {
+              "count": "46",
+              "name": "Coffee Creamer"
+            },
+            {
+              "count": "43",
+              "name": "Yogurt"
+            },
+            {
+              "count": "40",
+              "name": "2nd Foods"
+            },
+            {
+              "count": "36",
+              "name": "Ice Cream Tubs"
+            },
+            {
+              "count": "32",
+              "name": "Apples"
+            },
+            {
+              "count": "24",
+              "name": "Peppers"
+            },
+            {
+              "count": "24",
+              "name": "Toddler Bakery & Snacks"
+            },
+            {
+              "count": "23",
+              "name": "Citrus"
+            },
+            {
+              "count": "22",
+              "name": "Muffin Mix"
+            },
+            {
+              "count": "21",
+              "name": "Ice Cream Cones & Bars"
+            },
+            {
+              "count": "19",
+              "name": "Cereal"
+            },
+            {
+              "count": "19",
+              "name": "Pudding & Mousse"
+            },
+            {
+              "count": "18",
+              "name": "Berries"
+            },
+            {
+              "count": "18",
+              "name": "Cake Mix"
+            },
+            {
+              "count": "17",
+              "name": "Frozen Fruits"
+            },
+            {
+              "count": "17",
+              "name": "Packaged Fresh Fruit"
+            },
+            {
+              "count": "17",
+              "name": "Tropical Fruit"
+            },
+            {
+              "count": "16",
+              "name": "Dried Fruits"
+            },
+            {
+              "count": "16",
+              "name": "Frozen Fruit Bars"
+            },
+            {
+              "count": "16",
+              "name": "Kids Yogurt"
+            },
+            {
+              "count": "16",
+              "name": "Popsicles"
+            },
+            {
+              "count": "16",
+              "name": "Sandwich Cookies"
+            },
+            {
+              "count": "16",
+              "name": "Sports Drinks"
+            },
+            {
+              "count": "15",
+              "name": "Frozen Pies & Pastries"
+            },
+            {
+              "count": "14",
+              "name": "Gelatin & Pudding"
+            },
+            {
+              "count": "13",
+              "name": "Pickles"
+            },
+            {
+              "count": "13",
+              "name": "Pudding"
+            },
+            {
+              "count": "12",
+              "name": "Oatmeal & Hot Cereal"
+            },
+            {
+              "count": "11",
+              "name": "Frozen Dipped Fruit"
+            },
+            {
+              "count": "11",
+              "name": "Milk Alternatives"
+            },
+            {
+              "count": "11",
+              "name": "Nuts, Seeds & Snacks"
+            },
+            {
+              "count": "11",
+              "name": "Sandwich Bread"
+            },
+            {
+              "count": "10",
+              "name": "Mixed Berries & Fruits"
+            },
+            {
+              "count": "10",
+              "name": "Muffins & Scones"
+            },
+            {
+              "count": "10",
+              "name": "Seasonal & Stone Fruit"
+            },
+            {
+              "count": "10",
+              "name": "Vegetable & Tomato Juice"
+            },
+            {
+              "count": "9",
+              "name": "Berry & Blends"
+            },
+            {
+              "count": "9",
+              "name": "Cereal Bars & Bites"
+            },
+            {
+              "count": "9",
+              "name": "Grapes"
+            },
+            {
+              "count": "8",
+              "name": "Bread Mix"
+            },
+            {
+              "count": "8",
+              "name": "English Muffins"
+            },
+            {
+              "count": "8",
+              "name": "Sun Care & Sunscreen"
+            },
+            {
+              "count": "7",
+              "name": "1st Foods"
+            },
+            {
+              "count": "7",
+              "name": "Baking Extracts"
+            },
+            {
+              "count": "7",
+              "name": "Breakfast Loaves"
+            },
+            {
+              "count": "7",
+              "name": "Brownies & Bar Mix"
+            },
+            {
+              "count": "7",
+              "name": "Frozen Berries"
+            },
+            {
+              "count": "7",
+              "name": "Melons"
+            },
+            {
+              "count": "7",
+              "name": "Pears"
+            },
+            {
+              "count": "6",
+              "name": "Bagels"
+            },
+            {
+              "count": "6",
+              "name": "Bakery Snacks"
+            },
+            {
+              "count": "6",
+              "name": "Granola & Muesli"
+            },
+            {
+              "count": "6",
+              "name": "Packaged Vegetables"
+            },
+            {
+              "count": "6",
+              "name": "Rolls & Pastry Dough"
+            },
+            {
+              "count": "6",
+              "name": "Shredded Cheese"
+            },
+            {
+              "count": "5",
+              "name": "3rd Foods"
+            },
+            {
+              "count": "5",
+              "name": "Applesauce"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Waffles"
+            },
+            {
+              "count": "5",
+              "name": "Probiotic Yogurt & Kefir"
+            },
+            {
+              "count": "5",
+              "name": "Protein Bars"
+            },
+            {
+              "count": "5",
+              "name": "Smoothies"
+            },
+            {
+              "count": "5",
+              "name": "Sparkling & Seltzer"
+            },
+            {
+              "count": "5",
+              "name": "Toaster Pastries"
+            },
+            {
+              "count": "4",
+              "name": "Avocados"
+            },
+            {
+              "count": "4",
+              "name": "Candy"
+            },
+            {
+              "count": "4",
+              "name": "Donuts"
+            },
+            {
+              "count": "4",
+              "name": "Flavored Syrups"
+            },
+            {
+              "count": "4",
+              "name": "Frozen Whipped Toppings"
+            },
+            {
+              "count": "4",
+              "name": "Ice Cream Sandwiches"
+            },
+            {
+              "count": "4",
+              "name": "Milk - Flavored"
+            },
+            {
+              "count": "4",
+              "name": "Olives"
+            },
+            {
+              "count": "4",
+              "name": "Peppers"
+            },
+            {
+              "count": "4",
+              "name": "String & Snack Cheese"
+            },
+            {
+              "count": "4",
+              "name": "Whipping Cream"
+            },
+            {
+              "count": "3",
+              "name": "Applesauce"
+            },
+            {
+              "count": "3",
+              "name": "Bananas"
+            },
+            {
+              "count": "3",
+              "name": "Bite Sized Ice Cream"
+            },
+            {
+              "count": "3",
+              "name": "Chocolate"
+            },
+            {
+              "count": "3",
+              "name": "Cookies"
+            },
+            {
+              "count": "3",
+              "name": "Frozen Mixed Vegetables"
+            },
+            {
+              "count": "3",
+              "name": "Frozen Yogurt"
+            },
+            {
+              "count": "3",
+              "name": "Granola Bars"
+            },
+            {
+              "count": "3",
+              "name": "Milk"
+            },
+            {
+              "count": "3",
+              "name": "Orange Juice"
+            },
+            {
+              "count": "3",
+              "name": "Ovenware - Foil"
+            },
+            {
+              "count": "3",
+              "name": "Pie Crust & Pastry Shell"
+            },
+            {
+              "count": "3",
+              "name": "Plant Protein Shakes"
+            },
+            {
+              "count": "2",
+              "name": "Baby Cereal"
+            },
+            {
+              "count": "2",
+              "name": "Cookie Dough"
+            },
+            {
+              "count": "2",
+              "name": "Cream Cheese"
+            },
+            {
+              "count": "2",
+              "name": "Cucumbers"
+            },
+            {
+              "count": "2",
+              "name": "Dietary Alternatives"
+            },
+            {
+              "count": "2",
+              "name": "Dinner Rolls"
+            },
+            {
+              "count": "2",
+              "name": "Flatbread & Pita Bread"
+            },
+            {
+              "count": "2",
+              "name": "Frozen Smoothies"
+            },
+            {
+              "count": "2",
+              "name": "Fruit & Vegetable Chips"
+            },
+            {
+              "count": "2",
+              "name": "Gelatin & Jello Mix"
+            },
+            {
+              "count": "2",
+              "name": "Ketchup"
+            },
+            {
+              "count": "2",
+              "name": "Packaged Salads"
+            },
+            {
+              "count": "2",
+              "name": "Pies, Tarts & Cobblers"
+            },
+            {
+              "count": "2",
+              "name": "Powdered Drink Mix"
+            },
+            {
+              "count": "2",
+              "name": "Wafer Cookies"
+            },
+            {
+              "count": "1",
+              "name": "Apple Juice & Cider"
+            },
+            {
+              "count": "1",
+              "name": "Bakery Beverages & Snack"
+            },
+            {
+              "count": "1",
+              "name": "Baking Chips"
+            },
+            {
+              "count": "1",
+              "name": "Bulk Herbs & Spices"
+            },
+            {
+              "count": "1",
+              "name": "Cereal - Natural/Organic"
+            },
+            {
+              "count": "1",
+              "name": "Cheddar & Jack Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Cheesecake & Cream Cakes"
+            },
+            {
+              "count": "1",
+              "name": "Classic Cakes & Cupcakes"
+            },
+            {
+              "count": "1",
+              "name": "Cottage Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Eggnog"
+            },
+            {
+              "count": "1",
+              "name": "Enhanced Water"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Bread & Buns"
+            },
+            {
+              "count": "1",
+              "name": "Fruit & Grain Bars"
+            },
+            {
+              "count": "1",
+              "name": "Fruit Cups & Pouches"
+            },
+            {
+              "count": "1",
+              "name": "Fruit Punch"
+            },
+            {
+              "count": "1",
+              "name": "Gelato"
+            },
+            {
+              "count": "1",
+              "name": "Graham Crackers"
+            },
+            {
+              "count": "1",
+              "name": "Juice Packs"
+            },
+            {
+              "count": "1",
+              "name": "Kosher Deli"
+            },
+            {
+              "count": "1",
+              "name": "Lemonade & Limeade"
+            },
+            {
+              "count": "1",
+              "name": "Lettuce & Greens"
+            },
+            {
+              "count": "1",
+              "name": "Marinated Vegetables"
+            },
+            {
+              "count": "1",
+              "name": "Milk - Lactose Free"
+            },
+            {
+              "count": "1",
+              "name": "Nutrition Bars"
+            },
+            {
+              "count": "1",
+              "name": "Olives - Specialty"
+            },
+            {
+              "count": "1",
+              "name": "Onions & Garlic"
+            },
+            {
+              "count": "1",
+              "name": "Orange Soda"
+            },
+            {
+              "count": "1",
+              "name": "Other Appetizers"
+            },
+            {
+              "count": "1",
+              "name": "Other Frozen Juices"
+            },
+            {
+              "count": "1",
+              "name": "Other Frozen Vegetables"
+            },
+            {
+              "count": "1",
+              "name": "Ovenware"
+            },
+            {
+              "count": "1",
+              "name": "Pancake & Waffle Mix"
+            },
+            {
+              "count": "1",
+              "name": "Peanut Butter & Spreads"
+            },
+            {
+              "count": "1",
+              "name": "Peppers & Chilis"
+            },
+            {
+              "count": "1",
+              "name": "Pie Filling"
+            },
+            {
+              "count": "1",
+              "name": "Pineapple Juice"
+            },
+            {
+              "count": "1",
+              "name": "Potato Chips & Crisps"
+            },
+            {
+              "count": "1",
+              "name": "Potatoes & Yams"
+            },
+            {
+              "count": "1",
+              "name": "Powdered & Canned Milk"
+            },
+            {
+              "count": "1",
+              "name": "Relish & Chutney"
+            },
+            {
+              "count": "1",
+              "name": "Sandwich Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Sandwich Rolls"
+            },
+            {
+              "count": "1",
+              "name": "Sherbet & Sorbet"
+            },
+            {
+              "count": "1",
+              "name": "Sparkling Juice"
+            },
+            {
+              "count": "1",
+              "name": "Specialty Vegetables"
+            },
+            {
+              "count": "1",
+              "name": "Still Water"
+            },
+            {
+              "count": "1",
+              "name": "Sugar"
+            },
+            {
+              "count": "1",
+              "name": "Tomatoes"
+            },
+            {
+              "count": "1",
+              "name": "Whey Protein Shakes"
+            }
+          ],
+          "shelfName_id": [
+            {
+              "count": "72",
+              "name": "Greek Yogurt|1_11_8_1"
+            },
+            {
+              "count": "46",
+              "name": "Coffee Creamer|1_11_4_2"
+            },
+            {
+              "count": "43",
+              "name": "Yogurt|1_11_8_4"
+            },
+            {
+              "count": "40",
+              "name": "2nd Foods|1_1_4_2"
+            },
+            {
+              "count": "36",
+              "name": "Ice Cream Tubs|1_15_12_8"
+            },
+            {
+              "count": "32",
+              "name": "Apples|1_23_1_1"
+            },
+            {
+              "count": "24",
+              "name": "Peppers|1_20_6_4"
+            },
+            {
+              "count": "24",
+              "name": "Toddler Bakery & Snacks|1_1_4_9"
+            },
+            {
+              "count": "23",
+              "name": "Citrus|1_23_1_5"
+            },
+            {
+              "count": "22",
+              "name": "Muffin Mix|1_20_16_7"
+            },
+            {
+              "count": "21",
+              "name": "Ice Cream Cones & Bars|1_15_12_6"
+            },
+            {
+              "count": "19",
+              "name": "Cereal|1_7_2_1"
+            },
+            {
+              "count": "19",
+              "name": "Pudding & Mousse|1_20_16_12"
+            },
+            {
+              "count": "18",
+              "name": "Berries|1_23_1_4"
+            },
+            {
+              "count": "18",
+              "name": "Cake Mix|1_20_16_3"
+            },
+            {
+              "count": "17",
+              "name": "Frozen Fruits|1_15_6_6"
+            },
+            {
+              "count": "17",
+              "name": "Packaged Fresh Fruit|1_23_4_2"
+            },
+            {
+              "count": "17",
+              "name": "Tropical Fruit|1_23_1_10"
+            },
+            {
+              "count": "16",
+              "name": "Dried Fruits|1_23_3_1"
+            },
+            {
+              "count": "16",
+              "name": "Frozen Fruit Bars|1_15_12_3"
+            },
+            {
+              "count": "16",
+              "name": "Kids Yogurt|1_11_8_5"
+            },
+            {
+              "count": "16",
+              "name": "Popsicles|1_15_12_10"
+            },
+            {
+              "count": "16",
+              "name": "Sandwich Cookies|1_24_2_4"
+            },
+            {
+              "count": "16",
+              "name": "Sports Drinks|1_5_8_1"
+            },
+            {
+              "count": "15",
+              "name": "Frozen Pies & Pastries|1_15_5_3"
+            },
+            {
+              "count": "14",
+              "name": "Gelatin & Pudding|1_11_8_2"
+            },
+            {
+              "count": "13",
+              "name": "Pickles|1_20_6_8"
+            },
+            {
+              "count": "13",
+              "name": "Pudding|1_24_6_2"
+            },
+            {
+              "count": "12",
+              "name": "Oatmeal & Hot Cereal|1_7_2_4"
+            },
+            {
+              "count": "11",
+              "name": "Frozen Dipped Fruit|1_15_6_2"
+            },
+            {
+              "count": "11",
+              "name": "Milk Alternatives|1_11_4_8"
+            },
+            {
+              "count": "11",
+              "name": "Nuts, Seeds & Snacks|1_23_3_3"
+            },
+            {
+              "count": "11",
+              "name": "Sandwich Bread|1_2_10_1"
+            },
+            {
+              "count": "10",
+              "name": "Mixed Berries & Fruits|1_15_6_7"
+            },
+            {
+              "count": "10",
+              "name": "Muffins & Scones|1_2_1_2"
+            },
+            {
+              "count": "10",
+              "name": "Seasonal & Stone Fruit|1_23_1_9"
+            },
+            {
+              "count": "10",
+              "name": "Vegetable & Tomato Juice|1_5_5_18"
+            },
+            {
+              "count": "9",
+              "name": "Berry & Blends|1_5_5_2"
+            },
+            {
+              "count": "9",
+              "name": "Cereal Bars & Bites|1_7_1_1"
+            },
+            {
+              "count": "9",
+              "name": "Grapes|1_23_1_6"
+            },
+            {
+              "count": "8",
+              "name": "Bread Mix|1_20_16_1"
+            },
+            {
+              "count": "8",
+              "name": "English Muffins|1_2_4_4"
+            },
+            {
+              "count": "8",
+              "name": "Sun Care & Sunscreen|1_17_17_19"
+            },
+            {
+              "count": "7",
+              "name": "1st Foods|1_1_4_1"
+            },
+            {
+              "count": "7",
+              "name": "Baking Extracts|1_20_14_1"
+            },
+            {
+              "count": "7",
+              "name": "Breakfast Loaves|1_2_4_1"
+            },
+            {
+              "count": "7",
+              "name": "Brownies & Bar Mix|1_20_16_2"
+            },
+            {
+              "count": "7",
+              "name": "Frozen Berries|1_15_6_1"
+            },
+            {
+              "count": "7",
+              "name": "Melons|1_23_1_7"
+            },
+            {
+              "count": "7",
+              "name": "Pears|1_23_1_8"
+            },
+            {
+              "count": "6",
+              "name": "Bagels|1_2_1_1"
+            },
+            {
+              "count": "6",
+              "name": "Bakery Snacks|1_2_7_1"
+            },
+            {
+              "count": "6",
+              "name": "Granola & Muesli|1_7_2_3"
+            },
+            {
+              "count": "6",
+              "name": "Packaged Vegetables|1_23_4_4"
+            },
+            {
+              "count": "6",
+              "name": "Rolls & Pastry Dough|1_20_16_13"
+            },
+            {
+              "count": "6",
+              "name": "Shredded Cheese|1_11_11_7"
+            },
+            {
+              "count": "5",
+              "name": "3rd Foods|1_1_4_3"
+            },
+            {
+              "count": "5",
+              "name": "Applesauce|1_24_4_1"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Waffles|1_15_4_12"
+            },
+            {
+              "count": "5",
+              "name": "Probiotic Yogurt & Kefir|1_11_8_3"
+            },
+            {
+              "count": "5",
+              "name": "Protein Bars|1_102_5_3"
+            },
+            {
+              "count": "5",
+              "name": "Smoothies|1_5_5_16"
+            },
+            {
+              "count": "5",
+              "name": "Sparkling & Seltzer|1_5_10_2"
+            },
+            {
+              "count": "5",
+              "name": "Toaster Pastries|1_7_7_1"
+            },
+            {
+              "count": "4",
+              "name": "Avocados|1_23_1_2"
+            },
+            {
+              "count": "4",
+              "name": "Candy|1_24_14_1"
+            },
+            {
+              "count": "4",
+              "name": "Donuts|1_2_4_3"
+            },
+            {
+              "count": "4",
+              "name": "Flavored Syrups|1_5_3_6"
+            },
+            {
+              "count": "4",
+              "name": "Frozen Whipped Toppings|1_15_5_5"
+            },
+            {
+              "count": "4",
+              "name": "Ice Cream Sandwiches|1_15_12_7"
+            },
+            {
+              "count": "4",
+              "name": "Milk - Flavored|1_11_4_6"
+            },
+            {
+              "count": "4",
+              "name": "Olives|1_20_6_1"
+            },
+            {
+              "count": "4",
+              "name": "Peppers|1_23_2_15"
+            },
+            {
+              "count": "4",
+              "name": "String & Snack Cheese|1_11_11_9"
+            },
+            {
+              "count": "4",
+              "name": "Whipping Cream|1_11_4_9"
+            },
+            {
+              "count": "3",
+              "name": "Applesauce|1_9_2_2"
+            },
+            {
+              "count": "3",
+              "name": "Bananas|1_23_1_3"
+            },
+            {
+              "count": "3",
+              "name": "Bite Sized Ice Cream|1_15_12_1"
+            },
+            {
+              "count": "3",
+              "name": "Chocolate|1_24_16_1"
+            },
+            {
+              "count": "3",
+              "name": "Cookies|1_24_2_2"
+            },
+            {
+              "count": "3",
+              "name": "Frozen Mixed Vegetables|1_15_10_5"
+            },
+            {
+              "count": "3",
+              "name": "Frozen Yogurt|1_15_12_4"
+            },
+            {
+              "count": "3",
+              "name": "Granola Bars|1_7_1_3"
+            },
+            {
+              "count": "3",
+              "name": "Milk|1_11_4_5"
+            },
+            {
+              "count": "3",
+              "name": "Orange Juice|1_5_5_12"
+            },
+            {
+              "count": "3",
+              "name": "Ovenware - Foil|1_18_17_3"
+            },
+            {
+              "count": "3",
+              "name": "Pie Crust & Pastry Shell|1_20_16_10"
+            },
+            {
+              "count": "3",
+              "name": "Plant Protein Shakes|1_102_5_2"
+            },
+            {
+              "count": "2",
+              "name": "Baby Cereal|1_1_4_4"
+            },
+            {
+              "count": "2",
+              "name": "Cookie Dough|1_20_16_4"
+            },
+            {
+              "count": "2",
+              "name": "Cream Cheese|1_11_11_2"
+            },
+            {
+              "count": "2",
+              "name": "Cucumbers|1_23_2_10"
+            },
+            {
+              "count": "2",
+              "name": "Dietary Alternatives|1_15_12_2"
+            },
+            {
+              "count": "2",
+              "name": "Dinner Rolls|1_2_5_1"
+            },
+            {
+              "count": "2",
+              "name": "Flatbread & Pita Bread|1_2_9_2"
+            },
+            {
+              "count": "2",
+              "name": "Frozen Smoothies|1_15_6_5"
+            },
+            {
+              "count": "2",
+              "name": "Fruit & Vegetable Chips|1_24_1_3"
+            },
+            {
+              "count": "2",
+              "name": "Gelatin & Jello Mix|1_20_16_6"
+            },
+            {
+              "count": "2",
+              "name": "Ketchup|1_20_1_1"
+            },
+            {
+              "count": "2",
+              "name": "Packaged Salads|1_23_4_3"
+            },
+            {
+              "count": "2",
+              "name": "Pies, Tarts & Cobblers|1_2_8_3"
+            },
+            {
+              "count": "2",
+              "name": "Powdered Drink Mix|1_5_11_1"
+            },
+            {
+              "count": "2",
+              "name": "Wafer Cookies|1_24_2_6"
+            },
+            {
+              "count": "1",
+              "name": "Apple Juice & Cider|1_5_5_1"
+            },
+            {
+              "count": "1",
+              "name": "Bakery Beverages & Snack|1_2_11_1"
+            },
+            {
+              "count": "1",
+              "name": "Baking Chips|1_20_14_4"
+            },
+            {
+              "count": "1",
+              "name": "Bulk Herbs & Spices|1_23_5_5"
+            },
+            {
+              "count": "1",
+              "name": "Cereal - Natural/Organic|1_7_2_2"
+            },
+            {
+              "count": "1",
+              "name": "Cheddar & Jack Cheese|1_12_2_4"
+            },
+            {
+              "count": "1",
+              "name": "Cheesecake & Cream Cakes|1_2_8_1"
+            },
+            {
+              "count": "1",
+              "name": "Classic Cakes & Cupcakes|1_2_13_2"
+            },
+            {
+              "count": "1",
+              "name": "Cottage Cheese|1_11_11_1"
+            },
+            {
+              "count": "1",
+              "name": "Eggnog|1_11_4_3"
+            },
+            {
+              "count": "1",
+              "name": "Enhanced Water|1_5_10_1"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Bread & Buns|1_15_3_1"
+            },
+            {
+              "count": "1",
+              "name": "Fruit & Grain Bars|1_7_1_2"
+            },
+            {
+              "count": "1",
+              "name": "Fruit Cups & Pouches|1_24_4_2"
+            },
+            {
+              "count": "1",
+              "name": "Fruit Punch|1_5_5_5"
+            },
+            {
+              "count": "1",
+              "name": "Gelato|1_15_12_5"
+            },
+            {
+              "count": "1",
+              "name": "Graham Crackers|1_24_2_3"
+            },
+            {
+              "count": "1",
+              "name": "Juice Packs|1_5_5_8"
+            },
+            {
+              "count": "1",
+              "name": "Kosher Deli|1_12_9_4"
+            },
+            {
+              "count": "1",
+              "name": "Lemonade & Limeade|1_5_5_10"
+            },
+            {
+              "count": "1",
+              "name": "Lettuce & Greens|1_23_2_12"
+            },
+            {
+              "count": "1",
+              "name": "Marinated Vegetables|1_20_6_12"
+            },
+            {
+              "count": "1",
+              "name": "Milk - Lactose Free|1_11_4_7"
+            },
+            {
+              "count": "1",
+              "name": "Nutrition Bars|1_7_1_4"
+            },
+            {
+              "count": "1",
+              "name": "Olives - Specialty|1_20_6_2"
+            },
+            {
+              "count": "1",
+              "name": "Onions & Garlic|1_23_2_14"
+            },
+            {
+              "count": "1",
+              "name": "Orange Soda|1_5_7_5"
+            },
+            {
+              "count": "1",
+              "name": "Other Appetizers|1_15_2_4"
+            },
+            {
+              "count": "1",
+              "name": "Other Frozen Juices|1_15_7_4"
+            },
+            {
+              "count": "1",
+              "name": "Other Frozen Vegetables|1_15_10_8"
+            },
+            {
+              "count": "1",
+              "name": "Ovenware|1_18_17_2"
+            },
+            {
+              "count": "1",
+              "name": "Pancake & Waffle Mix|1_7_5_1"
+            },
+            {
+              "count": "1",
+              "name": "Peanut Butter & Spreads|1_20_1_6"
+            },
+            {
+              "count": "1",
+              "name": "Peppers & Chilis|1_13_2_4"
+            },
+            {
+              "count": "1",
+              "name": "Pie Filling|1_20_16_11"
+            },
+            {
+              "count": "1",
+              "name": "Pineapple Juice|1_5_5_13"
+            },
+            {
+              "count": "1",
+              "name": "Potato Chips & Crisps|1_24_1_8"
+            },
+            {
+              "count": "1",
+              "name": "Potatoes & Yams|1_23_2_16"
+            },
+            {
+              "count": "1",
+              "name": "Powdered & Canned Milk|1_20_14_11"
+            },
+            {
+              "count": "1",
+              "name": "Relish & Chutney|1_20_6_11"
+            },
+            {
+              "count": "1",
+              "name": "Sandwich Cheese|1_11_11_6"
+            },
+            {
+              "count": "1",
+              "name": "Sandwich Rolls|1_2_5_4"
+            },
+            {
+              "count": "1",
+              "name": "Sherbet & Sorbet|1_15_12_11"
+            },
+            {
+              "count": "1",
+              "name": "Sparkling Juice|1_5_5_17"
+            },
+            {
+              "count": "1",
+              "name": "Specialty Vegetables|1_23_2_19"
+            },
+            {
+              "count": "1",
+              "name": "Still Water|1_5_10_3"
+            },
+            {
+              "count": "1",
+              "name": "Sugar|1_20_14_12"
+            },
+            {
+              "count": "1",
+              "name": "Tomatoes|1_23_2_20"
+            },
+            {
+              "count": "1",
+              "name": "Whey Protein Shakes|1_102_5_6"
+            }
+          ],
+          "toppings": [
+            {
+              "count": "30",
+              "name": "Fruit"
+            },
+            {
+              "count": "26",
+              "name": "No Toppings"
+            },
+            {
+              "count": "3",
+              "name": "Granola"
+            },
+            {
+              "count": "2",
+              "name": "Nuts"
+            },
+            {
+              "count": "1",
+              "name": "Banana"
+            },
+            {
+              "count": "1",
+              "name": "Cherry"
+            },
+            {
+              "count": "1",
+              "name": "Chocolate Chips"
+            },
+            {
+              "count": "1",
+              "name": "Honey"
+            },
+            {
+              "count": "1",
+              "name": "Mango"
+            },
+            {
+              "count": "1",
+              "name": "Mixed Berry"
+            },
+            {
+              "count": "1",
+              "name": "Passion Fruit"
+            },
+            {
+              "count": "1",
+              "name": "Streusel Topping"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

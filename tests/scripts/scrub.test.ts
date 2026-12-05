@@ -30,6 +30,13 @@ describe("scrub", () => {
       "authorization",
       "cookie",
       "uuid",
+      "memberId",
+      "hhid",
+      "userId",
+      "visitorId",
+      "zipCode",
+      "requestedZipcode",
+      "deliveryZipCode",
     ];
     for (const key of keys) {
       expect(scrub({ [key]: "secret" }), key).toEqual({ [key]: "<redacted>" });
@@ -37,6 +44,19 @@ describe("scrub", () => {
         [key.toUpperCase()]: "<redacted>",
       });
     }
+  });
+
+  it("replaces UUIDs inside strings", () => {
+    expect(scrub({ path: "/customers/335a3e82-812f-4599-805d-a6fa8e9fea46/stores" })).toEqual({
+      path: "/customers/<uuid>/stores",
+    });
+  });
+
+  it("replaces extra literal values the caller names, such as the recorder's ZIP code", () => {
+    expect(scrub({ note: "near 02215", count: 2215 }, ["02215"])).toEqual({
+      note: "near <redacted>",
+      count: 2215,
+    });
   });
 
   it("keeps product data", () => {

@@ -1,0 +1,3960 @@
+{
+  "request": {
+    "query": {
+      "url": "https://www.starmarket.com",
+      "pageurl": "https://www.starmarket.com",
+      "pagename": "search",
+      "rows": "30",
+      "start": "0",
+      "search-type": "keyword",
+      "storeid": "2576",
+      "featured": "true",
+      "q": "ground beef",
+      "sort": "",
+      "timezone": "America/New_York",
+      "dvid": "web-4.1search",
+      "channel": "instore",
+      "pp": "true",
+      "visitorId": "<redacted>",
+      "uuid": "<redacted>",
+      "pgm": "merch-banner",
+      "includeOffer": "true",
+      "banner": "starmarket"
+    }
+  },
+  "response": {
+    "appCode": "[PS: 200]",
+    "appMsg": "[PS: Success.]",
+    "banners": {
+      "appMsg": "Promo Keywords Not Found",
+      "appCode": "[MPK: 404]"
+    },
+    "dealIntent": false,
+    "primaryProducts": {
+      "response": {
+        "numFound": 885,
+        "disableTracking": false,
+        "start": 0,
+        "isExactMatch": true,
+        "docs": [
+          {
+            "status": "active",
+            "name": "Verde Grass Fed Organic Ground Beef 80/20 - 16 OZ",
+            "pid": "971098500",
+            "upc": "0085759810025",
+            "id": "971098500",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/971098500",
+            "rogCd": "ASHA",
+            "price": 11.99,
+            "basePrice": 11.99,
+            "basePricePer": 11.99,
+            "pricePer": 11.99,
+            "displayType": "-1",
+            "aisleId": "1_19_1_5",
+            "aisleName": "Beef|1_19_1",
+            "departmentName": "Meat & Seafood",
+            "shelfName": "Ground Beef",
+            "shelfNameWithId": "Ground Beef|1_19_1_5",
+            "aisleLocation": "Meat & Seafood",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_19_1",
+            "idOfShelf": "1_19_1_5",
+            "idOfDepartment": "1_19",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "3.5",
+              "reviewCount": "2",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "16",
+            "itemPackageQty": "1",
+            "itemRetailSect": "333",
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "Impossible Foods Made From Plants Burger Patties 2 Count - 8 Oz",
+            "pid": "970004172",
+            "upc": "0081669702101",
+            "id": "970004172",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/970004172",
+            "rogCd": "ASHA",
+            "price": 7.49,
+            "basePrice": 7.49,
+            "basePricePer": 14.98,
+            "pricePer": 14.98,
+            "displayType": "-1",
+            "aisleId": "1_19_1_5",
+            "aisleName": "Beef|1_19_1",
+            "departmentName": "Meat & Seafood",
+            "shelfName": "Ground Beef",
+            "shelfNameWithId": "Ground Beef|1_19_1_5",
+            "aisleLocation": "Meat & Seafood",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_19_1",
+            "idOfShelf": "1_19_1_5",
+            "idOfDepartment": "1_19",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "4.6",
+              "reviewCount": "4661",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "8",
+            "itemPackageQty": "1",
+            "itemRetailSect": "333",
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "Impossible Steak Bites Meat From Plants 10 Oz - 10 OZ",
+            "pid": "971196759",
+            "upc": "0081669702116",
+            "id": "971196759",
+            "storeId": "2576",
+            "featured": true,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/971196759",
+            "rogCd": "ASHA",
+            "price": 9.99,
+            "basePrice": 9.99,
+            "basePricePer": 15.98,
+            "pricePer": 15.98,
+            "displayType": "-1",
+            "aisleId": "1_19_6_1",
+            "aisleName": "Prepared & Frozen Meat|1_19_6",
+            "departmentName": "Meat & Seafood",
+            "shelfName": "Beef",
+            "shelfNameWithId": "Beef|1_19_6_1",
+            "aisleLocation": "Meat & Seafood",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_19_6",
+            "idOfShelf": "1_19_6_1",
+            "idOfDepartment": "1_19",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "deliveryItemQty": 8,
+              "pickupItemQty": 8,
+              "instoreItemQty": 8,
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "5.0",
+              "reviewCount": "3",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "10",
+            "itemPackageQty": "1",
+            "itemRetailSect": "333",
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "80% Lean 20% Fat Ground Beef Value Pack - 3 Lb",
+            "pid": "188100109",
+            "upc": "0020164800000",
+            "id": "188100109",
+            "storeId": "2576",
+            "featured": false,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 38,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/188100109",
+            "rogCd": "ASHA",
+            "price": 14.97,
+            "promoDescription": "Safeway Club Price: $4.99 lb SAVE up to: $0.5 lb",
+            "promoText": " $4.99 lb SAVE up to: $0.5 lb",
+            "promoType": "P",
+            "promoEndDate": "2026-12-31T23:59:00",
+            "basePrice": 16.47,
+            "basePricePer": 5.49,
+            "pricePer": 4.99,
+            "displayType": "2",
+            "aisleId": "1_19_1_5",
+            "aisleName": "Beef|1_19_1",
+            "departmentName": "Meat & Seafood",
+            "shelfName": "Ground Beef",
+            "shelfNameWithId": "Ground Beef|1_19_1_5",
+            "aisleLocation": "Meat & Seafood",
+            "snapEligible": true,
+            "unitOfMeasure": "LB",
+            "sellByWeight": "P",
+            "averageWeight": ["3.000"],
+            "unitQuantity": "LB",
+            "displayUnitQuantityText": "ea",
+            "displayEstimateText": "approx",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "3.000",
+            "maxWeight": "3.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_19_1",
+            "idOfShelf": "1_19_1_5",
+            "idOfDepartment": "1_19",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "4.5",
+              "reviewCount": "4054",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "true",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "1",
+            "itemPackageQty": "1",
+            "bestSellerRank": 1,
+            "itemRetailSect": "333",
+            "badges": [
+              {
+                "badgeName": "Bestseller",
+                "color": "PRIMARY",
+                "isStrikethrough": false,
+                "isBoldText": false
+              }
+            ],
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          },
+          {
+            "status": "active",
+            "name": "Signature SELECT 80% Lean 20% Fat Ground Beef - 1.00 Lb",
+            "pid": "188100054",
+            "upc": "0020169200000",
+            "id": "188100054",
+            "storeId": "2576",
+            "featured": false,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 51,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/188100054",
+            "rogCd": "ASHA",
+            "price": 5.99,
+            "promoDescription": "Safeway Club Price: $5.99 lb SAVE up to: $0.5 lb",
+            "promoText": " $5.99 lb SAVE up to: $0.5 lb",
+            "promoType": "P",
+            "promoEndDate": "2026-12-31T23:59:00",
+            "basePrice": 6.49,
+            "basePricePer": 6.49,
+            "pricePer": 5.99,
+            "displayType": "2",
+            "aisleId": "1_19_1_5",
+            "aisleName": "Beef|1_19_1",
+            "departmentName": "Meat & Seafood",
+            "shelfName": "Ground Beef",
+            "shelfNameWithId": "Ground Beef|1_19_1_5",
+            "aisleLocation": "Meat & Seafood",
+            "snapEligible": true,
+            "unitOfMeasure": "LB",
+            "sellByWeight": "P",
+            "averageWeight": ["1.000"],
+            "unitQuantity": "LB",
+            "displayUnitQuantityText": "ea",
+            "displayEstimateText": "approx",
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "1.000",
+            "maxWeight": "6.000",
+            "isHhcProduct": false,
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "triggerQuantity": 0,
+            "idOfAisle": "1_19_1",
+            "idOfShelf": "1_19_1_5",
+            "idOfDepartment": "1_19",
+            "warnings": [{}],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "shipping": "0"
+            },
+            "productReview": {
+              "avgRating": "4.4",
+              "reviewCount": "1778",
+              "isReviewWriteEligible": "true",
+              "isReviewDisplayEligible": "true",
+              "isForOnetimeReview": "false",
+              "reviewTemplateType": "default"
+            },
+            "itemSizeQty": "1",
+            "itemPackageQty": "1",
+            "itemRetailSect": "333",
+            "labels": [
+              {
+                "labelName": "SNAP",
+                "accessibilityText": "snap",
+                "replacePlaceholder": false,
+                "isBoldText": false,
+                "labelTypeAsLink": false,
+                "isLabelAppOnly": false
+              }
+            ],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          }
+        ]
+      },
+      "appCode": "[GR200#A-CT: 200] [PP: 200] [SD200]",
+      "appMsg": "[GR : SUCCESS., A-CT: Success.] [PP: Skipped Past Purchase service call.] [SD: Success.]",
+      "adRequestUrl": "/v2.3/products?determined-banner=rb&banner=rb&vt=Search&po=InGrid&ss=2,4,6,10,12,16,20,24,28,32,33,34,35,36,37,38&txid=ProductAlike&store=2576INS&q=ground%20beef&rb=starmarket&rc=pn:search&dc=Web&txpath=1_19_1_5,1_19_1_3,1_19_1_4,1_19_6_1,1_19_1_2",
+      "pgmName": "search-products",
+      "order": "1",
+      "facet_counts": {
+        "facet_ranges": {
+          "price": [
+            {
+              "count": 0,
+              "start": "*",
+              "end": "0"
+            },
+            {
+              "count": 379,
+              "start": "0",
+              "end": "5"
+            },
+            {
+              "count": 327,
+              "start": "5",
+              "end": "10"
+            },
+            {
+              "count": 94,
+              "start": "10",
+              "end": "15"
+            },
+            {
+              "count": 59,
+              "start": "15",
+              "end": "25"
+            },
+            {
+              "count": 30,
+              "start": "25",
+              "end": "100"
+            },
+            {
+              "count": 1,
+              "start": "100",
+              "end": "500"
+            }
+          ]
+        },
+        "dynamic_facets": [
+          {
+            "facetId": "offerType",
+            "displayText": "Offer Type",
+            "filters": [
+              {
+                "count": "563",
+                "name": "N"
+              },
+              {
+                "count": "322",
+                "name": "Y"
+              }
+            ]
+          },
+          {
+            "facetId": "departmentName",
+            "displayText": "Department",
+            "filters": [
+              {
+                "count": "402",
+                "name": "Meat & Seafood"
+              },
+              {
+                "count": "115",
+                "name": "Frozen Foods"
+              },
+              {
+                "count": "78",
+                "name": "Fruits & Vegetables"
+              },
+              {
+                "count": "72",
+                "name": "Condiments, Spice & Bake"
+              },
+              {
+                "count": "70",
+                "name": "Canned Goods & Soups"
+              },
+              {
+                "count": "60",
+                "name": "Deli"
+              },
+              {
+                "count": "19",
+                "name": "Grains, Pasta & Sides"
+              },
+              {
+                "count": "18",
+                "name": "Pet Care"
+              },
+              {
+                "count": "17",
+                "name": "Dairy, Eggs & Cheese"
+              },
+              {
+                "count": "14",
+                "name": "Bread & Bakery"
+              },
+              {
+                "count": "7",
+                "name": "Cookies, Snacks & Candy"
+              },
+              {
+                "count": "6",
+                "name": "Baby Care"
+              },
+              {
+                "count": "4",
+                "name": "Beverages"
+              },
+              {
+                "count": "1",
+                "name": "International Cuisine"
+              },
+              {
+                "count": "1",
+                "name": "Paper, Cleaning & Home"
+              },
+              {
+                "count": "1",
+                "name": "Personal Care & Health"
+              }
+            ]
+          },
+          {
+            "facetId": "beef_cut",
+            "displayText": "Beef Cut",
+            "filters": [
+              {
+                "count": "43",
+                "name": "Ground Beef"
+              },
+              {
+                "count": "7",
+                "name": "Ribeye"
+              },
+              {
+                "count": "7",
+                "name": "Strip"
+              },
+              {
+                "count": "6",
+                "name": "Chuck"
+              },
+              {
+                "count": "5",
+                "name": "Round"
+              },
+              {
+                "count": "4",
+                "name": "Sirloin"
+              },
+              {
+                "count": "4",
+                "name": "Tenderloin"
+              },
+              {
+                "count": "3",
+                "name": "Brisket"
+              },
+              {
+                "count": "3",
+                "name": "Ribs"
+              },
+              {
+                "count": "3",
+                "name": "Stew Meat"
+              },
+              {
+                "count": "2",
+                "name": "Loin"
+              },
+              {
+                "count": "2",
+                "name": "Other Cuts"
+              },
+              {
+                "count": "2",
+                "name": "Roast"
+              },
+              {
+                "count": "2",
+                "name": "T-Bone"
+              },
+              {
+                "count": "1",
+                "name": "Sausage"
+              },
+              {
+                "count": "1",
+                "name": "Sirloin Tip"
+              }
+            ]
+          },
+          {
+            "facetId": "beef_fat_content",
+            "displayText": "Beef Fat Content",
+            "filters": [
+              {
+                "count": "5",
+                "name": "90/10 (lean/fat)"
+              },
+              {
+                "count": "4",
+                "name": "80/20 (Lean/Fat)"
+              },
+              {
+                "count": "4",
+                "name": "90/10 (Lean/Fat)"
+              },
+              {
+                "count": "3",
+                "name": "85/15 (Lean/Fat)"
+              },
+              {
+                "count": "2",
+                "name": "72/28 (lean/fat)"
+              },
+              {
+                "count": "2",
+                "name": "75/25 (Lean/Fat)"
+              },
+              {
+                "count": "2",
+                "name": "93/7 (Lean/Fat)"
+              },
+              {
+                "count": "2",
+                "name": "93/7 (lean/fat)"
+              },
+              {
+                "count": "1",
+                "name": "57/43 (lean/fat)"
+              },
+              {
+                "count": "1",
+                "name": "80/20 (lean/fat)"
+              },
+              {
+                "count": "1",
+                "name": "85/15 (lean/fat)"
+              },
+              {
+                "count": "1",
+                "name": "95/5 (Lean/Fat)"
+              },
+              {
+                "count": "1",
+                "name": "96/4 (Lean/Fat)"
+              }
+            ]
+          },
+          {
+            "facetId": "brand",
+            "displayText": "Brand",
+            "filters": [
+              {
+                "count": "137",
+                "name": "Signature Select"
+              },
+              {
+                "count": "25",
+                "name": "McCormick"
+              },
+              {
+                "count": "22",
+                "name": "Boar's Head"
+              },
+              {
+                "count": "19",
+                "name": "Hillshire Farm"
+              },
+              {
+                "count": "17",
+                "name": "Morningstar Farms"
+              },
+              {
+                "count": "17",
+                "name": "Perdue"
+              },
+              {
+                "count": "16",
+                "name": "Johnsonville"
+              },
+              {
+                "count": "16",
+                "name": "OPEN NATURE"
+              },
+              {
+                "count": "15",
+                "name": "Lucerne"
+              },
+              {
+                "count": "14",
+                "name": "Primo Taglio"
+              },
+              {
+                "count": "13",
+                "name": "O Organics"
+              },
+              {
+                "count": "12",
+                "name": "Impossible"
+              },
+              {
+                "count": "12",
+                "name": "Oscar Mayer"
+              },
+              {
+                "count": "11",
+                "name": "Meat Counter"
+              },
+              {
+                "count": "10",
+                "name": "Butterball"
+              },
+              {
+                "count": "8",
+                "name": "Applegate"
+              },
+              {
+                "count": "8",
+                "name": "Beyond Meat"
+              },
+              {
+                "count": "8",
+                "name": "JIMMY DEAN"
+              },
+              {
+                "count": "8",
+                "name": "Swanson"
+              },
+              {
+                "count": "7",
+                "name": "GARDEIN"
+              },
+              {
+                "count": "7",
+                "name": "HORMEL"
+              },
+              {
+                "count": "7",
+                "name": "Jones Dairy Farm"
+              },
+              {
+                "count": "7",
+                "name": "Kettle & Fire"
+              },
+              {
+                "count": "7",
+                "name": "Purina ONE"
+              },
+              {
+                "count": "7",
+                "name": "Signature Farms"
+              },
+              {
+                "count": "7",
+                "name": "TYSON"
+              },
+              {
+                "count": "6",
+                "name": "Al Fresco"
+              },
+              {
+                "count": "6",
+                "name": "Bubba Burger"
+              },
+              {
+                "count": "6",
+                "name": "Hamburger Helper"
+              },
+              {
+                "count": "6",
+                "name": "Hatfield"
+              },
+              {
+                "count": "6",
+                "name": "Kinders"
+              },
+              {
+                "count": "6",
+                "name": "Pavilions"
+              },
+              {
+                "count": "6",
+                "name": "Premio"
+              },
+              {
+                "count": "6",
+                "name": "Verde Farms"
+              },
+              {
+                "count": "5",
+                "name": "BANQUET"
+              },
+              {
+                "count": "5",
+                "name": "Boston Market"
+              },
+              {
+                "count": "5",
+                "name": "CHEF BOYARDEE"
+              },
+              {
+                "count": "5",
+                "name": "Hormel"
+              },
+              {
+                "count": "5",
+                "name": "Kevin's Natural Foods"
+              },
+              {
+                "count": "5",
+                "name": "Open Nature"
+              },
+              {
+                "count": "5",
+                "name": "Stouffer's"
+              },
+              {
+                "count": "4",
+                "name": "Better Than Bouillon"
+              },
+              {
+                "count": "4",
+                "name": "OLD EL PASO"
+              },
+              {
+                "count": "4",
+                "name": "Pacific Foods"
+              },
+              {
+                "count": "4",
+                "name": "PRE"
+              },
+              {
+                "count": "3",
+                "name": "Actual Veggies"
+              },
+              {
+                "count": "3",
+                "name": "Badia"
+              },
+              {
+                "count": "3",
+                "name": "Boca"
+              },
+              {
+                "count": "3",
+                "name": "Buddig"
+              }
+            ]
+          },
+          {
+            "facetId": "meat_type",
+            "displayText": "Meat Type",
+            "filters": [
+              {
+                "count": "79",
+                "name": "Turkey"
+              },
+              {
+                "count": "64",
+                "name": "Beef"
+              },
+              {
+                "count": "58",
+                "name": "Pork"
+              },
+              {
+                "count": "54",
+                "name": "Chicken"
+              },
+              {
+                "count": "10",
+                "name": "Ham"
+              },
+              {
+                "count": "3",
+                "name": "Plant-Based"
+              },
+              {
+                "count": "3",
+                "name": "Veal"
+              },
+              {
+                "count": "2",
+                "name": "Vegetarian"
+              },
+              {
+                "count": "1",
+                "name": "Clam"
+              },
+              {
+                "count": "1",
+                "name": "Roast Beef"
+              },
+              {
+                "count": "1",
+                "name": "Variety"
+              },
+              {
+                "count": "1",
+                "name": "Venison"
+              }
+            ]
+          },
+          {
+            "facetId": "condition",
+            "displayText": "Condition",
+            "filters": [
+              {
+                "count": "132",
+                "name": "Fresh"
+              },
+              {
+                "count": "75",
+                "name": "Frozen"
+              },
+              {
+                "count": "10",
+                "name": "Preserved"
+              },
+              {
+                "count": "3",
+                "name": "Fresh Cut"
+              },
+              {
+                "count": "3",
+                "name": "Fully Cooked"
+              },
+              {
+                "count": "2",
+                "name": "Previously Frozen"
+              }
+            ]
+          },
+          {
+            "facetId": "beef_form",
+            "displayText": "Beef Form",
+            "filters": [
+              {
+                "count": "11",
+                "name": "Ground"
+              },
+              {
+                "count": "10",
+                "name": "Patties"
+              },
+              {
+                "count": "7",
+                "name": "Steak"
+              },
+              {
+                "count": "5",
+                "name": "Ground Beef"
+              },
+              {
+                "count": "4",
+                "name": "Strips"
+              },
+              {
+                "count": "3",
+                "name": "Roast"
+              },
+              {
+                "count": "1",
+                "name": "Cutlets"
+              },
+              {
+                "count": "1",
+                "name": "Filet Mignon"
+              },
+              {
+                "count": "1",
+                "name": "Meatballs"
+              },
+              {
+                "count": "1",
+                "name": "Shaved"
+              },
+              {
+                "count": "1",
+                "name": "Short Ribs"
+              },
+              {
+                "count": "1",
+                "name": "Slices"
+              },
+              {
+                "count": "1",
+                "name": "Stew Meat"
+              }
+            ]
+          },
+          {
+            "facetId": "product_weight",
+            "displayText": "Product Weight",
+            "filters": [
+              {
+                "count": "36",
+                "name": "1-2 Lb"
+              },
+              {
+                "count": "34",
+                "name": "< 1 Lb"
+              },
+              {
+                "count": "8",
+                "name": "12+ Lb"
+              },
+              {
+                "count": "4",
+                "name": "8-12 Lb"
+              },
+              {
+                "count": "3",
+                "name": "2-3 Lb"
+              },
+              {
+                "count": "2",
+                "name": "3-5 Lb"
+              }
+            ]
+          },
+          {
+            "facetId": "nutritionContent",
+            "displayText": "Nutrition Content",
+            "filters": [
+              {
+                "count": "189",
+                "name": "No Artificial Preservatives"
+              },
+              {
+                "count": "158",
+                "name": "No Artificial Colors"
+              },
+              {
+                "count": "114",
+                "name": "Artificial Sweetener Free"
+              },
+              {
+                "count": "99",
+                "name": "Carb-Conscious"
+              },
+              {
+                "count": "60",
+                "name": "No Added Sugars"
+              },
+              {
+                "count": "48",
+                "name": "Low Fat"
+              },
+              {
+                "count": "47",
+                "name": "Protein Pick"
+              },
+              {
+                "count": "41",
+                "name": "Dietitian's Top Pick"
+              },
+              {
+                "count": "28",
+                "name": "Low Sodium"
+              },
+              {
+                "count": "27",
+                "name": "No Artificial Flavors"
+              },
+              {
+                "count": "20",
+                "name": "Fiber Pick"
+              },
+              {
+                "count": "14",
+                "name": "Organic"
+              },
+              {
+                "count": "4",
+                "name": "Non GMO"
+              }
+            ]
+          },
+          {
+            "facetId": "turkey_fat_content",
+            "displayText": "Turkey Fat Content",
+            "filters": [
+              {
+                "count": "3",
+                "name": "93% Lean 7% Fat"
+              },
+              {
+                "count": "2",
+                "name": "80% Lean 20% Fat"
+              },
+              {
+                "count": "2",
+                "name": "99% Lean 1% Fat"
+              },
+              {
+                "count": "1",
+                "name": "85% Lean 15% Fat"
+              },
+              {
+                "count": "1",
+                "name": "90/10 (Lean/Fat)"
+              },
+              {
+                "count": "1",
+                "name": "93/7 (Lean/Fat)"
+              }
+            ]
+          },
+          {
+            "facetId": "bone",
+            "displayText": "Bone",
+            "filters": [
+              {
+                "count": "148",
+                "name": "Boneless"
+              },
+              {
+                "count": "41",
+                "name": "Bone-In"
+              },
+              {
+                "count": "3",
+                "name": "Bone-in"
+              }
+            ]
+          },
+          {
+            "facetId": "raising_method",
+            "displayText": "Raising Method",
+            "filters": [
+              {
+                "count": "32",
+                "name": "Conventional"
+              },
+              {
+                "count": "15",
+                "name": "Conventionally Raised"
+              },
+              {
+                "count": "10",
+                "name": "All Natural"
+              },
+              {
+                "count": "9",
+                "name": "No Antibiotics"
+              },
+              {
+                "count": "8",
+                "name": "Farm Raised"
+              },
+              {
+                "count": "8",
+                "name": "Grass Fed"
+              },
+              {
+                "count": "8",
+                "name": "Vegetarian Fed"
+              },
+              {
+                "count": "7",
+                "name": "Cage Free"
+              },
+              {
+                "count": "6",
+                "name": "Grass-fed"
+              },
+              {
+                "count": "3",
+                "name": "Antibiotics Free"
+              },
+              {
+                "count": "3",
+                "name": "Free Range"
+              },
+              {
+                "count": "3",
+                "name": "Grass-Fed"
+              },
+              {
+                "count": "2",
+                "name": "Group Raised"
+              },
+              {
+                "count": "2",
+                "name": "Never Tethered"
+              },
+              {
+                "count": "2",
+                "name": "Pork Raised With No Added Hormones or Steroids for Growth"
+              },
+              {
+                "count": "1",
+                "name": "Farm-Raised"
+              },
+              {
+                "count": "1",
+                "name": "Gestation Crate Free"
+              },
+              {
+                "count": "1",
+                "name": "Milk-Fed"
+              },
+              {
+                "count": "1",
+                "name": "No Added Hormones"
+              },
+              {
+                "count": "1",
+                "name": "No Added Hormones or Antibiotics"
+              },
+              {
+                "count": "1",
+                "name": "No Added Hormones or Steroids for Growth"
+              },
+              {
+                "count": "1",
+                "name": "Raised Without Antibiotics"
+              },
+              {
+                "count": "1",
+                "name": "Wild-Caught"
+              }
+            ]
+          },
+          {
+            "facetId": "preparation",
+            "displayText": "Preparation",
+            "filters": [
+              {
+                "count": "71",
+                "name": "Raw"
+              },
+              {
+                "count": "16",
+                "name": "Seasoned"
+              },
+              {
+                "count": "9",
+                "name": "Unseasoned"
+              },
+              {
+                "count": "7",
+                "name": "Patties"
+              },
+              {
+                "count": "4",
+                "name": "Fully Cooked"
+              },
+              {
+                "count": "4",
+                "name": "Marinated"
+              },
+              {
+                "count": "3",
+                "name": "Ready to Cook"
+              },
+              {
+                "count": "2",
+                "name": "Flame Broiled"
+              },
+              {
+                "count": "2",
+                "name": "Meatballs"
+              },
+              {
+                "count": "2",
+                "name": "Roasted"
+              },
+              {
+                "count": "2",
+                "name": "Smoked"
+              },
+              {
+                "count": "1",
+                "name": "Basted"
+              },
+              {
+                "count": "1",
+                "name": "Cooked"
+              },
+              {
+                "count": "1",
+                "name": "Frenched"
+              },
+              {
+                "count": "1",
+                "name": "Fried"
+              },
+              {
+                "count": "1",
+                "name": "Pre-Brined"
+              },
+              {
+                "count": "1",
+                "name": "Pre-Seasoned"
+              },
+              {
+                "count": "1",
+                "name": "Ready Cook"
+              },
+              {
+                "count": "1",
+                "name": "Seared"
+              },
+              {
+                "count": "1",
+                "name": "Slow Cooked"
+              },
+              {
+                "count": "1",
+                "name": "Slow-Smoked"
+              },
+              {
+                "count": "1",
+                "name": "Thinly Sliced"
+              }
+            ]
+          },
+          {
+            "facetId": "diet",
+            "displayText": "Diet",
+            "filters": [
+              {
+                "count": "124",
+                "name": "Vegetarian"
+              },
+              {
+                "count": "77",
+                "name": "Vegan"
+              },
+              {
+                "count": "65",
+                "name": "Keto Friendly"
+              },
+              {
+                "count": "40",
+                "name": "Diabetes Lifestyle"
+              },
+              {
+                "count": "36",
+                "name": "GLP-1 Friendly"
+              },
+              {
+                "count": "33",
+                "name": "Plant Based"
+              },
+              {
+                "count": "29",
+                "name": "Pescatarian"
+              },
+              {
+                "count": "15",
+                "name": "Heart Lifestyle"
+              },
+              {
+                "count": "14",
+                "name": "Paleo Friendly"
+              },
+              {
+                "count": "8",
+                "name": "Kosher"
+              }
+            ]
+          },
+          {
+            "facetId": "dietaryRestriction",
+            "displayText": "Dietary Restriction",
+            "filters": [
+              {
+                "count": "199",
+                "name": "Gluten Free"
+              },
+              {
+                "count": "8",
+                "name": "Soy Free"
+              },
+              {
+                "count": "4",
+                "name": "Tree Nut Free"
+              },
+              {
+                "count": "2",
+                "name": "Dairy Free"
+              },
+              {
+                "count": "1",
+                "name": "Egg Free"
+              },
+              {
+                "count": "1",
+                "name": "Peanut Free"
+              }
+            ]
+          },
+          {
+            "facetId": "is_snap_eligible",
+            "displayText": "SNAP",
+            "filters": [
+              {
+                "count": "860",
+                "name": "SNAP eligible"
+              }
+            ]
+          },
+          {
+            "facetId": "price",
+            "displayText": "Price",
+            "filters": [
+              {
+                "count": "0",
+                "start": "*",
+                "end": "0"
+              },
+              {
+                "count": "379",
+                "start": "0",
+                "end": "5"
+              },
+              {
+                "count": "327",
+                "start": "5",
+                "end": "10"
+              },
+              {
+                "count": "94",
+                "start": "10",
+                "end": "15"
+              },
+              {
+                "count": "59",
+                "start": "15",
+                "end": "25"
+              },
+              {
+                "count": "30",
+                "start": "25",
+                "end": "100"
+              },
+              {
+                "count": "1",
+                "start": "100",
+                "end": "500"
+              }
+            ]
+          }
+        ],
+        "facet_fields": {
+          "aisleName": [
+            {
+              "count": "98",
+              "name": "Beef|1_19_1"
+            },
+            {
+              "count": "94",
+              "name": "Sausage,Hot Dogs & Bacon|1_19_8"
+            },
+            {
+              "count": "79",
+              "name": "Prepared & Frozen Meat|1_19_6"
+            },
+            {
+              "count": "77",
+              "name": "Frozen Meals & Sides|1_15_8"
+            },
+            {
+              "count": "59",
+              "name": "Chicken & Turkey|1_19_2"
+            },
+            {
+              "count": "48",
+              "name": "Fresh Vegetables & Herbs|1_23_2"
+            },
+            {
+              "count": "46",
+              "name": "Deli Meat|1_12_4"
+            },
+            {
+              "count": "37",
+              "name": "Seasoning,Spices & Herbs|1_20_13"
+            },
+            {
+              "count": "33",
+              "name": "Pork|1_19_5"
+            },
+            {
+              "count": "32",
+              "name": "Stocks, Broth & Bouillon|1_9_9"
+            },
+            {
+              "count": "31",
+              "name": "Salami & Lunch Meats|1_19_7"
+            },
+            {
+              "count": "29",
+              "name": "Sauce, Marinades & Mixes|1_20_10"
+            },
+            {
+              "count": "19",
+              "name": "Packaged Produce|1_23_4"
+            },
+            {
+              "count": "16",
+              "name": "Dog Care|1_22_4"
+            },
+            {
+              "count": "13",
+              "name": "Frozen Breakfast|1_15_4"
+            },
+            {
+              "count": "11",
+              "name": "Fresh Fruits|1_23_1"
+            },
+            {
+              "count": "10",
+              "name": "Canned Meals|1_9_3"
+            },
+            {
+              "count": "10",
+              "name": "Canned Meat|1_9_4"
+            },
+            {
+              "count": "10",
+              "name": "Deli Sides & Meals|1_12_6"
+            },
+            {
+              "count": "9",
+              "name": "Skillet Dinners & Sides|1_6_12"
+            },
+            {
+              "count": "8",
+              "name": "Buns & Rolls|1_2_5"
+            },
+            {
+              "count": "8",
+              "name": "Cheese|1_11_11"
+            },
+            {
+              "count": "8",
+              "name": "Frozen Appetizers|1_15_2"
+            },
+            {
+              "count": "8",
+              "name": "Pasta Sauce|1_6_5"
+            },
+            {
+              "count": "7",
+              "name": "Frozen Vegetables|1_15_10"
+            },
+            {
+              "count": "7",
+              "name": "Soups & Ramen|1_9_8"
+            },
+            {
+              "count": "6",
+              "name": "Canned Tomatoes|1_9_6"
+            },
+            {
+              "count": "6",
+              "name": "Formula & Baby Food|1_1_4"
+            },
+            {
+              "count": "5",
+              "name": "French Fries & Potatoes|1_15_1"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Bread|1_15_3"
+            },
+            {
+              "count": "5",
+              "name": "Jerky & Meat Snacks|1_24_7"
+            },
+            {
+              "count": "4",
+              "name": "Canned Vegetables|1_9_7"
+            },
+            {
+              "count": "4",
+              "name": "Fish & Shellfish|1_19_3"
+            },
+            {
+              "count": "4",
+              "name": "Lamb|1_19_4"
+            },
+            {
+              "count": "4",
+              "name": "Milk & Cream|1_11_4"
+            },
+            {
+              "count": "3",
+              "name": "Butter & Sour Cream|1_11_1"
+            },
+            {
+              "count": "3",
+              "name": "Deli Cheese|1_12_2"
+            },
+            {
+              "count": "3",
+              "name": "Jam,Spreads & Condiments|1_20_1"
+            },
+            {
+              "count": "3",
+              "name": "Sandwich Breads|1_2_10"
+            },
+            {
+              "count": "2",
+              "name": "Baking Ingredients|1_20_14"
+            },
+            {
+              "count": "2",
+              "name": "Cat Care|1_22_2"
+            },
+            {
+              "count": "2",
+              "name": "Eggs|1_11_3"
+            },
+            {
+              "count": "2",
+              "name": "Tortillas, Tacos & Wraps|1_2_12"
+            },
+            {
+              "count": "1",
+              "name": "Baguettes & French Bread|1_2_2"
+            },
+            {
+              "count": "1",
+              "name": "Canned Beans|1_9_1"
+            },
+            {
+              "count": "1",
+              "name": "Coffee|1_5_3"
+            },
+            {
+              "count": "1",
+              "name": "Crackers|1_24_3"
+            },
+            {
+              "count": "1",
+              "name": "Deli Salads|1_12_5"
+            },
+            {
+              "count": "1",
+              "name": "Energy Drinks & Shots|1_5_4"
+            },
+            {
+              "count": "1",
+              "name": "Hardware & Home Needs|1_18_7"
+            },
+            {
+              "count": "1",
+              "name": "Hispanic Foods|1_13_2"
+            },
+            {
+              "count": "1",
+              "name": "Pasta|1_6_4"
+            },
+            {
+              "count": "1",
+              "name": "Pickles, Relish & Olives|1_20_6"
+            },
+            {
+              "count": "1",
+              "name": "Rice Side Dishes|1_6_10"
+            },
+            {
+              "count": "1",
+              "name": "Salsa & Dips|1_24_11"
+            },
+            {
+              "count": "1",
+              "name": "Skin Care & Cosmetics|1_17_17"
+            },
+            {
+              "count": "1",
+              "name": "Soft Drinks|1_5_7"
+            },
+            {
+              "count": "1",
+              "name": "Water & Sparkling Water|1_5_10"
+            }
+          ],
+          "beef_cut": [
+            {
+              "count": "43",
+              "name": "Ground Beef"
+            },
+            {
+              "count": "7",
+              "name": "Ribeye"
+            },
+            {
+              "count": "7",
+              "name": "Strip"
+            },
+            {
+              "count": "6",
+              "name": "Chuck"
+            },
+            {
+              "count": "5",
+              "name": "Round"
+            },
+            {
+              "count": "4",
+              "name": "Sirloin"
+            },
+            {
+              "count": "4",
+              "name": "Tenderloin"
+            },
+            {
+              "count": "3",
+              "name": "Brisket"
+            },
+            {
+              "count": "3",
+              "name": "Ribs"
+            },
+            {
+              "count": "3",
+              "name": "Stew Meat"
+            },
+            {
+              "count": "2",
+              "name": "Loin"
+            },
+            {
+              "count": "2",
+              "name": "Other Cuts"
+            },
+            {
+              "count": "2",
+              "name": "Roast"
+            },
+            {
+              "count": "2",
+              "name": "T-Bone"
+            },
+            {
+              "count": "1",
+              "name": "Sausage"
+            },
+            {
+              "count": "1",
+              "name": "Sirloin Tip"
+            }
+          ],
+          "beef_fat_content": [
+            {
+              "count": "5",
+              "name": "90/10 (lean/fat)"
+            },
+            {
+              "count": "4",
+              "name": "80/20 (Lean/Fat)"
+            },
+            {
+              "count": "4",
+              "name": "90/10 (Lean/Fat)"
+            },
+            {
+              "count": "3",
+              "name": "85/15 (Lean/Fat)"
+            },
+            {
+              "count": "2",
+              "name": "72/28 (lean/fat)"
+            },
+            {
+              "count": "2",
+              "name": "75/25 (Lean/Fat)"
+            },
+            {
+              "count": "2",
+              "name": "93/7 (Lean/Fat)"
+            },
+            {
+              "count": "2",
+              "name": "93/7 (lean/fat)"
+            },
+            {
+              "count": "1",
+              "name": "57/43 (lean/fat)"
+            },
+            {
+              "count": "1",
+              "name": "80/20 (lean/fat)"
+            },
+            {
+              "count": "1",
+              "name": "85/15 (lean/fat)"
+            },
+            {
+              "count": "1",
+              "name": "95/5 (Lean/Fat)"
+            },
+            {
+              "count": "1",
+              "name": "96/4 (Lean/Fat)"
+            }
+          ],
+          "beef_form": [
+            {
+              "count": "11",
+              "name": "Ground"
+            },
+            {
+              "count": "10",
+              "name": "Patties"
+            },
+            {
+              "count": "7",
+              "name": "Steak"
+            },
+            {
+              "count": "5",
+              "name": "Ground Beef"
+            },
+            {
+              "count": "4",
+              "name": "Strips"
+            },
+            {
+              "count": "3",
+              "name": "Roast"
+            },
+            {
+              "count": "1",
+              "name": "Cutlets"
+            },
+            {
+              "count": "1",
+              "name": "Filet Mignon"
+            },
+            {
+              "count": "1",
+              "name": "Meatballs"
+            },
+            {
+              "count": "1",
+              "name": "Shaved"
+            },
+            {
+              "count": "1",
+              "name": "Short Ribs"
+            },
+            {
+              "count": "1",
+              "name": "Slices"
+            },
+            {
+              "count": "1",
+              "name": "Stew Meat"
+            }
+          ],
+          "bone": [
+            {
+              "count": "148",
+              "name": "Boneless"
+            },
+            {
+              "count": "41",
+              "name": "Bone-In"
+            },
+            {
+              "count": "3",
+              "name": "Bone-in"
+            }
+          ],
+          "brand": [
+            {
+              "count": "137",
+              "name": "Signature Select"
+            },
+            {
+              "count": "25",
+              "name": "McCormick"
+            },
+            {
+              "count": "22",
+              "name": "Boar's Head"
+            },
+            {
+              "count": "19",
+              "name": "Hillshire Farm"
+            },
+            {
+              "count": "17",
+              "name": "Morningstar Farms"
+            },
+            {
+              "count": "17",
+              "name": "Perdue"
+            },
+            {
+              "count": "16",
+              "name": "Johnsonville"
+            },
+            {
+              "count": "16",
+              "name": "OPEN NATURE"
+            },
+            {
+              "count": "15",
+              "name": "Lucerne"
+            },
+            {
+              "count": "14",
+              "name": "Primo Taglio"
+            },
+            {
+              "count": "13",
+              "name": "O Organics"
+            },
+            {
+              "count": "12",
+              "name": "Impossible"
+            },
+            {
+              "count": "12",
+              "name": "Oscar Mayer"
+            },
+            {
+              "count": "11",
+              "name": "Meat Counter"
+            },
+            {
+              "count": "10",
+              "name": "Butterball"
+            },
+            {
+              "count": "8",
+              "name": "Applegate"
+            },
+            {
+              "count": "8",
+              "name": "Beyond Meat"
+            },
+            {
+              "count": "8",
+              "name": "JIMMY DEAN"
+            },
+            {
+              "count": "8",
+              "name": "Swanson"
+            },
+            {
+              "count": "7",
+              "name": "GARDEIN"
+            },
+            {
+              "count": "7",
+              "name": "HORMEL"
+            },
+            {
+              "count": "7",
+              "name": "Jones Dairy Farm"
+            },
+            {
+              "count": "7",
+              "name": "Kettle & Fire"
+            },
+            {
+              "count": "7",
+              "name": "Purina ONE"
+            },
+            {
+              "count": "7",
+              "name": "Signature Farms"
+            },
+            {
+              "count": "7",
+              "name": "TYSON"
+            },
+            {
+              "count": "6",
+              "name": "Al Fresco"
+            },
+            {
+              "count": "6",
+              "name": "Bubba Burger"
+            },
+            {
+              "count": "6",
+              "name": "Hamburger Helper"
+            },
+            {
+              "count": "6",
+              "name": "Hatfield"
+            },
+            {
+              "count": "6",
+              "name": "Kinders"
+            },
+            {
+              "count": "6",
+              "name": "Pavilions"
+            },
+            {
+              "count": "6",
+              "name": "Premio"
+            },
+            {
+              "count": "6",
+              "name": "Verde Farms"
+            },
+            {
+              "count": "5",
+              "name": "BANQUET"
+            },
+            {
+              "count": "5",
+              "name": "Boston Market"
+            },
+            {
+              "count": "5",
+              "name": "CHEF BOYARDEE"
+            },
+            {
+              "count": "5",
+              "name": "Hormel"
+            },
+            {
+              "count": "5",
+              "name": "Kevin's Natural Foods"
+            },
+            {
+              "count": "5",
+              "name": "Open Nature"
+            },
+            {
+              "count": "5",
+              "name": "Stouffer's"
+            },
+            {
+              "count": "4",
+              "name": "Better Than Bouillon"
+            },
+            {
+              "count": "4",
+              "name": "OLD EL PASO"
+            },
+            {
+              "count": "4",
+              "name": "Pacific Foods"
+            },
+            {
+              "count": "4",
+              "name": "PRE"
+            },
+            {
+              "count": "3",
+              "name": "Actual Veggies"
+            },
+            {
+              "count": "3",
+              "name": "Badia"
+            },
+            {
+              "count": "3",
+              "name": "Boca"
+            },
+            {
+              "count": "3",
+              "name": "Buddig"
+            }
+          ],
+          "condition": [
+            {
+              "count": "132",
+              "name": "Fresh"
+            },
+            {
+              "count": "75",
+              "name": "Frozen"
+            },
+            {
+              "count": "10",
+              "name": "Preserved"
+            },
+            {
+              "count": "3",
+              "name": "Fresh Cut"
+            },
+            {
+              "count": "3",
+              "name": "Fully Cooked"
+            },
+            {
+              "count": "2",
+              "name": "Previously Frozen"
+            }
+          ],
+          "departmentName": [
+            {
+              "count": "402",
+              "name": "Meat & Seafood"
+            },
+            {
+              "count": "115",
+              "name": "Frozen Foods"
+            },
+            {
+              "count": "78",
+              "name": "Fruits & Vegetables"
+            },
+            {
+              "count": "72",
+              "name": "Condiments, Spice & Bake"
+            },
+            {
+              "count": "70",
+              "name": "Canned Goods & Soups"
+            },
+            {
+              "count": "60",
+              "name": "Deli"
+            },
+            {
+              "count": "19",
+              "name": "Grains, Pasta & Sides"
+            },
+            {
+              "count": "18",
+              "name": "Pet Care"
+            },
+            {
+              "count": "17",
+              "name": "Dairy, Eggs & Cheese"
+            },
+            {
+              "count": "14",
+              "name": "Bread & Bakery"
+            },
+            {
+              "count": "7",
+              "name": "Cookies, Snacks & Candy"
+            },
+            {
+              "count": "6",
+              "name": "Baby Care"
+            },
+            {
+              "count": "4",
+              "name": "Beverages"
+            },
+            {
+              "count": "1",
+              "name": "International Cuisine"
+            },
+            {
+              "count": "1",
+              "name": "Paper, Cleaning & Home"
+            },
+            {
+              "count": "1",
+              "name": "Personal Care & Health"
+            }
+          ],
+          "departmentname_id": [
+            {
+              "count": "402",
+              "name": "Meat & Seafood|1_19"
+            },
+            {
+              "count": "115",
+              "name": "Frozen Foods|1_15"
+            },
+            {
+              "count": "78",
+              "name": "Fruits & Vegetables|1_23"
+            },
+            {
+              "count": "72",
+              "name": "Condiments, Spice & Bake|1_20"
+            },
+            {
+              "count": "70",
+              "name": "Canned Goods & Soups|1_9"
+            },
+            {
+              "count": "60",
+              "name": "Deli|1_12"
+            },
+            {
+              "count": "19",
+              "name": "Grains, Pasta & Sides|1_6"
+            },
+            {
+              "count": "18",
+              "name": "Pet Care|1_22"
+            },
+            {
+              "count": "17",
+              "name": "Dairy, Eggs & Cheese|1_11"
+            },
+            {
+              "count": "14",
+              "name": "Bread & Bakery|1_2"
+            },
+            {
+              "count": "7",
+              "name": "Cookies, Snacks & Candy|1_24"
+            },
+            {
+              "count": "6",
+              "name": "Baby Care|1_1"
+            },
+            {
+              "count": "4",
+              "name": "Beverages|1_5"
+            },
+            {
+              "count": "1",
+              "name": "International Cuisine|1_13"
+            },
+            {
+              "count": "1",
+              "name": "Paper, Cleaning & Home|1_18"
+            },
+            {
+              "count": "1",
+              "name": "Personal Care & Health|1_17"
+            }
+          ],
+          "diet": [
+            {
+              "count": "124",
+              "name": "Vegetarian"
+            },
+            {
+              "count": "77",
+              "name": "Vegan"
+            },
+            {
+              "count": "65",
+              "name": "Keto Friendly"
+            },
+            {
+              "count": "40",
+              "name": "Diabetes Lifestyle"
+            },
+            {
+              "count": "36",
+              "name": "GLP-1 Friendly"
+            },
+            {
+              "count": "33",
+              "name": "Plant Based"
+            },
+            {
+              "count": "29",
+              "name": "Pescatarian"
+            },
+            {
+              "count": "15",
+              "name": "Heart Lifestyle"
+            },
+            {
+              "count": "14",
+              "name": "Paleo Friendly"
+            },
+            {
+              "count": "8",
+              "name": "Kosher"
+            }
+          ],
+          "dietaryRestriction": [
+            {
+              "count": "199",
+              "name": "Gluten Free"
+            },
+            {
+              "count": "8",
+              "name": "Soy Free"
+            },
+            {
+              "count": "4",
+              "name": "Tree Nut Free"
+            },
+            {
+              "count": "2",
+              "name": "Dairy Free"
+            },
+            {
+              "count": "1",
+              "name": "Egg Free"
+            },
+            {
+              "count": "1",
+              "name": "Peanut Free"
+            }
+          ],
+          "is_snap_eligible": [
+            {
+              "count": "860",
+              "name": "SNAP eligible"
+            }
+          ],
+          "meat_type": [
+            {
+              "count": "79",
+              "name": "Turkey"
+            },
+            {
+              "count": "64",
+              "name": "Beef"
+            },
+            {
+              "count": "58",
+              "name": "Pork"
+            },
+            {
+              "count": "54",
+              "name": "Chicken"
+            },
+            {
+              "count": "10",
+              "name": "Ham"
+            },
+            {
+              "count": "3",
+              "name": "Plant-Based"
+            },
+            {
+              "count": "3",
+              "name": "Veal"
+            },
+            {
+              "count": "2",
+              "name": "Vegetarian"
+            },
+            {
+              "count": "1",
+              "name": "Clam"
+            },
+            {
+              "count": "1",
+              "name": "Roast Beef"
+            },
+            {
+              "count": "1",
+              "name": "Variety"
+            },
+            {
+              "count": "1",
+              "name": "Venison"
+            }
+          ],
+          "nutritionContent": [
+            {
+              "count": "189",
+              "name": "No Artificial Preservatives"
+            },
+            {
+              "count": "158",
+              "name": "No Artificial Colors"
+            },
+            {
+              "count": "114",
+              "name": "Artificial Sweetener Free"
+            },
+            {
+              "count": "99",
+              "name": "Carb-Conscious"
+            },
+            {
+              "count": "60",
+              "name": "No Added Sugars"
+            },
+            {
+              "count": "48",
+              "name": "Low Fat"
+            },
+            {
+              "count": "47",
+              "name": "Protein Pick"
+            },
+            {
+              "count": "41",
+              "name": "Dietitian's Top Pick"
+            },
+            {
+              "count": "28",
+              "name": "Low Sodium"
+            },
+            {
+              "count": "27",
+              "name": "No Artificial Flavors"
+            },
+            {
+              "count": "20",
+              "name": "Fiber Pick"
+            },
+            {
+              "count": "14",
+              "name": "Organic"
+            },
+            {
+              "count": "4",
+              "name": "Non GMO"
+            }
+          ],
+          "offerType": [
+            {
+              "count": "563",
+              "name": "N"
+            },
+            {
+              "count": "322",
+              "name": "Y"
+            }
+          ],
+          "preparation": [
+            {
+              "count": "71",
+              "name": "Raw"
+            },
+            {
+              "count": "16",
+              "name": "Seasoned"
+            },
+            {
+              "count": "9",
+              "name": "Unseasoned"
+            },
+            {
+              "count": "7",
+              "name": "Patties"
+            },
+            {
+              "count": "4",
+              "name": "Fully Cooked"
+            },
+            {
+              "count": "4",
+              "name": "Marinated"
+            },
+            {
+              "count": "3",
+              "name": "Ready to Cook"
+            },
+            {
+              "count": "2",
+              "name": "Flame Broiled"
+            },
+            {
+              "count": "2",
+              "name": "Meatballs"
+            },
+            {
+              "count": "2",
+              "name": "Roasted"
+            },
+            {
+              "count": "2",
+              "name": "Smoked"
+            },
+            {
+              "count": "1",
+              "name": "Basted"
+            },
+            {
+              "count": "1",
+              "name": "Cooked"
+            },
+            {
+              "count": "1",
+              "name": "Frenched"
+            },
+            {
+              "count": "1",
+              "name": "Fried"
+            },
+            {
+              "count": "1",
+              "name": "Pre-Brined"
+            },
+            {
+              "count": "1",
+              "name": "Pre-Seasoned"
+            },
+            {
+              "count": "1",
+              "name": "Ready Cook"
+            },
+            {
+              "count": "1",
+              "name": "Seared"
+            },
+            {
+              "count": "1",
+              "name": "Slow Cooked"
+            },
+            {
+              "count": "1",
+              "name": "Slow-Smoked"
+            },
+            {
+              "count": "1",
+              "name": "Thinly Sliced"
+            }
+          ],
+          "product_weight": [
+            {
+              "count": "36",
+              "name": "1-2 Lb"
+            },
+            {
+              "count": "34",
+              "name": "< 1 Lb"
+            },
+            {
+              "count": "8",
+              "name": "12+ Lb"
+            },
+            {
+              "count": "4",
+              "name": "8-12 Lb"
+            },
+            {
+              "count": "3",
+              "name": "2-3 Lb"
+            },
+            {
+              "count": "2",
+              "name": "3-5 Lb"
+            }
+          ],
+          "raising_method": [
+            {
+              "count": "32",
+              "name": "Conventional"
+            },
+            {
+              "count": "15",
+              "name": "Conventionally Raised"
+            },
+            {
+              "count": "10",
+              "name": "All Natural"
+            },
+            {
+              "count": "9",
+              "name": "No Antibiotics"
+            },
+            {
+              "count": "8",
+              "name": "Farm Raised"
+            },
+            {
+              "count": "8",
+              "name": "Grass Fed"
+            },
+            {
+              "count": "8",
+              "name": "Vegetarian Fed"
+            },
+            {
+              "count": "7",
+              "name": "Cage Free"
+            },
+            {
+              "count": "6",
+              "name": "Grass-fed"
+            },
+            {
+              "count": "3",
+              "name": "Antibiotics Free"
+            },
+            {
+              "count": "3",
+              "name": "Free Range"
+            },
+            {
+              "count": "3",
+              "name": "Grass-Fed"
+            },
+            {
+              "count": "2",
+              "name": "Group Raised"
+            },
+            {
+              "count": "2",
+              "name": "Never Tethered"
+            },
+            {
+              "count": "2",
+              "name": "Pork Raised With No Added Hormones or Steroids for Growth"
+            },
+            {
+              "count": "1",
+              "name": "Farm-Raised"
+            },
+            {
+              "count": "1",
+              "name": "Gestation Crate Free"
+            },
+            {
+              "count": "1",
+              "name": "Milk-Fed"
+            },
+            {
+              "count": "1",
+              "name": "No Added Hormones"
+            },
+            {
+              "count": "1",
+              "name": "No Added Hormones or Antibiotics"
+            },
+            {
+              "count": "1",
+              "name": "No Added Hormones or Steroids for Growth"
+            },
+            {
+              "count": "1",
+              "name": "Raised Without Antibiotics"
+            },
+            {
+              "count": "1",
+              "name": "Wild-Caught"
+            }
+          ],
+          "shelfName": [
+            {
+              "count": "46",
+              "name": "Frozen Individual Meals"
+            },
+            {
+              "count": "44",
+              "name": "Chicken & Turkey"
+            },
+            {
+              "count": "43",
+              "name": "Dinner Sausage"
+            },
+            {
+              "count": "40",
+              "name": "Ground Beef"
+            },
+            {
+              "count": "35",
+              "name": "Beef Steaks"
+            },
+            {
+              "count": "33",
+              "name": "Beef"
+            },
+            {
+              "count": "30",
+              "name": "Chicken"
+            },
+            {
+              "count": "27",
+              "name": "Broth & Stocks"
+            },
+            {
+              "count": "25",
+              "name": "Turkey"
+            },
+            {
+              "count": "24",
+              "name": "Lunch Meat"
+            },
+            {
+              "count": "22",
+              "name": "Seasonings & Blends"
+            },
+            {
+              "count": "19",
+              "name": "Breakfast Sausage"
+            },
+            {
+              "count": "18",
+              "name": "Dry Mixes"
+            },
+            {
+              "count": "17",
+              "name": "Hot Dogs & Franks"
+            },
+            {
+              "count": "17",
+              "name": "Turkey"
+            },
+            {
+              "count": "15",
+              "name": "Bacon"
+            },
+            {
+              "count": "14",
+              "name": "Wet Dog Food"
+            },
+            {
+              "count": "12",
+              "name": "Frozen Breakfast Meals"
+            },
+            {
+              "count": "12",
+              "name": "Turkey - Whole"
+            },
+            {
+              "count": "11",
+              "name": "Herbs & Spices"
+            },
+            {
+              "count": "10",
+              "name": "Frozen Wellness Meals"
+            },
+            {
+              "count": "10",
+              "name": "Tofu & Meat Alternatives"
+            },
+            {
+              "count": "10",
+              "name": "Tomatoes"
+            },
+            {
+              "count": "9",
+              "name": "Beef Whole Cuts & Roasts"
+            },
+            {
+              "count": "9",
+              "name": "Frozen Meat Alternatives"
+            },
+            {
+              "count": "9",
+              "name": "Pork Roasts & Tenderloin"
+            },
+            {
+              "count": "9",
+              "name": "Skillet Dinners"
+            },
+            {
+              "count": "8",
+              "name": "Onions & Garlic"
+            },
+            {
+              "count": "8",
+              "name": "Pork Ground or Strips"
+            },
+            {
+              "count": "7",
+              "name": "Chicken & Turkey"
+            },
+            {
+              "count": "7",
+              "name": "Frozen Family Meals"
+            },
+            {
+              "count": "7",
+              "name": "Gravy & Glazes"
+            },
+            {
+              "count": "7",
+              "name": "Pork Chops & Steaks"
+            },
+            {
+              "count": "6",
+              "name": "Beef Strips & Cubes"
+            },
+            {
+              "count": "6",
+              "name": "Ham"
+            },
+            {
+              "count": "6",
+              "name": "Peppers"
+            },
+            {
+              "count": "6",
+              "name": "Potatoes & Yams"
+            },
+            {
+              "count": "6",
+              "name": "Salami"
+            },
+            {
+              "count": "5",
+              "name": "Beef"
+            },
+            {
+              "count": "5",
+              "name": "Bouillon & Base"
+            },
+            {
+              "count": "5",
+              "name": "Deli Side Dishes & Meals"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Asian Meals"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Bread & Buns"
+            },
+            {
+              "count": "5",
+              "name": "Ham"
+            },
+            {
+              "count": "5",
+              "name": "Jerky"
+            },
+            {
+              "count": "5",
+              "name": "Lettuce & Greens"
+            },
+            {
+              "count": "5",
+              "name": "Packaged Vegetables"
+            },
+            {
+              "count": "4",
+              "name": "Canned Soups"
+            },
+            {
+              "count": "4",
+              "name": "Chicken"
+            },
+            {
+              "count": "4",
+              "name": "Frozen Mixed Vegetables"
+            },
+            {
+              "count": "4",
+              "name": "Hamburger Buns"
+            },
+            {
+              "count": "4",
+              "name": "Lamb"
+            },
+            {
+              "count": "4",
+              "name": "Lunch Packs"
+            },
+            {
+              "count": "4",
+              "name": "Marinara Pasta Sauce"
+            },
+            {
+              "count": "4",
+              "name": "Meat Pasta Sauce"
+            },
+            {
+              "count": "4",
+              "name": "Onion & Garlic"
+            },
+            {
+              "count": "4",
+              "name": "Packaged Salads"
+            },
+            {
+              "count": "4",
+              "name": "Pockets & Sandwiches"
+            },
+            {
+              "count": "4",
+              "name": "Pork Ribs"
+            },
+            {
+              "count": "4",
+              "name": "Sandwich Cheese"
+            },
+            {
+              "count": "3",
+              "name": "Berries"
+            },
+            {
+              "count": "3",
+              "name": "Chili"
+            },
+            {
+              "count": "3",
+              "name": "Cucumbers"
+            },
+            {
+              "count": "3",
+              "name": "Hash"
+            },
+            {
+              "count": "3",
+              "name": "Hispanic Appetizers"
+            },
+            {
+              "count": "3",
+              "name": "Hot Dog Buns"
+            },
+            {
+              "count": "3",
+              "name": "Milk"
+            },
+            {
+              "count": "3",
+              "name": "Roasted Whole Chicken"
+            },
+            {
+              "count": "3",
+              "name": "Salami & Pepperoni"
+            },
+            {
+              "count": "3",
+              "name": "Sandwich Bread"
+            },
+            {
+              "count": "3",
+              "name": "Shredded Cheese"
+            },
+            {
+              "count": "3",
+              "name": "Tomato Sauce & Puree"
+            },
+            {
+              "count": "3",
+              "name": "Variety Meats"
+            },
+            {
+              "count": "3",
+              "name": "Veal"
+            },
+            {
+              "count": "2",
+              "name": "1st Foods"
+            },
+            {
+              "count": "2",
+              "name": "2nd Foods"
+            },
+            {
+              "count": "2",
+              "name": "Avocados"
+            },
+            {
+              "count": "2",
+              "name": "Bananas"
+            },
+            {
+              "count": "2",
+              "name": "Beef Ribs"
+            },
+            {
+              "count": "2",
+              "name": "Butter"
+            },
+            {
+              "count": "2",
+              "name": "Chicken Pieces"
+            },
+            {
+              "count": "2",
+              "name": "Citrus"
+            },
+            {
+              "count": "2",
+              "name": "Corn & Baby Corn"
+            },
+            {
+              "count": "2",
+              "name": "Diced Tomatoes"
+            },
+            {
+              "count": "2",
+              "name": "Eggs"
+            },
+            {
+              "count": "2",
+              "name": "Fish"
+            },
+            {
+              "count": "2",
+              "name": "French Fried Onions"
+            },
+            {
+              "count": "2",
+              "name": "Frozen French Fries"
+            },
+            {
+              "count": "2",
+              "name": "Grapes"
+            },
+            {
+              "count": "2",
+              "name": "Herbs"
+            },
+            {
+              "count": "2",
+              "name": "Marinades"
+            },
+            {
+              "count": "2",
+              "name": "Mushrooms"
+            },
+            {
+              "count": "2",
+              "name": "Mustard"
+            },
+            {
+              "count": "2",
+              "name": "Other Frozen Vegetables"
+            },
+            {
+              "count": "2",
+              "name": "Pasta"
+            },
+            {
+              "count": "2",
+              "name": "Shrimp & Prawns"
+            },
+            {
+              "count": "2",
+              "name": "Soup Mix & Meals"
+            },
+            {
+              "count": "2",
+              "name": "Stew"
+            },
+            {
+              "count": "2",
+              "name": "Sugar"
+            },
+            {
+              "count": "2",
+              "name": "Tortillas, Tacos & Wraps"
+            },
+            {
+              "count": "2",
+              "name": "Wet Cat Food"
+            },
+            {
+              "count": "1",
+              "name": "3rd Foods"
+            },
+            {
+              "count": "1",
+              "name": "American Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Asian Appetizers"
+            },
+            {
+              "count": "1",
+              "name": "Asparagus"
+            },
+            {
+              "count": "1",
+              "name": "Baguettes & French Bread"
+            },
+            {
+              "count": "1",
+              "name": "Body Wash"
+            },
+            {
+              "count": "1",
+              "name": "Broccoli & Cauliflower"
+            },
+            {
+              "count": "1",
+              "name": "Cabbages"
+            },
+            {
+              "count": "1",
+              "name": "Carrots"
+            },
+            {
+              "count": "1",
+              "name": "Coffee - Ground"
+            },
+            {
+              "count": "1",
+              "name": "Cola"
+            },
+            {
+              "count": "1",
+              "name": "Condensed Soups"
+            },
+            {
+              "count": "1",
+              "name": "Cooking Sauces"
+            },
+            {
+              "count": "1",
+              "name": "Corned Beef"
+            },
+            {
+              "count": "1",
+              "name": "Corn"
+            },
+            {
+              "count": "1",
+              "name": "Cream Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Dinner Rolls"
+            },
+            {
+              "count": "1",
+              "name": "Dry Dog Food"
+            },
+            {
+              "count": "1",
+              "name": "Energy Drinks & Shots"
+            },
+            {
+              "count": "1",
+              "name": "Frozen & Fresh Dog Food"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Corn"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Hash Browns"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Onion Rings"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Sandwiches"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Tater Tots"
+            },
+            {
+              "count": "1",
+              "name": "Hispanic Specialty"
+            },
+            {
+              "count": "1",
+              "name": "Ketchup"
+            },
+            {
+              "count": "1",
+              "name": "Luncheon Meat"
+            },
+            {
+              "count": "1",
+              "name": "Meat & Steak Sauce"
+            },
+            {
+              "count": "1",
+              "name": "Meat Side Dishes & Meals"
+            },
+            {
+              "count": "1",
+              "name": "Miscellaneous Household"
+            },
+            {
+              "count": "1",
+              "name": "Other Salad"
+            },
+            {
+              "count": "1",
+              "name": "Parmesan & Asiago Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Pate & Spreads"
+            },
+            {
+              "count": "1",
+              "name": "Penne"
+            },
+            {
+              "count": "1",
+              "name": "Pickles"
+            },
+            {
+              "count": "1",
+              "name": "Pinto Beans"
+            },
+            {
+              "count": "1",
+              "name": "Pork"
+            },
+            {
+              "count": "1",
+              "name": "Ranch & Onion Dip"
+            },
+            {
+              "count": "1",
+              "name": "Rice Sides"
+            },
+            {
+              "count": "1",
+              "name": "Saltines"
+            },
+            {
+              "count": "1",
+              "name": "Sour Cream"
+            },
+            {
+              "count": "1",
+              "name": "Spreadable Cheese"
+            },
+            {
+              "count": "1",
+              "name": "Squash"
+            },
+            {
+              "count": "1",
+              "name": "Still Water"
+            },
+            {
+              "count": "1",
+              "name": "Toddler Foods"
+            },
+            {
+              "count": "1",
+              "name": "Tomato Paste"
+            },
+            {
+              "count": "1",
+              "name": "Whipping Cream"
+            }
+          ],
+          "shelfName_id": [
+            {
+              "count": "46",
+              "name": "Frozen Individual Meals|1_15_8_5"
+            },
+            {
+              "count": "44",
+              "name": "Chicken & Turkey|1_19_6_2"
+            },
+            {
+              "count": "43",
+              "name": "Dinner Sausage|1_19_8_3"
+            },
+            {
+              "count": "40",
+              "name": "Ground Beef|1_19_1_5"
+            },
+            {
+              "count": "35",
+              "name": "Beef Steaks|1_19_1_2"
+            },
+            {
+              "count": "33",
+              "name": "Beef|1_19_6_1"
+            },
+            {
+              "count": "30",
+              "name": "Chicken|1_19_2_1"
+            },
+            {
+              "count": "27",
+              "name": "Broth & Stocks|1_9_9_2"
+            },
+            {
+              "count": "25",
+              "name": "Turkey|1_12_4_5"
+            },
+            {
+              "count": "24",
+              "name": "Lunch Meat|1_19_7_1"
+            },
+            {
+              "count": "22",
+              "name": "Seasonings & Blends|1_20_13_5"
+            },
+            {
+              "count": "19",
+              "name": "Breakfast Sausage|1_19_8_2"
+            },
+            {
+              "count": "18",
+              "name": "Dry Mixes|1_20_10_9"
+            },
+            {
+              "count": "17",
+              "name": "Hot Dogs & Franks|1_19_8_4"
+            },
+            {
+              "count": "17",
+              "name": "Turkey|1_19_2_3"
+            },
+            {
+              "count": "15",
+              "name": "Bacon|1_19_8_1"
+            },
+            {
+              "count": "14",
+              "name": "Wet Dog Food|1_22_4_3"
+            },
+            {
+              "count": "12",
+              "name": "Frozen Breakfast Meals|1_15_4_2"
+            },
+            {
+              "count": "12",
+              "name": "Turkey - Whole|1_19_2_4"
+            },
+            {
+              "count": "11",
+              "name": "Herbs & Spices|1_20_13_1"
+            },
+            {
+              "count": "10",
+              "name": "Frozen Wellness Meals|1_15_8_8"
+            },
+            {
+              "count": "10",
+              "name": "Tofu & Meat Alternatives|1_23_4_5"
+            },
+            {
+              "count": "10",
+              "name": "Tomatoes|1_23_2_20"
+            },
+            {
+              "count": "9",
+              "name": "Beef Whole Cuts & Roasts|1_19_1_4"
+            },
+            {
+              "count": "9",
+              "name": "Frozen Meat Alternatives|1_15_8_6"
+            },
+            {
+              "count": "9",
+              "name": "Pork Roasts & Tenderloin|1_19_5_5"
+            },
+            {
+              "count": "9",
+              "name": "Skillet Dinners|1_6_12_2"
+            },
+            {
+              "count": "8",
+              "name": "Onions & Garlic|1_23_2_14"
+            },
+            {
+              "count": "8",
+              "name": "Pork Ground or Strips|1_19_5_3"
+            },
+            {
+              "count": "7",
+              "name": "Chicken & Turkey|1_9_4_2"
+            },
+            {
+              "count": "7",
+              "name": "Frozen Family Meals|1_15_8_2"
+            },
+            {
+              "count": "7",
+              "name": "Gravy & Glazes|1_20_10_5"
+            },
+            {
+              "count": "7",
+              "name": "Pork Chops & Steaks|1_19_5_2"
+            },
+            {
+              "count": "6",
+              "name": "Beef Strips & Cubes|1_19_1_3"
+            },
+            {
+              "count": "6",
+              "name": "Ham|1_12_4_3"
+            },
+            {
+              "count": "6",
+              "name": "Peppers|1_23_2_15"
+            },
+            {
+              "count": "6",
+              "name": "Potatoes & Yams|1_23_2_16"
+            },
+            {
+              "count": "6",
+              "name": "Salami|1_12_4_4"
+            },
+            {
+              "count": "5",
+              "name": "Beef|1_12_4_1"
+            },
+            {
+              "count": "5",
+              "name": "Bouillon & Base|1_9_9_1"
+            },
+            {
+              "count": "5",
+              "name": "Deli Side Dishes & Meals|1_12_6_1"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Asian Meals|1_15_8_1"
+            },
+            {
+              "count": "5",
+              "name": "Frozen Bread & Buns|1_15_3_1"
+            },
+            {
+              "count": "5",
+              "name": "Ham|1_19_5_1"
+            },
+            {
+              "count": "5",
+              "name": "Jerky|1_24_7_1"
+            },
+            {
+              "count": "5",
+              "name": "Lettuce & Greens|1_23_2_12"
+            },
+            {
+              "count": "5",
+              "name": "Packaged Vegetables|1_23_4_4"
+            },
+            {
+              "count": "4",
+              "name": "Canned Soups|1_9_8_1"
+            },
+            {
+              "count": "4",
+              "name": "Chicken|1_12_4_2"
+            },
+            {
+              "count": "4",
+              "name": "Frozen Mixed Vegetables|1_15_10_5"
+            },
+            {
+              "count": "4",
+              "name": "Hamburger Buns|1_2_5_2"
+            },
+            {
+              "count": "4",
+              "name": "Lamb|1_19_4_1"
+            },
+            {
+              "count": "4",
+              "name": "Lunch Packs|1_19_7_5"
+            },
+            {
+              "count": "4",
+              "name": "Marinara Pasta Sauce|1_6_5_3"
+            },
+            {
+              "count": "4",
+              "name": "Meat Pasta Sauce|1_6_5_4"
+            },
+            {
+              "count": "4",
+              "name": "Onion & Garlic|1_20_13_2"
+            },
+            {
+              "count": "4",
+              "name": "Packaged Salads|1_23_4_3"
+            },
+            {
+              "count": "4",
+              "name": "Pockets & Sandwiches|1_15_2_6"
+            },
+            {
+              "count": "4",
+              "name": "Pork Ribs|1_19_5_4"
+            },
+            {
+              "count": "4",
+              "name": "Sandwich Cheese|1_11_11_6"
+            },
+            {
+              "count": "3",
+              "name": "Berries|1_23_1_4"
+            },
+            {
+              "count": "3",
+              "name": "Chili|1_9_3_1"
+            },
+            {
+              "count": "3",
+              "name": "Cucumbers|1_23_2_10"
+            },
+            {
+              "count": "3",
+              "name": "Hash|1_9_3_2"
+            },
+            {
+              "count": "3",
+              "name": "Hispanic Appetizers|1_15_2_2"
+            },
+            {
+              "count": "3",
+              "name": "Hot Dog Buns|1_2_5_3"
+            },
+            {
+              "count": "3",
+              "name": "Milk|1_11_4_5"
+            },
+            {
+              "count": "3",
+              "name": "Roasted Whole Chicken|1_12_6_7"
+            },
+            {
+              "count": "3",
+              "name": "Salami & Pepperoni|1_19_7_6"
+            },
+            {
+              "count": "3",
+              "name": "Sandwich Bread|1_2_10_1"
+            },
+            {
+              "count": "3",
+              "name": "Shredded Cheese|1_11_11_7"
+            },
+            {
+              "count": "3",
+              "name": "Tomato Sauce & Puree|1_9_6_6"
+            },
+            {
+              "count": "3",
+              "name": "Variety Meats|1_19_1_7"
+            },
+            {
+              "count": "3",
+              "name": "Veal|1_19_1_8"
+            },
+            {
+              "count": "2",
+              "name": "1st Foods|1_1_4_1"
+            },
+            {
+              "count": "2",
+              "name": "2nd Foods|1_1_4_2"
+            },
+            {
+              "count": "2",
+              "name": "Avocados|1_23_1_2"
+            },
+            {
+              "count": "2",
+              "name": "Bananas|1_23_1_3"
+            },
+            {
+              "count": "2",
+              "name": "Beef Ribs|1_19_1_1"
+            },
+            {
+              "count": "2",
+              "name": "Butter|1_11_1_1"
+            },
+            {
+              "count": "2",
+              "name": "Chicken Pieces|1_12_6_2"
+            },
+            {
+              "count": "2",
+              "name": "Citrus|1_23_1_5"
+            },
+            {
+              "count": "2",
+              "name": "Corn & Baby Corn|1_9_7_6"
+            },
+            {
+              "count": "2",
+              "name": "Diced Tomatoes|1_9_6_2"
+            },
+            {
+              "count": "2",
+              "name": "Eggs|1_11_3_1"
+            },
+            {
+              "count": "2",
+              "name": "Fish|1_19_3_1"
+            },
+            {
+              "count": "2",
+              "name": "French Fried Onions|1_9_7_7"
+            },
+            {
+              "count": "2",
+              "name": "Frozen French Fries|1_15_1_1"
+            },
+            {
+              "count": "2",
+              "name": "Grapes|1_23_1_6"
+            },
+            {
+              "count": "2",
+              "name": "Herbs|1_23_2_11"
+            },
+            {
+              "count": "2",
+              "name": "Marinades|1_20_10_3"
+            },
+            {
+              "count": "2",
+              "name": "Mushrooms|1_23_2_13"
+            },
+            {
+              "count": "2",
+              "name": "Mustard|1_20_1_2"
+            },
+            {
+              "count": "2",
+              "name": "Other Frozen Vegetables|1_15_10_8"
+            },
+            {
+              "count": "2",
+              "name": "Pasta|1_9_3_3"
+            },
+            {
+              "count": "2",
+              "name": "Shrimp & Prawns|1_19_3_4"
+            },
+            {
+              "count": "2",
+              "name": "Soup Mix & Meals|1_9_8_6"
+            },
+            {
+              "count": "2",
+              "name": "Stew|1_9_3_5"
+            },
+            {
+              "count": "2",
+              "name": "Sugar|1_20_14_12"
+            },
+            {
+              "count": "2",
+              "name": "Tortillas, Tacos & Wraps|1_2_12_1"
+            },
+            {
+              "count": "2",
+              "name": "Wet Cat Food|1_22_2_3"
+            },
+            {
+              "count": "1",
+              "name": "3rd Foods|1_1_4_3"
+            },
+            {
+              "count": "1",
+              "name": "American Cheese|1_12_2_1"
+            },
+            {
+              "count": "1",
+              "name": "Asian Appetizers|1_15_2_1"
+            },
+            {
+              "count": "1",
+              "name": "Asparagus|1_23_2_2"
+            },
+            {
+              "count": "1",
+              "name": "Baguettes & French Bread|1_2_2_1"
+            },
+            {
+              "count": "1",
+              "name": "Body Wash|1_17_17_4"
+            },
+            {
+              "count": "1",
+              "name": "Broccoli & Cauliflower|1_23_2_4"
+            },
+            {
+              "count": "1",
+              "name": "Cabbages|1_23_2_6"
+            },
+            {
+              "count": "1",
+              "name": "Carrots|1_23_2_7"
+            },
+            {
+              "count": "1",
+              "name": "Coffee - Ground|1_5_3_1"
+            },
+            {
+              "count": "1",
+              "name": "Cola|1_5_7_1"
+            },
+            {
+              "count": "1",
+              "name": "Condensed Soups|1_9_8_2"
+            },
+            {
+              "count": "1",
+              "name": "Cooking Sauces|1_20_10_12"
+            },
+            {
+              "count": "1",
+              "name": "Corned Beef|1_9_4_3"
+            },
+            {
+              "count": "1",
+              "name": "Corn|1_23_2_9"
+            },
+            {
+              "count": "1",
+              "name": "Cream Cheese|1_11_11_2"
+            },
+            {
+              "count": "1",
+              "name": "Dinner Rolls|1_2_5_1"
+            },
+            {
+              "count": "1",
+              "name": "Dry Dog Food|1_22_4_2"
+            },
+            {
+              "count": "1",
+              "name": "Energy Drinks & Shots|1_5_4_1"
+            },
+            {
+              "count": "1",
+              "name": "Frozen & Fresh Dog Food|1_22_4_8"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Corn|1_15_10_2"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Hash Browns|1_15_1_2"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Onion Rings|1_15_1_3"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Sandwiches|1_15_4_11"
+            },
+            {
+              "count": "1",
+              "name": "Frozen Tater Tots|1_15_1_5"
+            },
+            {
+              "count": "1",
+              "name": "Hispanic Specialty|1_13_2_3"
+            },
+            {
+              "count": "1",
+              "name": "Ketchup|1_20_1_1"
+            },
+            {
+              "count": "1",
+              "name": "Luncheon Meat|1_9_4_4"
+            },
+            {
+              "count": "1",
+              "name": "Meat & Steak Sauce|1_20_10_1"
+            },
+            {
+              "count": "1",
+              "name": "Meat Side Dishes & Meals|1_19_6_5"
+            },
+            {
+              "count": "1",
+              "name": "Miscellaneous Household|1_18_7_3"
+            },
+            {
+              "count": "1",
+              "name": "Other Salad|1_12_5_9"
+            },
+            {
+              "count": "1",
+              "name": "Parmesan & Asiago Cheese|1_12_2_11"
+            },
+            {
+              "count": "1",
+              "name": "Pate & Spreads|1_9_4_5"
+            },
+            {
+              "count": "1",
+              "name": "Penne|1_6_4_10"
+            },
+            {
+              "count": "1",
+              "name": "Pickles|1_20_6_8"
+            },
+            {
+              "count": "1",
+              "name": "Pinto Beans|1_9_1_9"
+            },
+            {
+              "count": "1",
+              "name": "Pork|1_19_6_3"
+            },
+            {
+              "count": "1",
+              "name": "Ranch & Onion Dip|1_24_11_3"
+            },
+            {
+              "count": "1",
+              "name": "Rice Sides|1_6_10_3"
+            },
+            {
+              "count": "1",
+              "name": "Saltines|1_24_3_5"
+            },
+            {
+              "count": "1",
+              "name": "Sour Cream|1_11_1_6"
+            },
+            {
+              "count": "1",
+              "name": "Spreadable Cheese|1_12_2_14"
+            },
+            {
+              "count": "1",
+              "name": "Squash|1_23_2_18"
+            },
+            {
+              "count": "1",
+              "name": "Still Water|1_5_10_3"
+            },
+            {
+              "count": "1",
+              "name": "Toddler Foods|1_1_4_10"
+            },
+            {
+              "count": "1",
+              "name": "Tomato Paste|1_9_6_5"
+            },
+            {
+              "count": "1",
+              "name": "Whipping Cream|1_11_4_9"
+            }
+          ],
+          "turkey_fat_content": [
+            {
+              "count": "3",
+              "name": "93% Lean 7% Fat"
+            },
+            {
+              "count": "2",
+              "name": "80% Lean 20% Fat"
+            },
+            {
+              "count": "2",
+              "name": "99% Lean 1% Fat"
+            },
+            {
+              "count": "1",
+              "name": "85% Lean 15% Fat"
+            },
+            {
+              "count": "1",
+              "name": "90/10 (Lean/Fat)"
+            },
+            {
+              "count": "1",
+              "name": "93/7 (Lean/Fat)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "request": {
+    "query": {
+      "url": "https://www.starmarket.com",
+      "pageurl": "https://www.starmarket.com",
+      "pagename": "search",
+      "rows": "30",
+      "start": "0",
+      "search-type": "keyword",
+      "storeid": "2576",
+      "featured": "true",
+      "q": "zzqyz",
+      "sort": "",
+      "timezone": "America/New_York",
+      "dvid": "web-4.1search",
+      "channel": "instore",
+      "pp": "true",
+      "visitorId": "<redacted>",
+      "uuid": "<redacted>",
+      "pgm": "merch-banner",
+      "includeOffer": "true",
+      "banner": "starmarket"
+    }
+  },
+  "response": {
+    "appCode": "[PS: 200]",
+    "appMsg": "[PS: Success.]",
+    "banners": {
+      "appMsg": "Promo Keywords Not Found",
+      "appCode": "[MPK: 404]"
+    },
+    "dealIntent": false,
+    "primaryProducts": {
+      "response": {
+        "numFound": 0,
+        "disableTracking": false,
+        "start": 0,
+        "isExactMatch": true
+      },
+      "appCode": "[GR204#A-CT: 200] [PP: 200] [SD200]",
+      "appMsg": "[GR : Google Retail returned empty response.., A-CT: Success.] [PP: Skipped Past Purchase service call.] [SD: Success.]",
+      "adRequestUrl": "/v2.3/products?determined-banner=rb&banner=rb&vt=Search&po=InGrid&ss=2,4,6,10,12,16,20,24,28,32,33,34,35,36,37,38&txid=ProductAlike&txpath=1&store=2576INS&q=zzqyz&rb=starmarket&rc=pn:search&dc=Web",
+      "pgmName": "search-products",
+      "order": "1"
+    }
+  }
+}

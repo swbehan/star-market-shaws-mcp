@@ -1,0 +1,38 @@
+{
+  "request": {
+    "body": {
+      "items": [
+        {
+          "clipType": "C",
+          "itemId": "66695010",
+          "itemType": "PD"
+        },
+        {
+          "clipType": "L",
+          "itemId": "66695010",
+          "itemType": "PD"
+        }
+      ]
+    }
+  },
+  "response": {
+    "items": [
+      {
+        "clipType": "C",
+        "itemId": "66695010",
+        "itemType": "PD",
+        "status": 1,
+        "clipId": "1000000000001",
+        "checked": false
+      },
+      {
+        "clipType": "L",
+        "itemId": "66695010",
+        "itemType": "PD",
+        "status": 1,
+        "clipId": "1000000000001",
+        "checked": false
+      }
+    ]
+  }
+}
