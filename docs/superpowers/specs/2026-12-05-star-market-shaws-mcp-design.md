@@ -244,7 +244,28 @@ clear boundaries. Extension must mean adding a file, not editing a large one.
 2. **Cart.** Cart tools; checkout guard tests.
 3. **Savings.** Coupon tools, pacing, `plan_my_order` prompt, cost breakdown.
 4. **Release.** README (install, privacy, ToS caveat, not-affiliated note), CI,
-   npm publish, contributing notes.
+   npm publish, contributing notes. Also the follow-ups carried over from Phase 2:
+   - **Server outlives its client.** The server keeps running after its stdin closes,
+     so a server whose client died holds port 47823, and new sessions get "Another
+     Claude Code session…". Exit when stdin closes (and stop the bridge).
+   - **Shaw's cart not checked live.** It is expected to match Star Market
+     (`docs/api-notes.md`); confirm the cart read, add, update and remove on shaws.com.
+   - **`user_asked` is checked per product, not per store.** If Claude added a product at
+     Star Market, it can change the user's own line for the same product at Shaw's
+     without asking. Check the record for the cart's banner instead.
+   - **The same product on two cart lines** (for example in two site carts): only the
+     first line is changed, and remove may then report "still in your cart". Handle
+     every line, or report the duplicate clearly.
+   - **Error wording.** "Isn't in your cart" reaches Claude as "Invalid input: …", and a
+     product that is neither in the cart nor added by Claude gets the "ask the user"
+     message. Check the cart first and say plainly that it isn't there.
+   - **Per-pound line with no weight.** It loses its sold-by-weight marker in
+     `formatCart`. Show "(sold by weight)" whenever `soldByWeight` is true.
+   - **Unknown store key in `added-items.json`.** One makes the whole record count as
+     empty, and the next save drops it. Keep entries for known banners and ignore the
+     rest.
+   - **Read-only switch.** Only `STORE_MCP_READ_ONLY=1` turns it on; `true` is ignored
+     without a word. Accept `1`/`true`, and warn on any other value.
 
 ## Left to the builder
 
