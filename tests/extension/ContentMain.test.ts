@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import {
+  BannerRegistry,
+  OperationRegistry,
+  ProductOperation,
+  RequestGuard,
+  SearchOperation,
+  ShawsBanner,
+  StarMarketBanner,
+} from "@smsmcp/shared";
+import { AccountContextLoader } from "../../packages/extension/src/content/AccountContextLoader";
+import { ContentMain } from "../../packages/extension/src/content/ContentMain";
+import { ContentRuntime } from "../../packages/extension/src/content/ContentRuntime";
+import { RateLimiter } from "../../packages/extension/src/content/RateLimiter";
+import { FakePageFetcher, LOGGED_IN_USERINFO, USERINFO_PATH } from "../fakes/FakePageFetcher";
+import { fixture } from "../fakes/fixtures";
+
+const banners = new BannerRegistry([new StarMarketBanner(), new ShawsBanner()]);
+const guard = new RequestGuard();
+
+function contentMain(
+  replies: Record<string, { status: number; body: unknown }>,
+  searchBody: unknown = {},
+) {
+  const fetcher = new FakePageFetcher(replies);
+  const runtime = new ContentRuntime(fetcher, async () => searchBody);
+  return new ContentMain({
+    operations: new OperationRegistry([new ProductOperation(guard), new SearchOperation(guard)]),
+    contexts: new AccountContextLoader(fetcher, banners, "www.starmarket.com"),
+    runtime,
+    limiter: new RateLimiter(0),
+    storeLocation: () => ({ town: "Exampletown" }),
+  });
+}
+
+const loggedIn = { [USERINFO_PATH]: LOGGED_IN_USERINFO };
+
+describe("ContentMain", () => {
+  it("runs a product lookup and returns only product data", async () => {
+    const main = contentMain({
+      ...loggedIn,
+      "/abs/pub/xapi/product/v2/pdpdata": { status: 200, body: fixture("product").response },
+    });
+    const reply = await main.handle({
+      id: "1",
+      operation: "product",
+      params: { productId: "970004172" },
+    });
+    expect(reply).toMatchObject({ id: "1", ok: true, data: { id: "970004172", price: 7.49 } });
+  });
+
+  it("runs a search through the search page", async () => {
+    const main = contentMain(loggedIn, fixture("search-bananas").response);
+    const reply = await main.handle({
+      id: "2",
+      operation: "search",
+      params: { query: "bananas", limit: 3 },
+    });
+    expect(reply.ok && Array.isArray(reply.data) && reply.data.length).toBe(3);
+  });
+
+  it("never lets account details into a reply", async () => {
+    const main = contentMain(loggedIn, fixture("search-bananas").response);
+    const replies = [
+      await main.handle({ id: "3", operation: "search", params: { query: "bananas" } }),
+      await main.handle({ id: "4", operation: "connection", params: {} }),
+    ];
+    const wire = JSON.stringify(replies);
+    for (const secret of ["555-000-1111", "99999", "eyJfake", "never.read"])
+      expect(wire).not.toContain(secret);
+  });
+
+  it("reports connection details", async () => {
+    const reply = await contentMain(loggedIn).handle({
+      id: "5",
+      operation: "connection",
+      params: {},
+    });
+    expect(reply).toEqual({
+      id: "5",
+      ok: true,
+      data: {
+        connected: true,
+        banner: "starmarket",
+        storeName: "Star Market",
+        storeTown: "Exampletown",
+        loggedIn: true,
+      },
+    });
+  });
+
+  it("reports a logged-out connection without failing", async () => {
+    const reply = await contentMain({}).handle({ id: "6", operation: "connection", params: {} });
+    expect(reply).toMatchObject({
+      ok: true,
+      data: { connected: true, loggedIn: false, banner: "starmarket" },
+    });
+  });
+
+  it("turns bad params into an invalid-input error", async () => {
+    const reply = await contentMain(loggedIn).handle({
+      id: "7",
+      operation: "search",
+      params: { query: "" },
+    });
+    expect(reply).toMatchObject({ ok: false, error: { code: "invalid-input" } });
+  });
+
+  it("turns a logged-out search into a not-logged-in error", async () => {
+    const reply = await contentMain({}).handle({
+      id: "8",
+      operation: "search",
+      params: { query: "milk" },
+    });
+    expect(reply).toMatchObject({ ok: false, error: { code: "not-logged-in" } });
+  });
+});

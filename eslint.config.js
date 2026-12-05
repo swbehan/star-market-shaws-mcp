@@ -13,6 +13,7 @@ export default tseslint.config(
       "max-depth": ["error", 3],
       complexity: ["error", 10],
       "no-restricted-exports": ["error", { restrictDefaultExports: { direct: true } }],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
   {
