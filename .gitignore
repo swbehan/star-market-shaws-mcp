@@ -5,3 +5,5 @@ recon/
 *.har
 .superpowers/
 .DS_Store
+spike/
+*.pem

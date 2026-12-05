@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "coverage", "node_modules", "recon", ".superpowers"] },
+  { ignores: ["**/dist", "coverage", "**/node_modules", "recon", "spike", ".superpowers"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -20,7 +20,7 @@ export default tseslint.config(
     rules: { "max-lines-per-function": "off", "max-classes-per-file": "off" },
   },
   {
-    files: ["eslint.config.js", "vitest.config.ts"],
+    files: ["eslint.config.js", "vitest.config.ts", "packages/*/build.mjs"],
     rules: { "no-restricted-exports": "off" },
   },
 );
