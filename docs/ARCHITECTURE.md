@@ -69,3 +69,19 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   A search gives up after 15 s; any call gives up after 20 s with "didn't answer in time".
 - The server sends a heartbeat every 20 s; the extension reconnects every 30 s through
   `chrome.alarms`, since Chrome may stop an idle service worker.
+
+## Cart
+
+- Cart calls run in the store tab like product calls, with your login token and the cart
+  service's public key added by the extension. Changing or removing a line reads the cart
+  first, because the site addresses lines by an entry id only the cart knows
+  (`CartLineOperation`).
+- The site caps a quantity above an item's limit instead of refusing it; the tools compare
+  the quantity they asked for with the one they got and say so.
+- `AddedItemsStore` keeps the product ids Claude added in `added-items.json` in the config
+  folder. `update_cart_item` and `remove_from_cart` need `user_asked: true` for anything
+  else. Every cart reply drops ids that are no longer in the cart, so an item you add back yourself counts as yours.
+- Read-only mode (`STORE_MCP_READ_ONLY=1`): every tool with `writes: true` is refused by
+  `ToolRegistry` before it reaches the bridge.
+- `RequestGuard` also refuses writes to `/cart/preferences` (the cart's store and service
+  type) and any checkout, order or payment path under the cart service.

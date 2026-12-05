@@ -10,5 +10,5 @@ export const DENY_PATTERNS: readonly RegExp[] = [
   /ciam\./i,
 ];
 
-/** Paths that may only be read, never written (the account's preferred store). */
-export const READ_ONLY_PATTERNS: readonly RegExp[] = [/\/ucaservice\//i];
+/** Paths that may only be read, never written: the account's preferred store, and the cart's store and service type. */
+export const READ_ONLY_PATTERNS: readonly RegExp[] = [/\/ucaservice\//i, /\/cart\/preferences/i];

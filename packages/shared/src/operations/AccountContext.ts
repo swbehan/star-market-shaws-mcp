@@ -7,6 +7,8 @@ import type { Banner } from "../banners/Banner";
 export type AccountContext = {
   banner: Banner;
   storeId: string;
+  /** The account's delivery or pickup choice, as the site reports it. */
+  serviceType: string;
   customerId: string;
   zipCode: string;
   shopToken: string;

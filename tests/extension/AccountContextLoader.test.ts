@@ -24,6 +24,7 @@ describe("AccountContextLoader", () => {
       customerId: "555-000-1111",
       zipCode: "99999",
       shopToken: "eyJfake.token.value",
+      serviceType: "DELIVERY",
     });
     expect(ctx.banner.id).toBe("shaws");
     expect(JSON.stringify(Object.keys(ctx))).not.toContain("email");
@@ -63,5 +64,18 @@ describe("AccountContextLoader", () => {
       "www.starmarket.com",
     );
     await expect(changed.load()).rejects.toThrow(ApiChangedError);
+  });
+});
+
+describe("AccountContextLoader service type", () => {
+  it("calls a missing delivery or pickup choice a changed site", async () => {
+    const body: Record<string, unknown> = { ...LOGGED_IN_USERINFO.body };
+    delete body.preference;
+    const loader = new AccountContextLoader(
+      new FakePageFetcher({ [USERINFO_PATH]: { status: 200, body } }),
+      banners,
+      "www.starmarket.com",
+    );
+    await expect(loader.load()).rejects.toThrow(ApiChangedError);
   });
 });

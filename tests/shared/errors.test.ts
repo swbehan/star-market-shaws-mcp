@@ -3,7 +3,9 @@ import {
   ApiChangedError,
   BlockedRequestError,
   BridgeBusyError,
+  CartRejectedError,
   InvalidInputError,
+  ReadOnlyModeError,
   NotConnectedError,
   NoStoreTabError,
   NotLoggedInError,
@@ -31,7 +33,12 @@ const cases: [StoreMcpError, string][] = [
     "Star Market's website changed (search). Update the package or report it at https://github.com/swbehan/star-market-shaws-mcp/issues.",
   ],
   [new BlockedRequestError("/checkout"), "Blocked: this tool never calls /checkout."],
+  [new CartRejectedError("Item not available"), "The store didn't accept that: Item not available"],
   [new InvalidInputError("query is empty"), "Invalid input: query is empty"],
+  [
+    new ReadOnlyModeError(),
+    "Read-only mode is on (STORE_MCP_READ_ONLY=1), so the cart can't be changed. Ask the user to turn it off if they want Claude to fill the cart.",
+  ],
   [new TabNotReadyError(), "Reload your Star Market tab in Chrome, then try again."],
   [new StoreTimeoutError(), "Star Market didn't answer in time. Try again."],
   [

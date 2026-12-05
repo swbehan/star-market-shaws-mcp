@@ -1,4 +1,4 @@
-import { InvalidInputError, StoreMcpError } from "@smsmcp/shared";
+import { InvalidInputError, ReadOnlyModeError, StoreMcpError } from "@smsmcp/shared";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
@@ -7,7 +7,10 @@ import type { ToolResult } from "./ToolResult";
 export const STORE_NAME = "Star Market/Shaw's";
 
 export class ToolRegistry {
-  constructor(private readonly tools: readonly Tool[]) {}
+  constructor(
+    private readonly tools: readonly Tool[],
+    private readonly options: { readOnly: boolean },
+  ) {}
 
   list(): readonly Tool[] {
     return this.tools;
@@ -17,6 +20,7 @@ export class ToolRegistry {
     try {
       const tool = this.tools.find((candidate) => candidate.name === name);
       if (!tool) throw new InvalidInputError(`unknown tool "${name}"`);
+      if (tool.writes && this.options.readOnly) throw new ReadOnlyModeError();
       const input = tool.input.safeParse(rawInput ?? {});
       if (!input.success)
         throw new InvalidInputError(input.error.issues[0]?.message ?? "bad input");

@@ -7,9 +7,14 @@ export const FAKE_SECRETS = {
 };
 
 export function starMarketContext(): AccountContext {
-  return { banner: new StarMarketBanner(), storeId: "9001", ...FAKE_SECRETS };
+  return {
+    banner: new StarMarketBanner(),
+    storeId: "9001",
+    serviceType: "DELIVERY",
+    ...FAKE_SECRETS,
+  };
 }
 
 export function shawsContext(): AccountContext {
-  return { banner: new ShawsBanner(), storeId: "9001", ...FAKE_SECRETS };
+  return { banner: new ShawsBanner(), storeId: "9001", serviceType: "DELIVERY", ...FAKE_SECRETS };
 }

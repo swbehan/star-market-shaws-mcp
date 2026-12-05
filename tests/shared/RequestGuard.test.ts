@@ -3,6 +3,7 @@ import { BlockedRequestError, RequestGuard, type SiteRequest } from "@smsmcp/sha
 import { starMarketContext } from "../fakes/accountContext";
 
 const guard = new RequestGuard();
+const CART = "https://www.starmarket.com/abs/pub/erums/cartservice/api/v2/cart";
 const request = (url: string, method: SiteRequest["method"] = "GET"): SiteRequest => ({
   method,
   url: new URL(url),
@@ -43,9 +44,22 @@ describe("RequestGuard", () => {
     ["POST", "https://www.starmarket.com/abs/pub/payment/api/cards"],
     ["GET", "https://www.starmarket.com/abs/pub/erums/subscriptionservice/api/v1/x"],
     ["POST", "https://www.starmarket.com/abs/pub/xapi/orders/x"],
+    ["PUT", `${CART}/preferences`],
+    ["POST", `${CART}/preferences`],
+    ["POST", `${CART}/checkout`],
+    ["POST", `${CART}/order/submit`],
+    ["GET", `${CART}/payment/x`],
   ] as const)("blocks %s %s", (method, url) => {
     expect(() => guard.check(starMarketContext(), request(url, method))).toThrow(
       BlockedRequestError,
     );
+  });
+
+  it.each([
+    ["POST", `${CART}/customer/555-000-1111`],
+    ["POST", `${CART}/items`],
+    ["DELETE", `${CART}/items`],
+  ] as const)("allows the cart call %s %s", (method, url) => {
+    expect(() => guard.check(starMarketContext(), request(url, method))).not.toThrow();
   });
 });

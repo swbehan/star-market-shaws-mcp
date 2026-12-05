@@ -132,7 +132,31 @@ All on `/abs/pub/erums/cartservice/api/v2/cart/...` with query
 - Response: `{ multiCartSummary: { originalTransactionTotal, transactionTotal,
 finalTransactionTotal, totalEstimatedSavings, totalAvailableItems, ... },
 carts: [{ storeId, banner, serviceType, cartItemsList, summary, ... }], errors }`.
-- Fixtures: `cart-get-empty.json`, `cart-add.json`, `cart-update.json`, `cart-remove.json`.
+- Fixtures: `cart-get-empty.json`, `cart-get.json` (a per-item and a per-pound line),
+  `cart-add.json`, `cart-update.json`, `cart-remove.json`, `cart-clamped.json` (a
+  quantity of 999 capped to 99).
+
+Found in the Phase 2 live check (2026-12-05, Star Market only; the Shaw's cart has not been
+checked yet, and is expected to match):
+
+- **Headers.** Cart calls need `Authorization: Bearer <SWY_SHOP_TOKEN>` and
+  `ocp-apim-subscription-key: ce4dc2965ed34e6288cdad05f2ef2ed2` (the cart service's
+  public key from the page config; the product key is refused). Nothing else is needed.
+  Without the key: 401 "missing subscription key". Logged out (no token): 401.
+- **Path id.** `cart/customer/<customerId>` from `userinfo`. The account's `UUID` is
+  refused (401 "Not Authorized").
+- **Service type.** `userinfo.preference` holds it (`DELIVERY`). The cart returns the
+  same lines whichever `serviceType` the query sends, and its reply says `Delivery`.
+- **Adding a product already in the cart** (`POST cart/items` with no `entryId`)
+  answers 200 with no error and keeps a single line. Whether it adds to or replaces the
+  quantity was not settled; the tools never send it.
+- **Too large a quantity is not refused.** `qty: 999` answers 200 with empty `errors`,
+  and the line comes back at the item's `maxPurchaseQty` (99). Compare the returned
+  quantity with the requested one.
+- **Per-pound items** (`sellByWeight: "P"`, `quantityType: "WV"`): `qty` counts pieces.
+  `selectedWeight` = `qty` × `averageWeight` (lb), `price` is per piece, and
+  `totalPrice` = `qty` × `price`.
+- `itemId` comes back as a number; compare as strings.
 
 ## Must never be called (guard denylist)
 
