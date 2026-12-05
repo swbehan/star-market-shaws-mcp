@@ -22,3 +22,7 @@ export const BridgeResponseSchema = z.discriminatedUnion("ok", [
   }),
 ]);
 export type BridgeResponse = z.infer<typeof BridgeResponseSchema>;
+
+/** The extension's fixed ID (from the public key in its manifest). Only this origin may connect. */
+export const EXTENSION_ID = "agloejpmcenipjbbcgnmhlalcammhcgm";
+export const EXTENSION_ORIGIN = `chrome-extension://${EXTENSION_ID}`;

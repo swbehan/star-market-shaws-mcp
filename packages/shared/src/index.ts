@@ -5,6 +5,7 @@ export * from "./errors/NotLoggedInError";
 export * from "./errors/ApiChangedError";
 export * from "./errors/BlockedRequestError";
 export * from "./errors/InvalidInputError";
+export * from "./errors/TabNotReadyError";
 export * from "./errors/errorFromWire";
 export * from "./banners/Banner";
 export * from "./banners/AlbertsonsBanner";

@@ -7,6 +7,7 @@ import {
   NotConnectedError,
   NotLoggedInError,
   StoreMcpError,
+  TabNotReadyError,
   errorFromWire,
 } from "@smsmcp/shared";
 
@@ -29,6 +30,7 @@ const cases: [StoreMcpError, string][] = [
   ],
   [new BlockedRequestError("/checkout"), "Blocked: this tool never calls /checkout."],
   [new InvalidInputError("query is empty"), "Invalid input: query is empty"],
+  [new TabNotReadyError(), "Reload your Star Market tab in Chrome, then try again."],
 ];
 
 describe("StoreMcpError subclasses", () => {

@@ -5,6 +5,7 @@ import { InvalidInputError } from "./InvalidInputError";
 import { NotConnectedError } from "./NotConnectedError";
 import { NotLoggedInError } from "./NotLoggedInError";
 import type { StoreMcpError, WireError } from "./StoreMcpError";
+import { TabNotReadyError } from "./TabNotReadyError";
 
 const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
   "not-connected": () => new NotConnectedError(),
@@ -13,6 +14,7 @@ const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
   "api-changed": (detail) => new ApiChangedError(detail),
   "blocked-request": (detail) => new BlockedRequestError(detail),
   "invalid-input": (detail) => new InvalidInputError(detail),
+  "tab-not-ready": () => new TabNotReadyError(),
 };
 
 /** Rebuilds an error sent by the extension. Unknown codes count as a changed site. */
