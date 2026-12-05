@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   BannerRegistry,
+  CartSchema,
+  GetCartOperation,
   OperationRegistry,
   ProductOperation,
   RequestGuard,
@@ -25,7 +27,11 @@ function contentMain(
   const fetcher = new FakePageFetcher(replies);
   const runtime = new ContentRuntime(fetcher, async () => searchBody);
   return new ContentMain({
-    operations: new OperationRegistry([new ProductOperation(guard), new SearchOperation(guard)]),
+    operations: new OperationRegistry([
+      new ProductOperation(guard),
+      new SearchOperation(guard),
+      new GetCartOperation(guard),
+    ]),
     contexts: new AccountContextLoader(fetcher, banners, "www.starmarket.com"),
     runtime,
     limiter: new RateLimiter(0),
@@ -37,6 +43,21 @@ const loggedIn = { [USERINFO_PATH]: LOGGED_IN_USERINFO };
 const loggedOut = { [USERINFO_PATH]: { status: 200, body: { shopStoreId: "9001" } } };
 
 describe("ContentMain", () => {
+  it("reads the cart and returns no account details", async () => {
+    const main = contentMain({
+      ...loggedIn,
+      "/abs/pub/erums/cartservice/api/v2/cart/customer/555-000-1111": {
+        status: 200,
+        body: fixture("cart-get").response,
+      },
+    });
+    const reply = await main.handle({ id: "9", operation: "cart", params: {} });
+    expect(reply.ok).toBe(true);
+    if (reply.ok) expect(CartSchema.parse(reply.data).lines).toHaveLength(2);
+    for (const secret of ["555-000-1111", "99999", "eyJfake.token.value"])
+      expect(JSON.stringify(reply)).not.toContain(secret);
+  });
+
   it("runs a product lookup and returns only product data", async () => {
     const main = contentMain({
       ...loggedIn,

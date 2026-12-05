@@ -21,6 +21,7 @@ export const LOGGED_IN_USERINFO = {
     shopStoreId: "9001",
     customerId: "555-000-1111",
     shopZipcode: "99999",
+    preference: "DELIVERY",
     SWY_SHOP_TOKEN: "eyJfake.token.value",
     firstName: "Never Read",
     email: "never.read@example.com",

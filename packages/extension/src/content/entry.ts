@@ -1,9 +1,13 @@
 import {
+  AddToCartOperation,
   errorFromWire,
+  GetCartOperation,
   OperationRegistry,
   ProductOperation,
+  RemoveFromCartOperation,
   RequestGuard,
   SearchOperation,
+  UpdateCartItemOperation,
   supportedBanners,
   type WireError,
 } from "@smsmcp/shared";
@@ -31,7 +35,14 @@ const banners = supportedBanners();
 const guard = new RequestGuard();
 const fetcher = new SameOriginPageFetcher();
 const main = new ContentMain({
-  operations: new OperationRegistry([new SearchOperation(guard), new ProductOperation(guard)]),
+  operations: new OperationRegistry([
+    new SearchOperation(guard),
+    new ProductOperation(guard),
+    new GetCartOperation(guard),
+    new AddToCartOperation(guard),
+    new UpdateCartItemOperation(guard),
+    new RemoveFromCartOperation(guard),
+  ]),
   contexts: new AccountContextLoader(fetcher, banners, location.host),
   runtime: new ContentRuntime(fetcher, loadSearchPage),
   limiter: new RateLimiter(),

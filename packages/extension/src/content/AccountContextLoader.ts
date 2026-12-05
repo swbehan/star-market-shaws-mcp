@@ -15,6 +15,7 @@ const UserInfoSchema = z.object({
   shopStoreId: z.union([z.string(), z.number()]).transform(String),
   customerId: z.string().min(1),
   shopZipcode: z.string().min(1),
+  preference: z.string().min(1),
   SWY_SHOP_TOKEN: z.string().min(1),
 });
 
@@ -48,6 +49,7 @@ export class AccountContextLoader {
       storeId: info.data.shopStoreId,
       customerId: info.data.customerId,
       zipCode: info.data.shopZipcode,
+      serviceType: info.data.preference,
       shopToken: info.data.SWY_SHOP_TOKEN,
     };
   }
