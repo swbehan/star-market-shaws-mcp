@@ -136,7 +136,8 @@ carts: [{ storeId, banner, serviceType, cartItemsList, summary, ... }], errors }
   `cart-add.json`, `cart-update.json`, `cart-remove.json`, `cart-clamped.json` (a
   quantity of 999 capped to 99).
 
-Found in the Phase 2 live check (2026-12-05, Star Market):
+Found in the Phase 2 live check (2026-12-05, Star Market only; the Shaw's cart has not been
+checked yet, and is expected to match):
 
 - **Headers.** Cart calls need `Authorization: Bearer <SWY_SHOP_TOKEN>` and
   `ocp-apim-subscription-key: ce4dc2965ed34e6288cdad05f2ef2ed2` (the cart service's
