@@ -1,7 +1,7 @@
 {
   "request": {
     "query": {
-      "storeId": "2576",
+      "storeId": "9001",
       "serviceType": "Delivery",
       "zipCode": "<redacted>",
       "cartCategoryList": "1P,3P_MARKETPLACE,1P_Wine"
@@ -39,7 +39,7 @@
       {
         "_id": "000000000000000000000001",
         "cartId": 100000001,
-        "storeId": 2576,
+        "storeId": 9001,
         "banner": "starmarket",
         "status": "Active",
         "cartSource": "ABS",

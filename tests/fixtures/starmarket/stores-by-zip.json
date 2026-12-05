@@ -4,7 +4,7 @@
       "ack": "0",
       "stores": [
         {
-          "locationId": "2576",
+          "locationId": "9001",
           "banner": "Star Market",
           "operatingStatus": "ACTIVE",
           "instacart": "false",
@@ -207,15 +207,15 @@
       "stores": [
         {
           "distance": 0.28,
-          "locationId": "2576",
+          "locationId": "9001",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/boston/33-kilmarnock-st.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "2576",
+            "storeId": "9001",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -412,15 +412,15 @@
         },
         {
           "distance": 1.05,
-          "locationId": "602",
+          "locationId": "9002",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/boston/53-huntington-ave.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "602",
+            "storeId": "9002",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -617,15 +617,15 @@
         },
         {
           "distance": 1.23,
-          "locationId": "3588",
+          "locationId": "9003",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/boston/1065-commonwealth-ave.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "3588",
+            "storeId": "9003",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -822,15 +822,15 @@
         },
         {
           "distance": 2.01,
-          "locationId": "3580",
+          "locationId": "9004",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/somerville/14-mcgrath-hwy.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "3580",
+            "storeId": "9004",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -1033,15 +1033,15 @@
       "stores": [
         {
           "distance": 0.28,
-          "locationId": "2576",
+          "locationId": "9001",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/boston/33-kilmarnock-st.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "2576",
+            "storeId": "9001",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -1238,15 +1238,15 @@
         },
         {
           "distance": 1.05,
-          "locationId": "602",
+          "locationId": "9002",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/boston/53-huntington-ave.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "602",
+            "storeId": "9002",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -1443,15 +1443,15 @@
         },
         {
           "distance": 1.23,
-          "locationId": "3588",
+          "locationId": "9003",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/boston/1065-commonwealth-ave.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "3588",
+            "storeId": "9003",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -1648,15 +1648,15 @@
         },
         {
           "distance": 2.01,
-          "locationId": "3580",
+          "locationId": "9004",
           "timezone": "America/New_York",
           "polarisBannerName": "starmarket",
           "domainName": "Star Market",
           "address": "<redacted>",
           "justForU": true,
-          "localPage": "https://local.starmarket.com/ma/somerville/14-mcgrath-hwy.html",
+          "localPage": "https://local.example.com/store.htm",
           "storeRewards": {
-            "storeId": "3580",
+            "storeId": "9004",
             "hasGroceryDelivery": true,
             "hasDUG": true,
             "hasRushDelivery": false,
@@ -1857,14 +1857,14 @@
     "errors": [
       {
         "code": "SR-1010",
-        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/02140,02199,02143",
-        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/02140,02199,02143",
+        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
+        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
         "statusCode": 500
       },
       {
         "code": "SR-1010",
-        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/02445,02114,02135",
-        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/02445,02114,02135",
+        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
+        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
         "statusCode": 500
       },
       {

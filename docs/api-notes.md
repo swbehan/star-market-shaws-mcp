@@ -30,7 +30,7 @@ the MCP server never sees them.
   `x-swy_version`, `x-ibm-client-id`, `x-ibm-client-secret`, and
   `x-swyconsumerdirectorypro` (a JWT for the logged-in user). Where the page gets the
   last three is not yet confirmed; to be found in the Phase 1 extension spike.
-- `storeId` is the user's chosen store (a number such as `2576`).
+- `storeId` is the user's chosen store (a number such as `9001`).
 
 ## Calls
 

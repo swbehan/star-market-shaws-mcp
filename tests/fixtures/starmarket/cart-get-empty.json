@@ -1,7 +1,7 @@
 {
   "request": {
     "query": {
-      "storeId": "2576",
+      "storeId": "9001",
       "serviceType": "Delivery",
       "zipCode": "<redacted>",
       "cartCategoryList": "1P,3P_MARKETPLACE,1P_Wine"

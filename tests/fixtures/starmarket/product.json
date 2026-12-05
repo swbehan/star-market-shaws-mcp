@@ -3,7 +3,7 @@
     "query": {
       "bpn": "970004172",
       "banner": "starmarket",
-      "storeId": "2576",
+      "storeId": "9001",
       "bannerId": "33",
       "includeProductRating": "true",
       "realTimeReviewRating": "true",
@@ -86,7 +86,7 @@
             "pid": "970004172",
             "upc": "0081669702101",
             "id": "970004172",
-            "storeId": "2576",
+            "storeId": "9001",
             "featured": false,
             "inventoryAvailable": "1",
             "pastPurchased": false,

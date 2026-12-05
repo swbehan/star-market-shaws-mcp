@@ -139,18 +139,29 @@ D. Claude Code only in v1.
   is traceably built from the public source.
 - Small, readable codebase: the guard and the tool list are easy to audit.
 
-### Store and banner
+### Store and banner (decided with author after Phase 0)
 
-- Config (env var or config file written by a `setup` command): banner
-  (`starmarket` | `shaws`) and store ID. A `find_stores` tool searches by ZIP code so the
-  user can pick a store without giving an address.
+- The tool uses the store already chosen on the user's account (their Drive Up & Go or
+  delivery store). Changing the store on the site writes the account's preferred store,
+  so the tool never does it; to switch stores, the user changes it on the site. No
+  `find_stores` / `set_store` tools in v1.
+- Banner (`starmarket` | `shaws`) comes from which store site tab the extension uses.
 
-Store choice is local config when the site allows it.
+### What leaves the browser (privacy rule)
+
+Only what Claude needs to plan the order crosses from the extension to the MCP server:
+products, prices, coupons/deals, cart lines and totals, and the store's public name and
+town. The account's customer and household IDs, ZIP code, address, name, email, tokens,
+order history and payment details stay inside the extension; it fills them into site
+calls itself. The server checks every message it receives against a zod schema that
+has no fields for those. `docs/PRIVACY.md` lists exactly what Claude sees.
+
+Fixtures and docs committed to the repo contain no personal data and no real store
+identifiers (store IDs, nearby ZIP codes and store page links are replaced with fakes).
 
 ### MCP tools (v1)
 
-- `connection_status`
-- `find_stores(zip)`, `set_store(store_id)`
+- `connection_status` (extension connected, store tab, logged in, banner, store name)
 - `search_products(query, limit?)` → name, product ID, size, regular price, member
   price, unit price, in stock, any attached deal/coupon IDs
 - `get_product(product_id)`
@@ -222,7 +233,7 @@ clear boundaries. Extension must mean adding a file, not editing a large one.
    the account or reprices/clears the cart.
 1. **Foundation.** Workspaces scaffold, shared banners/endpoints/guard, extension that
    connects and runs a read-only call in the store tab, server bridge, `connection_status`,
-   `find_stores`, `set_store`, `search_products`, `get_product`. Read-only.
+   `search_products`, `get_product`. Read-only.
 2. **Cart.** Cart tools; checkout guard tests.
 3. **Savings.** Coupon tools, pacing, `plan_my_order` prompt, cost breakdown.
 4. **Release.** README (install, privacy, ToS caveat, not-affiliated note), CI,
