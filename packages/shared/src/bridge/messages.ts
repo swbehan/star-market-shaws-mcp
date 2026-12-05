@@ -3,7 +3,15 @@ import { z } from "zod";
 /** Local port the MCP server listens on and the extension connects to. */
 export const BRIDGE_PORT = 47823;
 
-export const OperationNameSchema = z.enum(["connection", "search", "product"]);
+export const OperationNameSchema = z.enum([
+  "connection",
+  "search",
+  "product",
+  "cart",
+  "cart-add",
+  "cart-update",
+  "cart-remove",
+]);
 export type OperationName = z.infer<typeof OperationNameSchema>;
 
 export const BridgeRequestSchema = z.strictObject({

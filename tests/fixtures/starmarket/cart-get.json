@@ -84,10 +84,7 @@
               "discountLevel": "Basket Level",
               "netPromotionAmount": 14.84,
               "points": [],
-              "clipIds": [
-                "Once Per Transaction",
-                "1000000000001"
-              ]
+              "clipIds": ["Once Per Transaction", "1000000000001"]
             },
             {
               "offerId": "44646442",
@@ -108,9 +105,7 @@
                   "burn": 0
                 }
               ],
-              "clipIds": [
-                "No Limit"
-              ]
+              "clipIds": ["No Limit"]
             }
           ],
           "serviceFee": 3.95,
