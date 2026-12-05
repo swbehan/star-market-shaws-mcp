@@ -1,0 +1,74 @@
+{
+  "response": {
+    "upcs": {
+      "0048406000701": {
+        "weeklyAdBadge": false,
+        "offers": {
+          "82541567": {
+            "allocationId": "NON_DYNAMIC_ALLOCATION",
+            "brand": "Good through January",
+            "category": "Fruits & Vegetables",
+            "clipId": "1000000000001",
+            "deleted": false,
+            "deliveryChannel": "DO",
+            "description": "Golden Ripe Bananas PLU 4011 Per lb. Excludes Organic.",
+            "disclaimer": "*Offer is valid in-store and online at Albertsons, Safeway, Tom Thumb, Randalls, Vons, Pavilions, Carrs, Jewel-Osco, Acme, Shaw's and Star Market banner locations.",
+            "ecomDescription": "$0.49 per lb.",
+            "endDate": "1801411200000",
+            "extlOfferId": "82541567-D",
+            "forUDescription": "$0.49 per lb.",
+            "hierarchies": {
+              "categories": ["Fruits & Vegetables"],
+              "events": ["Savings Lock Offers"]
+            },
+            "imageId": "8449001402_SAM",
+            "isClippable": true,
+            "isDisplayable": true,
+            "maxPurchaseQty": 0,
+            "minPurchaseQty": 1,
+            "offerId": "82541567",
+            "offerPgm": "PD",
+            "offerProgramType": "ITEM_DISCOUNT",
+            "offerProtoType": "ITEM_DISCOUNT",
+            "offerSubPgm": "02",
+            "offerTs": "1795176637883",
+            "price": 0,
+            "programSubType": "VALUE",
+            "programType": "VALUE PREMIUM",
+            "purchaseInd": "B",
+            "purchaseRank": "7",
+            "startDate": "1793808000000",
+            "status": "C",
+            "usageType": "U"
+          }
+        }
+      },
+      "0081829001971": {
+        "weeklyAdBadge": false,
+        "offers": {
+          "90604009": {
+            "deleted": false,
+            "deliveryChannel": "IS",
+            "ecomDescription": "Earn 4X Points",
+            "endDate": "1799337600000",
+            "extlOfferId": "90604009-ND",
+            "isClippable": false,
+            "isDisplayable": true,
+            "maxPurchaseQty": 9999,
+            "minPurchaseQty": 1,
+            "offerId": "90604009",
+            "offerPgm": "SC",
+            "offerProgramType": "REWARDS_ACCUMULATION",
+            "offerProtoType": "REWARDS_ACCUMULATION",
+            "offerSubPgm": "02",
+            "offerTs": "1793856459885",
+            "price": 0,
+            "purchaseInd": "L",
+            "purchaseRank": "1",
+            "startDate": "1789138800000"
+          }
+        }
+      }
+    }
+  }
+}

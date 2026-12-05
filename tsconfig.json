@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node", "chrome"],
+    "noEmit": true,
+    "paths": {
+      "@smsmcp/shared": ["./packages/shared/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "packages/*/*.mjs", "tests", "scripts", "*.config.ts"]
+}

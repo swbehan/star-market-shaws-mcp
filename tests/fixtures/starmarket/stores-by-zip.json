@@ -1,0 +1,1878 @@
+{
+  "response": {
+    "delivery": {
+      "ack": "0",
+      "stores": [
+        {
+          "locationId": "9001",
+          "banner": "Star Market",
+          "operatingStatus": "ACTIVE",
+          "instacart": "false",
+          "polarisBannerName": "starmarket",
+          "locationZipcode": "<redacted>",
+          "requestedZipcode": "<redacted>",
+          "isAltBrandStore": false,
+          "brandId": "33",
+          "isExpressStore": true,
+          "timezone": "America/New_York",
+          "ecomStore": {
+            "operatingStatus": "ACTIVE",
+            "isDUGStore": true,
+            "is3PLStore": true,
+            "isPremiumStore": false,
+            "isDeliveryStore": true,
+            "isHybridStore": false,
+            "isPickupStore": true,
+            "isEnterpriseTaxation": false,
+            "isWFC": false,
+            "storeFeatures": {
+              "isErumStore": true,
+              "isGuestCartEnabled": false,
+              "isMFC": false,
+              "isAutoReplenishmentEnabled": true,
+              "isSNAP2Eligible": true,
+              "isSubstitutions2Enabled": true,
+              "isExpressStore": true,
+              "isWGDEnabled": true,
+              "isStoreTippingEnabled": true,
+              "isDarkStore": false,
+              "isWineD2CEnabled": false,
+              "isScanAndPayEnabled": false,
+              "isPaymentV2": true,
+              "isSNAPEligible": false,
+              "isFullAuthEnabled": true,
+              "isEditOrderEnabled": true,
+              "isWYSIWYGEnabled": true,
+              "isEnterpriseTaxation": true,
+              "isSubscriptionUDC": true,
+              "isRolloutWYSIWYGEnabled": true,
+              "isPromisePlatformStore": true,
+              "isHourlyStore": false,
+              "isSequentialTenderingMLModel": false,
+              "isOttValveEnabled": false,
+              "isFlashDugEnabled": true,
+              "isFlashDeliveryEnabled": true,
+              "isFlash2Enabled": false,
+              "isApprovedSubsEnabled": true,
+              "is3PLBatching": false,
+              "is3PLShopAndDriveEnabled": true,
+              "isAltPickUpEnabled": true,
+              "isMerchPickingEnabled": true,
+              "isDirectedSpendEnabled": true,
+              "isFoodIsMedicineNBEnabled": true,
+              "isCustomerCentricTillingEnabled": true,
+              "isSNSCNCEnabled": true,
+              "isBagFeeWaivedforEBT": false,
+              "isB2BStore": true,
+              "isDeliveryPreference": true,
+              "isPrePickingEnabled": true,
+              "isIntradayFastPickingEnabled": false,
+              "isISMLocationServiceEnabled": true,
+              "is2WayCommunication": false,
+              "isFoodIsMedicineBentoEnabled": false,
+              "isSNSB2BEnabled": true,
+              "isCustBagPreference": true,
+              "is3PPEnabled": true,
+              "isOrderAmends": true,
+              "isDynamicSlotEnabled": true,
+              "isGiftEnabled": true,
+              "showDUGEndTime": true,
+              "isFlashCapacityEnabled": true,
+              "isSlowPickingEnabled": false,
+              "isBNCEnabled": false,
+              "isDCMEnabled": false,
+              "isSOAEnabled": true,
+              "isSOAUXEnabled": false,
+              "isDeptUpdateNotification": false,
+              "isInHomeServiceEnabled": false,
+              "isSCEEnabled": false,
+              "isAisleGeoLocation": false,
+              "isLaborHealthEnabled": false,
+              "isLaborHealthUXEnabled": false,
+              "isCrossStreetsEnabled": false,
+              "legalNotAllowed": false
+            },
+            "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"]
+          },
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "isECOM1PEnabled": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "isECOM1PEnabled": true,
+              "isCateringEnabled": true,
+              "pickerBufferTime": "15",
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "division": {
+            "number": "33",
+            "name": "Shaws"
+          },
+          "isNonMigratedStore": false
+        }
+      ],
+      "count": 1
+    },
+    "instore": {
+      "count": 10,
+      "stores": [
+        {
+          "distance": 0.28,
+          "locationId": "9001",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9001",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": true,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": true,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": true,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": true,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        },
+        {
+          "distance": 1.05,
+          "locationId": "9002",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9002",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": false,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": false,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": false,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": false,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        },
+        {
+          "distance": 1.23,
+          "locationId": "9003",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9003",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": true,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": false,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": true,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": true,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        },
+        {
+          "distance": 2.01,
+          "locationId": "9004",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9004",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": true,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": true,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": true,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": true,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        }
+      ],
+      "ack": "0"
+    },
+    "pickup": {
+      "count": 10,
+      "stores": [
+        {
+          "distance": 0.28,
+          "locationId": "9001",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9001",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": true,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": true,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": true,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": true,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        },
+        {
+          "distance": 1.05,
+          "locationId": "9002",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9002",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": false,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": false,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": false,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": false,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        },
+        {
+          "distance": 1.23,
+          "locationId": "9003",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9003",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": true,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": false,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": true,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": true,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        },
+        {
+          "distance": 2.01,
+          "locationId": "9004",
+          "timezone": "America/New_York",
+          "polarisBannerName": "starmarket",
+          "domainName": "Star Market",
+          "address": "<redacted>",
+          "justForU": true,
+          "localPage": "https://local.example.com/store.htm",
+          "storeRewards": {
+            "storeId": "9004",
+            "hasGroceryDelivery": true,
+            "hasDUG": true,
+            "hasRushDelivery": false,
+            "hasGroceryRewards": true,
+            "gasRewardsId": "332",
+            "rewardsProgramId": "5-332",
+            "storeLogoName": "starmarket_logo",
+            "storeLogoURL": "https://images.albertsons-media.com/is/image/ABS/starmarket_logo"
+          },
+          "isDUGStore": true,
+          "isPickupStore": true,
+          "isWFC": false,
+          "isNonMigratedStore": false,
+          "division": {
+            "name": "Shaws",
+            "number": "33"
+          },
+          "storeFeatures": {
+            "isErumStore": true,
+            "isGuestCartEnabled": false,
+            "isMFC": false,
+            "isAutoReplenishmentEnabled": true,
+            "isSNAP2Eligible": true,
+            "isSubstitutions2Enabled": true,
+            "isExpressStore": true,
+            "isWGDEnabled": true,
+            "isStoreTippingEnabled": true,
+            "isDarkStore": false,
+            "isWineD2CEnabled": false,
+            "isScanAndPayEnabled": false,
+            "isPaymentV2": true,
+            "isSNAPEligible": false,
+            "isFullAuthEnabled": true,
+            "isEditOrderEnabled": true,
+            "isWYSIWYGEnabled": true,
+            "isEnterpriseTaxation": true,
+            "isSubscriptionUDC": true,
+            "isRolloutWYSIWYGEnabled": true,
+            "isPromisePlatformStore": true,
+            "isHourlyStore": false,
+            "isSequentialTenderingMLModel": false,
+            "isOttValveEnabled": false,
+            "isFlashDugEnabled": true,
+            "isFlashDeliveryEnabled": true,
+            "isFlash2Enabled": false,
+            "isApprovedSubsEnabled": true,
+            "is3PLBatching": false,
+            "is3PLShopAndDriveEnabled": true,
+            "isAltPickUpEnabled": true,
+            "isMerchPickingEnabled": true,
+            "isDirectedSpendEnabled": true,
+            "isFoodIsMedicineNBEnabled": true,
+            "isCustomerCentricTillingEnabled": true,
+            "isSNSCNCEnabled": true,
+            "isBagFeeWaivedforEBT": false,
+            "isB2BStore": true,
+            "isDeliveryPreference": true,
+            "isPrePickingEnabled": true,
+            "isIntradayFastPickingEnabled": false,
+            "isISMLocationServiceEnabled": true,
+            "is2WayCommunication": false,
+            "isFoodIsMedicineBentoEnabled": false,
+            "isSNSB2BEnabled": true,
+            "isCustBagPreference": true,
+            "is3PPEnabled": true,
+            "isOrderAmends": true,
+            "isDynamicSlotEnabled": true,
+            "isGiftEnabled": true,
+            "showDUGEndTime": true,
+            "isFlashCapacityEnabled": true,
+            "isSlowPickingEnabled": false,
+            "isBNCEnabled": false,
+            "isDCMEnabled": false,
+            "isSOAEnabled": true,
+            "isSOAUXEnabled": false,
+            "isDeptUpdateNotification": false,
+            "isInHomeServiceEnabled": false,
+            "isSCEEnabled": false,
+            "isAisleGeoLocation": false,
+            "isLaborHealthEnabled": false,
+            "isLaborHealthUXEnabled": false,
+            "isCrossStreetsEnabled": false,
+            "legalNotAllowed": false
+          },
+          "tplPartners": ["MERCATO", "NATIONSBENEFITS", "INSTACART", "SEASONHEALTH"],
+          "departmentsDetail": [
+            {
+              "departmentName": "Floral",
+              "departmentId": "26",
+              "serviceDepartmentType": "eComFloral",
+              "serviceDepartEnabled": false,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "0",
+              "serviceDeptStatus": false,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": false,
+              "isAcuViewEnabled": false,
+              "acuviewInstoreOrder": false,
+              "isCateringEnabled": false,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0800",
+                  "endHour": "2000"
+                }
+              ]
+            },
+            {
+              "departmentName": "Deli",
+              "departmentId": "27",
+              "serviceDepartmentType": "Deli",
+              "serviceDepartEnabled": true,
+              "acuview1POrderprep": true,
+              "pickUpAtCounter": false,
+              "bufferEstTime": "15",
+              "serviceDeptStatus": true,
+              "digitalTicketingEnabled": false,
+              "isECOM1PEnabled": true,
+              "isAcuViewEnabled": true,
+              "acuviewInstoreOrder": true,
+              "pickerBufferTime": "15",
+              "isCateringEnabled": true,
+              "dayOfWeek": [
+                {
+                  "day": "Monday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Tuesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Wednesday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Thursday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Friday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Saturday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                },
+                {
+                  "day": "Sunday",
+                  "startHour": "0700",
+                  "endHour": "2100"
+                }
+              ]
+            }
+          ],
+          "ecomStore": true
+        }
+      ],
+      "ack": "0"
+    },
+    "errors": [
+      {
+        "code": "SR-1010",
+        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
+        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
+        "statusCode": 500
+      },
+      {
+        "code": "SR-1010",
+        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
+        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/00000,00000,00000",
+        "statusCode": 500
+      },
+      {
+        "code": "SR-1010",
+        "message": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/<redacted>",
+        "detail": "404 Not Found from GET https://esap-apim-prod-01.albertsons.com/abs/int/osmi/mkpseller/api/v2/marketplace/sellers/zipcode/<redacted>",
+        "statusCode": 500
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "query": {
+      "storeId": "9001",
+      "serviceType": "Delivery",
+      "zipCode": "<redacted>",
+      "cartCategoryList": "1P,3P_MARKETPLACE,1P_Wine"
+    },
+    "body": {
+      "preferenceList": [
+        {
+          "cartCategory": "1P_WINE"
+        }
+      ]
+    }
+  },
+  "response": {
+    "multiCartSummary": {
+      "originalTransactionTotal": 0,
+      "transactionTotal": 0,
+      "finalTransactionTotal": 0,
+      "totalEstimatedSavings": 0,
+      "totalAvailableCarts": 0,
+      "totalAvailableItems": 0,
+      "totalAvailableQuantity": 0,
+      "totalPackageQty": 0
+    },
+    "carts": [],
+    "errors": []
+  }
+}

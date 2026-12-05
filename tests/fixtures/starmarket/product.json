@@ -1,0 +1,371 @@
+{
+  "request": {
+    "query": {
+      "bpn": "970004172",
+      "banner": "starmarket",
+      "storeId": "9001",
+      "bannerId": "33",
+      "includeProductRating": "true",
+      "realTimeReviewRating": "true",
+      "guest": "false",
+      "includeOffer": "true",
+      "pgm": "abs",
+      "hhid": "<redacted>"
+    }
+  },
+  "response": {
+    "catalog": {
+      "response": {
+        "numFound": 1,
+        "start": 0,
+        "offersData": {
+          "departments": {
+            "333": {
+              "offers": {
+                "62753237": {
+                  "brand": "",
+                  "deleted": false,
+                  "deliveryChannel": "EC",
+                  "description": "",
+                  "ecomDescription": "Schedule & Save 5%",
+                  "endDate": "1893513600000",
+                  "extlOfferId": "62753237-ND",
+                  "isClippable": false,
+                  "isDisplayable": true,
+                  "maxPurchaseQty": 9999,
+                  "minPurchaseQty": 1,
+                  "offerId": "62753237",
+                  "offerPgm": "SC",
+                  "offerProgramType": "ITEM_DISCOUNT",
+                  "offerProtoType": "ITEM_DISCOUNT",
+                  "offerSubPgm": "02",
+                  "offerTs": "1793856465799",
+                  "price": 0,
+                  "purchaseInd": "L",
+                  "purchaseRank": "2",
+                  "startDate": "1746630000000"
+                },
+                "88132609": {
+                  "brand": "",
+                  "deleted": false,
+                  "deliveryChannel": "EC",
+                  "description": "",
+                  "ecomDescription": "Schedule & Save 5%",
+                  "endDate": "1893513600000",
+                  "extlOfferId": "88132609-ND",
+                  "isClippable": false,
+                  "isDisplayable": true,
+                  "maxPurchaseQty": 9999,
+                  "minPurchaseQty": 1,
+                  "offerId": "88132609",
+                  "offerPgm": "SC",
+                  "offerProgramType": "ITEM_DISCOUNT",
+                  "offerProtoType": "ITEM_DISCOUNT",
+                  "offerSubPgm": "02",
+                  "offerTs": "1793856465807",
+                  "price": 0,
+                  "purchaseInd": "L",
+                  "purchaseRank": "1",
+                  "startDate": "1746630000000"
+                }
+              }
+            }
+          },
+          "upcs": {
+            "0081669702101": {
+              "weeklyAdBadge": false,
+              "offers": null
+            }
+          }
+        },
+        "isExactMatch": true,
+        "docs": [
+          {
+            "status": "active",
+            "name": "Impossible Foods Made From Plants Burger Patties 2 Count - 8 Oz",
+            "pid": "970004172",
+            "upc": "0081669702101",
+            "id": "970004172",
+            "storeId": "9001",
+            "featured": false,
+            "inventoryAvailable": "1",
+            "pastPurchased": false,
+            "isDYOCake": false,
+            "restrictedValue": "0",
+            "salesRank": 99999,
+            "featuredProductId": 0,
+            "imageUrl": "https://images.albertsons-media.com/is/image/ABS/970004172",
+            "rogCd": "ASHA",
+            "price": 7.49,
+            "promoEndDate": null,
+            "basePrice": 7.49,
+            "basePricePer": 14.98,
+            "pricePer": 14.98,
+            "displayType": "-1",
+            "aisleId": "1_19_1_5",
+            "aisleName": "Beef|1_19_1",
+            "departmentName": "Meat & Seafood",
+            "shelfName": "Ground Beef",
+            "shelfNameWithId": "Ground Beef|1_19_1_5",
+            "aisleLocation": "Meat & Seafood",
+            "snapEligible": true,
+            "unitOfMeasure": "OZ",
+            "sellByWeight": "I",
+            "averageWeight": ["0.000"],
+            "unitQuantity": "POUND",
+            "displayUnitQuantityText": "ea",
+            "displayEstimateText": null,
+            "previousPurchaseQty": 0,
+            "maxPurchaseQty": 20,
+            "minWeight": "0.000",
+            "maxWeight": "0.000",
+            "isHhcProduct": false,
+            "prop65WarningTypeCD": "",
+            "prop65WarningText": "",
+            "prop65WarningIconRequired": false,
+            "isArProduct": true,
+            "isMtoProduct": false,
+            "isCustomizable": false,
+            "inStoreShoppingElig": false,
+            "preparationTime": "0",
+            "isMarketplaceItem": "N",
+            "algoType": "",
+            "triggerQuantity": 0,
+            "aisleUrl": "shop/aisles/meat-seafood/beef.html?loc=(storeId)",
+            "departmentUrl": "shop/aisles/meat-seafood.html?loc=(storeId)",
+            "shelfUrl": "shop/aisles/meat-seafood/beef/ground-beef.html?loc=(storeId)",
+            "idOfAisle": "1_19_1",
+            "idOfShelf": "1_19_1_5",
+            "idOfDepartment": "1_19",
+            "warnings": [
+              {
+                "foodIndicator": "",
+                "warnMsgTxt": "",
+                "warningSourceNm": ""
+              }
+            ],
+            "requiresReturn": false,
+            "channelEligibility": {
+              "pickUp": true,
+              "delivery": true,
+              "inStore": true,
+              "shipping": false
+            },
+            "channelInventory": {
+              "delivery": "1",
+              "pickup": "1",
+              "instore": "1",
+              "shipping": "0"
+            },
+            "productDetail": {
+              "details": [
+                {
+                  "header": "Ingredients",
+                  "value": "Ingredients: Water, Soy Protein Concentrate, Sunflower Oil, Coconut Oil, 2% Or Less Of: Natural Flavors, Methylcellulose, Cultured Dextrose, Food Starch Modified, Yeast Extract, Dextrose, Soy Leghemoglobin, Salt, Vitamin E (Tocopherols), L-Tryptophan, Soy Protein Isolate\n\nVitamins & Minerals: Zinc, Vitamins (B3, B1, B6, B2, and B12)"
+                },
+                {
+                  "header": "Product Details",
+                  "value": "Optimized for the home cook, these Impossible® Burger Patties are designed for extra juiciness, convenient handling and easy cooking experience - just preheat the grill or pan, season and enjoy! It cooks, tastes, and sizzles like ground beef*. Packed with nutrients, each 4oz serving is a great source of iron and provides the same protein as 80/20 ground beef from cows (19g). Also, compared to beef from cows, Impossible Burger uses 87% less water, 96% less land, and generates 89% less greenhouse gas emissions. *In a home usage study of 254 consumers who cooked with the Impossible Burger, 70% thought the taste was comparable to or better than ground beef from cows and 77% thought it sizzled like ground beef from cows."
+                },
+                {
+                  "header": "Directions",
+                  "value": "Impossible Burger Cooks Like Ground Beef: Preheat pan or grill to medium high, then cook for about 2 minutes per side to desired level of doneness. Fully cooked when interior is 160 degrees F. Perishable: Keep refrigerated. Perishable, keep refrigerated or frozen. If frozen, thaw and keep unopened in refrigerator for up to 10 days."
+                },
+                {
+                  "header": "Warnings",
+                  "value": "Contains Soy"
+                },
+                {
+                  "header": "Manufacturer/Distributor",
+                  "value": "Impossible Foods Inc. Redwood City,  94063 "
+                }
+              ],
+              "marketingContent": [
+                {
+                  "vendorName": "syndigo",
+                  "marketCopy": "Meet your new go-to burger. Impossible® Burger Patties are made from plants and deliver craveable, mouthwatering flavor, 100% animal-free. It’s nutrient-packed with 19 g of protein, 5 g of fiber, and 0 mg of cholesterol per serving. Cook it your favorite way—on the grill or stovetop—then serve it on a bun with your favorite toppings. Juicy and flavorful, each bite delivers that rich, meaty taste you crave. Enjoy a satisfying burger that’s delicious and better for the planet.\n\nLook for the red Impossible package in the frozen aisle or wherever your store carries plant-based meat.",
+                  "featureBenefitBullets": [
+                    "Made from plants with the flavor and satisfying bite of your everyday favorites",
+                    "Cooks, sizzles and tastes like animal ground beef",
+                    "19 g of protein and 5 g of fiber per serving",
+                    "0 mg cholesterol per serving",
+                    "Convenient, versatile, and easy to love"
+                  ]
+                }
+              ],
+              "manufactureInfo": {
+                "manufacture": "Impossible Foods Inc.",
+                "address": "<redacted>",
+                "phone": "<redacted>",
+                "copyright": ""
+              }
+            },
+            "itemSizeQty": "8",
+            "itemPackageQty": "1",
+            "itemRetailSect": "333",
+            "badges": [],
+            "labels": [],
+            "previousCustomizations": [],
+            "containsAlcohol": false,
+            "alcoholVolumePct": 0
+          }
+        ]
+      }
+    },
+    "nutritionPanels": [
+      {
+        "nutritionFacts": {
+          "servingDetails": {
+            "servingsPerContainer": "1",
+            "servingSizeText": "4",
+            "servingSizeUOM": "ONZ",
+            "calories": "230"
+          },
+          "dailyValue": [
+            {
+              "nutritionName": "Total Fat",
+              "quantity": "13",
+              "uom": "g",
+              "percentage": "17",
+              "subNutritient": [
+                {
+                  "nutritionName": "Saturated Fat",
+                  "quantity": "6",
+                  "uom": "g",
+                  "percentage": "30"
+                },
+                {
+                  "nutritionName": "Trans Fat",
+                  "quantity": "0",
+                  "uom": "g",
+                  "percentage": "0"
+                },
+                {
+                  "nutritionName": "Polyunsaturated Fat",
+                  "quantity": "0",
+                  "uom": "g"
+                },
+                {
+                  "nutritionName": "Monounsaturated Fat",
+                  "quantity": "0",
+                  "uom": "g"
+                }
+              ]
+            },
+            {
+              "nutritionName": "Cholesterol",
+              "quantity": "0",
+              "uom": "mg",
+              "percentage": "0"
+            },
+            {
+              "nutritionName": "Sodium",
+              "quantity": "370",
+              "uom": "mg",
+              "percentage": "16"
+            },
+            {
+              "nutritionName": "Total Carbohydrate",
+              "quantity": "9",
+              "uom": "g",
+              "percentage": "3",
+              "subNutritient": [
+                {
+                  "nutritionName": "Dietary Fiber",
+                  "quantity": "5",
+                  "uom": "g",
+                  "percentage": "18"
+                },
+                {
+                  "nutritionName": "Total Sugars",
+                  "quantity": "1",
+                  "uom": "g",
+                  "subNutritient": [
+                    {
+                      "nutritionName": "Added Sugars",
+                      "quantity": "1",
+                      "uom": "g",
+                      "percentage": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nutritionName": "Protein",
+              "quantity": "19",
+              "uom": "g",
+              "percentage": "38"
+            }
+          ],
+          "nutrient": [
+            {
+              "nutritionName": "Vitamin D",
+              "quantity": "0",
+              "uom": "mcg",
+              "percentage": "0"
+            },
+            {
+              "nutritionName": "Calcium",
+              "quantity": "180",
+              "uom": "mg",
+              "percentage": "15"
+            },
+            {
+              "nutritionName": "Iron",
+              "quantity": "4.2",
+              "uom": "mg",
+              "percentage": "25"
+            },
+            {
+              "nutritionName": "Potassium",
+              "quantity": "700",
+              "uom": "mg",
+              "percentage": "15"
+            }
+          ],
+          "footNote": "The %Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice."
+        }
+      }
+    ],
+    "reviewrating": {
+      "summary": [
+        {
+          "avgRating": "4.57",
+          "reviewCount": "4677",
+          "isReviewWriteEligible": "true",
+          "isReviewDisplayEligible": "true",
+          "isForOnetimeReview": "true",
+          "reviewTemplateType": "default",
+          "BPN": "970004172",
+          "UPC": "9999999999999"
+        }
+      ]
+    },
+    "images": {
+      "items": [
+        {
+          "image": "970004172-C1N1"
+        },
+        {
+          "image": "970004172-U1N1"
+        },
+        {
+          "image": "970004172-A1C1"
+        },
+        {
+          "image": "970004172-L2"
+        },
+        {
+          "image": "970004172-L4"
+        },
+        {
+          "image": "970004172-A7N1"
+        }
+      ],
+      "appCode": "S7:200"
+    },
+    "apiCode": ["OSDC:200"],
+    "apiMessage": ["OSDC:SUCCESS"]
+  }
+}
