@@ -15,6 +15,7 @@ export type BridgeServerOptions = {
   allowedOrigin: string;
   timeoutMs?: number;
   heartbeatMs?: number;
+  retryMs?: number;
 };
 
 /**
@@ -25,6 +26,7 @@ export class BridgeServer implements ExtensionBridge {
   private server: WebSocketServer | null = null;
   private socket: WebSocket | null = null;
   private heartbeat: NodeJS.Timeout | null = null;
+  private retry: NodeJS.Timeout | null = null;
   private currentState: BridgeState = "listening";
   private readonly pending: PendingRequests;
 
@@ -32,6 +34,7 @@ export class BridgeServer implements ExtensionBridge {
     this.pending = new PendingRequests(options.timeoutMs ?? 20_000);
   }
 
+  /** Resolves once the port is ours or known to be taken. A taken port is retried until it frees up. */
   start(): Promise<void> {
     return new Promise((resolve) => {
       const server = new WebSocketServer({
@@ -39,13 +42,18 @@ export class BridgeServer implements ExtensionBridge {
         port: this.options.port,
         verifyClient: (info: { origin: string }) => info.origin === this.options.allowedOrigin,
       });
-      server.on("listening", () => {
+      server.once("listening", () => {
+        server.removeAllListeners("error");
+        server.on("error", () => undefined);
         this.server = server;
+        this.currentState = "listening";
         this.startHeartbeat();
         resolve();
       });
-      server.on("error", () => {
+      server.once("error", () => {
+        server.close();
         this.currentState = "port-taken";
+        this.scheduleRetry();
         resolve();
       });
       server.on("connection", (socket) => this.adopt(socket));
@@ -54,6 +62,7 @@ export class BridgeServer implements ExtensionBridge {
 
   async stop(): Promise<void> {
     if (this.heartbeat) clearInterval(this.heartbeat);
+    if (this.retry) clearTimeout(this.retry);
     this.socket?.terminate();
     await new Promise<void>((resolve) =>
       this.server ? this.server.close(() => resolve()) : resolve(),
@@ -114,5 +123,10 @@ export class BridgeServer implements ExtensionBridge {
       everyMs,
     );
     this.heartbeat.unref();
+  }
+
+  private scheduleRetry(): void {
+    this.retry = setTimeout(() => void this.start(), this.options.retryMs ?? 5_000);
+    this.retry.unref();
   }
 }

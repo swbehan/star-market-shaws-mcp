@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { BannerRegistry, NotLoggedInError, ShawsBanner, StarMarketBanner } from "@smsmcp/shared";
+import {
+  ApiChangedError,
+  BannerRegistry,
+  NotLoggedInError,
+  ShawsBanner,
+  StarMarketBanner,
+} from "@smsmcp/shared";
 import { AccountContextLoader } from "../../packages/extension/src/content/AccountContextLoader";
 import { FakePageFetcher, LOGGED_IN_USERINFO, USERINFO_PATH } from "../fakes/FakePageFetcher";
 
@@ -33,8 +39,29 @@ describe("AccountContextLoader", () => {
     await expect(loader.load()).rejects.toThrow(NotLoggedInError);
   });
 
-  it("treats a failed userinfo call as logged out", async () => {
-    const loader = new AccountContextLoader(new FakePageFetcher({}), banners, "www.starmarket.com");
+  it("treats a refused userinfo call as logged out", async () => {
+    const refused = { status: 401, body: {} };
+    const loader = new AccountContextLoader(
+      new FakePageFetcher({ [USERINFO_PATH]: refused }),
+      banners,
+      "www.starmarket.com",
+    );
     await expect(loader.load()).rejects.toThrow(NotLoggedInError);
+  });
+
+  it("calls a missing or broken userinfo a changed site, not a logout", async () => {
+    const missing = new AccountContextLoader(
+      new FakePageFetcher({}),
+      banners,
+      "www.starmarket.com",
+    );
+    await expect(missing.load()).rejects.toThrow(ApiChangedError);
+    const renamed = { status: 200, body: { shopStoreId: "9001", SWY_SHOP_TOKEN: "eyJfake" } };
+    const changed = new AccountContextLoader(
+      new FakePageFetcher({ [USERINFO_PATH]: renamed }),
+      banners,
+      "www.starmarket.com",
+    );
+    await expect(changed.load()).rejects.toThrow(ApiChangedError);
   });
 });

@@ -47,4 +47,35 @@ describe("SearchTab", () => {
     const searchTab = new SearchTab(new FakeTabs(), 20);
     await expect(searchTab.load(url("milk"), "milk")).rejects.toThrow(ApiChangedError);
   });
+
+  it("fails a search whose tab can't open, without disturbing the next one", async () => {
+    const tabs = new FakeTabs();
+    tabs.failOpen = true;
+    const searchTab = new SearchTab(tabs, 30);
+    await expect(searchTab.load(url("milk"), "milk")).rejects.toThrow("tab closed");
+    tabs.failOpen = false;
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    const second = searchTab.load(url("eggs"), "eggs");
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    searchTab.deliver(searchTab.id()!, "eggs", 2);
+    await expect(second).resolves.toBe(2);
+  });
+
+  it("reuses a pinned search tab left over from an earlier session", async () => {
+    const leftover = {
+      id: 7,
+      url: "https://www.starmarket.com/shop/search-results.html?q=bread&tab=products",
+      active: false,
+      lastAccessed: 1,
+      pinned: true,
+    };
+    const tabs = new FakeTabs([leftover]);
+    const searchTab = new SearchTab(tabs, 1000);
+    const pending = searchTab.load(url("milk"), "milk");
+    await tick();
+    expect(tabs.opened).toEqual([]);
+    expect(tabs.navigations).toEqual([{ tabId: 7, url: url("milk").toString() }]);
+    searchTab.deliver(7, "milk", 1);
+    await expect(pending).resolves.toBe(1);
+  });
 });

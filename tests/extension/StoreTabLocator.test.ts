@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BannerRegistry, ShawsBanner, StarMarketBanner } from "@smsmcp/shared";
+import { BannerRegistry, NoStoreTabError, ShawsBanner, StarMarketBanner } from "@smsmcp/shared";
 import { StoreTabLocator } from "../../packages/extension/src/background/StoreTabLocator";
 import { FakeTabs } from "../fakes/FakeTabs";
 
@@ -26,17 +26,32 @@ describe("StoreTabLocator", () => {
         lastAccessed: 1,
       },
     ]);
-    const id = await new StoreTabLocator(tabs, banners, () => 7).find();
-    expect(id).not.toBe(7);
-    expect(tabs.opened).toEqual(["https://www.starmarket.com/"]);
+    await expect(new StoreTabLocator(tabs, banners, () => 7).find()).rejects.toThrow(
+      NoStoreTabError,
+    );
   });
 
-  it("opens Star Market in the background when no store tab is open", async () => {
+  it("skips a pinned search tab left over from an earlier session", async () => {
+    const tabs = new FakeTabs([
+      {
+        id: 8,
+        url: "https://www.starmarket.com/shop/search-results.html?q=milk",
+        active: true,
+        lastAccessed: 9,
+        pinned: true,
+      },
+      { id: 3, url: "https://www.shaws.com/", active: false, lastAccessed: 1 },
+    ]);
+    expect(await new StoreTabLocator(tabs, banners, () => null).find()).toBe(3);
+  });
+
+  it("asks for a store tab instead of guessing which store when none is open", async () => {
     const tabs = new FakeTabs([
       { id: 2, url: "https://news.example/", active: true, lastAccessed: 1 },
     ]);
-    const id = await new StoreTabLocator(tabs, banners, () => null).find();
-    expect(tabs.opened).toEqual(["https://www.starmarket.com/"]);
-    expect(id).toBe(100);
+    await expect(new StoreTabLocator(tabs, banners, () => null).find()).rejects.toThrow(
+      NoStoreTabError,
+    );
+    expect(tabs.opened).toEqual([]);
   });
 });

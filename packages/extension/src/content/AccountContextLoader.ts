@@ -18,6 +18,9 @@ const UserInfoSchema = z.object({
   SWY_SHOP_TOKEN: z.string().min(1),
 });
 
+/** The site answers a logged-out visitor with userinfo that has no shopping token. */
+const LoggedInSchema = z.object({ SWY_SHOP_TOKEN: z.string().min(1) });
+
 export class AccountContextLoader {
   constructor(
     private readonly fetcher: PageFetcher,
@@ -35,8 +38,11 @@ export class AccountContextLoader {
     const banner = this.banner();
     const url = new URL(USERINFO_PATH, banner.homeUrl);
     const reply = await this.fetcher.fetchJson({ method: "GET", url, headers: {} });
-    const info = UserInfoSchema.safeParse(reply.status === 200 ? reply.body : null);
-    if (!info.success) throw new NotLoggedInError(banner.homeUrl);
+    if (reply.status === 401 || reply.status === 403) throw new NotLoggedInError(banner.homeUrl);
+    if (reply.status !== 200) throw new ApiChangedError("account");
+    if (!LoggedInSchema.safeParse(reply.body).success) throw new NotLoggedInError(banner.homeUrl);
+    const info = UserInfoSchema.safeParse(reply.body);
+    if (!info.success) throw new ApiChangedError("account");
     return {
       banner,
       storeId: info.data.shopStoreId,

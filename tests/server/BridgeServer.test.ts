@@ -4,6 +4,7 @@ import {
   ApiChangedError,
   BridgeBusyError,
   NotConnectedError,
+  StoreTimeoutError,
   NotLoggedInError,
 } from "@smsmcp/shared";
 import { BridgeServer } from "../../packages/server/src/bridge/BridgeServer";
@@ -91,11 +92,11 @@ describe("BridgeServer", () => {
     await expect(server.call("product", { productId: "1" })).rejects.toThrow(ApiChangedError);
   });
 
-  it("times out as not connected when the extension never answers", async () => {
+  it("times out as a slow store, not a lost connection, when the extension never answers", async () => {
     const server = await startServer(0, 50);
     await connect(server, ORIGIN);
     await until(() => server.isConnected());
-    await expect(server.call("search", { query: "milk" })).rejects.toThrow(NotConnectedError);
+    await expect(server.call("search", { query: "milk" })).rejects.toThrow(StoreTimeoutError);
   });
 
   it("reports a busy port instead of crashing when another session owns it", async () => {
@@ -103,6 +104,18 @@ describe("BridgeServer", () => {
     const second = await startServer(first.port());
     expect(second.state()).toBe("port-taken");
     await expect(second.call("connection", {})).rejects.toThrow(BridgeBusyError);
+  });
+
+  it("takes over the port once the other session closes", async () => {
+    const first = await startServer();
+    const second = new BridgeServer({ port: first.port(), allowedOrigin: ORIGIN, retryMs: 20 });
+    servers.push(second);
+    await second.start();
+    expect(second.state()).toBe("port-taken");
+    await first.stop();
+    await until(() => second.state() === "listening");
+    await connect(second, ORIGIN);
+    await until(() => second.isConnected());
   });
 
   it("sends heartbeats so the extension's worker stays awake", async () => {

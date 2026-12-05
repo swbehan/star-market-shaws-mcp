@@ -5,8 +5,10 @@ import {
   BridgeBusyError,
   InvalidInputError,
   NotConnectedError,
+  NoStoreTabError,
   NotLoggedInError,
   StoreMcpError,
+  StoreTimeoutError,
   TabNotReadyError,
   errorFromWire,
 } from "@smsmcp/shared";
@@ -31,6 +33,11 @@ const cases: [StoreMcpError, string][] = [
   [new BlockedRequestError("/checkout"), "Blocked: this tool never calls /checkout."],
   [new InvalidInputError("query is empty"), "Invalid input: query is empty"],
   [new TabNotReadyError(), "Reload your Star Market tab in Chrome, then try again."],
+  [new StoreTimeoutError(), "Star Market didn't answer in time. Try again."],
+  [
+    new NoStoreTabError(),
+    "No store tab is open in Chrome. Open starmarket.com or shaws.com, log in, then try again.",
+  ],
 ];
 
 describe("StoreMcpError subclasses", () => {

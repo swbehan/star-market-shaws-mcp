@@ -1,7 +1,11 @@
-import type { BannerRegistry } from "@smsmcp/shared";
+import { type BannerRegistry, NoStoreTabError } from "@smsmcp/shared";
+import { isSearchTab } from "./isSearchTab";
 import type { TabInfo, TabsApi } from "./TabsApi";
 
-/** Picks the store tab that runs direct calls: the user's own if one is open, else a background one. */
+/**
+ * Picks the user's store tab for direct calls. It never opens one: which store the user shops
+ * at is theirs to show, by having that site open.
+ */
 export class StoreTabLocator {
   constructor(
     private readonly tabs: TabsApi,
@@ -15,15 +19,12 @@ export class StoreTabLocator {
       (a, b) => Number(b.active) - Number(a.active) || b.lastAccessed - a.lastAccessed,
     );
     const best = candidates[0];
-    if (best) return best.id;
-    const defaultBanner = this.banners.all()[0]!;
-    const id = await this.tabs.openInBackground(defaultBanner.homeUrl);
-    await this.tabs.waitUntilLoaded(id);
-    return id;
+    if (!best) throw new NoStoreTabError();
+    return best.id;
   }
 
   private isUsable(tab: TabInfo): boolean {
-    if (tab.id === this.excludedTabId()) return false;
+    if (tab.id === this.excludedTabId() || isSearchTab(tab)) return false;
     const host = URL.canParse(tab.url) ? new URL(tab.url).host : "";
     return this.banners.forHost(host) !== null;
   }

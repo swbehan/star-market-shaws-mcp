@@ -34,6 +34,7 @@ function contentMain(
 }
 
 const loggedIn = { [USERINFO_PATH]: LOGGED_IN_USERINFO };
+const loggedOut = { [USERINFO_PATH]: { status: 200, body: { shopStoreId: "9001" } } };
 
 describe("ContentMain", () => {
   it("runs a product lookup and returns only product data", async () => {
@@ -90,7 +91,11 @@ describe("ContentMain", () => {
   });
 
   it("reports a logged-out connection without failing", async () => {
-    const reply = await contentMain({}).handle({ id: "6", operation: "connection", params: {} });
+    const reply = await contentMain(loggedOut).handle({
+      id: "6",
+      operation: "connection",
+      params: {},
+    });
     expect(reply).toMatchObject({
       ok: true,
       data: { connected: true, loggedIn: false, banner: "starmarket" },
@@ -107,7 +112,7 @@ describe("ContentMain", () => {
   });
 
   it("turns a logged-out search into a not-logged-in error", async () => {
-    const reply = await contentMain({}).handle({
+    const reply = await contentMain(loggedOut).handle({
       id: "8",
       operation: "search",
       params: { query: "milk" },

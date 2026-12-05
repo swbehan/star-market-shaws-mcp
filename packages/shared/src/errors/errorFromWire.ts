@@ -2,9 +2,11 @@ import { ApiChangedError } from "./ApiChangedError";
 import { BlockedRequestError } from "./BlockedRequestError";
 import { BridgeBusyError } from "./BridgeBusyError";
 import { InvalidInputError } from "./InvalidInputError";
+import { NoStoreTabError } from "./NoStoreTabError";
 import { NotConnectedError } from "./NotConnectedError";
 import { NotLoggedInError } from "./NotLoggedInError";
 import type { StoreMcpError, WireError } from "./StoreMcpError";
+import { StoreTimeoutError } from "./StoreTimeoutError";
 import { TabNotReadyError } from "./TabNotReadyError";
 
 const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
@@ -15,6 +17,8 @@ const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
   "blocked-request": (detail) => new BlockedRequestError(detail),
   "invalid-input": (detail) => new InvalidInputError(detail),
   "tab-not-ready": () => new TabNotReadyError(),
+  "store-timeout": () => new StoreTimeoutError(),
+  "no-store-tab": () => new NoStoreTabError(),
 };
 
 /** Rebuilds an error sent by the extension. Unknown codes count as a changed site. */

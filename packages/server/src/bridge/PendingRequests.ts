@@ -1,4 +1,4 @@
-import { type BridgeResponse, errorFromWire, NotConnectedError } from "@smsmcp/shared";
+import { type BridgeResponse, errorFromWire, StoreTimeoutError } from "@smsmcp/shared";
 
 type Waiter = {
   resolve: (data: unknown) => void;
@@ -16,7 +16,7 @@ export class PendingRequests {
   open(): { id: string; result: Promise<unknown> } {
     const id = String(this.nextId++);
     const result = new Promise<unknown>((resolve, reject) => {
-      const timer = setTimeout(() => this.fail(id, new NotConnectedError()), this.timeoutMs);
+      const timer = setTimeout(() => this.fail(id, new StoreTimeoutError()), this.timeoutMs);
       this.waiting.set(id, { resolve, reject, timer });
     });
     return { id, result };

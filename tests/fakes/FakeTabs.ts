@@ -5,6 +5,7 @@ export class FakeTabs implements TabsApi {
   readonly opened: string[] = [];
   readonly navigations: { tabId: number; url: string }[] = [];
   readonly sent: { tabId: number; message: unknown }[] = [];
+  failOpen = false;
   onSend: (tabId: number, message: unknown) => Promise<unknown> = async () => undefined;
   private nextId = 100;
 
@@ -15,6 +16,7 @@ export class FakeTabs implements TabsApi {
   }
 
   async openInBackground(url: string): Promise<number> {
+    if (this.failOpen) throw new Error("tab closed");
     const id = this.nextId++;
     this.opened.push(url);
     this.tabs.push({ id, url, active: false, lastAccessed: 0 });
@@ -24,8 +26,6 @@ export class FakeTabs implements TabsApi {
   async navigate(tabId: number, url: string): Promise<void> {
     this.navigations.push({ tabId, url });
   }
-
-  async waitUntilLoaded(): Promise<void> {}
 
   async exists(tabId: number): Promise<boolean> {
     return this.tabs.some((tab) => tab.id === tabId);
