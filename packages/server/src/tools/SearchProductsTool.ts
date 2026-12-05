@@ -17,6 +17,7 @@ const Input = z.object({
 
 export class SearchProductsTool implements Tool<z.infer<typeof Input>> {
   readonly name = "search_products";
+  readonly writes = false;
   readonly description =
     "Search the user's Star Market or Shaw's store. Returns products with current price, regular price, unit price, size, stock, and how many coupons apply. Use the unit price to compare sizes.";
   readonly input = Input;

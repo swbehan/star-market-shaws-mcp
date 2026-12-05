@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { type Cart, cartFromReply } from "@smsmcp/shared";
+import { createToolRegistry } from "../../packages/server/src/tools/createToolRegistry";
+import { tempAddedItems } from "../fakes/addedItems";
+import { FakeBridge } from "../fakes/FakeBridge";
+import { fixture } from "../fakes/fixtures";
+
+const cartOf = (name: string): Cart => cartFromReply(fixture(name).response, "starmarket");
+const PB = "104100028";
+
+function setup(readOnly = false) {
+  const added = tempAddedItems();
+  return { ...added, registry: createToolRegistry({ readOnly, added: added.store }) };
+}
+
+describe("read-only mode", () => {
+  it("refuses every cart change before reaching the browser", async () => {
+    const { registry } = setup(true);
+    const bridge = new FakeBridge();
+    for (const [tool, input] of [
+      ["add_to_cart", { product_id: PB }],
+      ["update_cart_item", { product_id: PB, quantity: 2, user_asked: true }],
+      ["remove_from_cart", { product_id: PB, user_asked: true }],
+    ] as const) {
+      expect((await registry.run(tool, input, bridge)).text).toBe(
+        "Read-only mode is on (STORE_MCP_READ_ONLY=1), so the cart can't be changed. Ask the user to turn it off if they want Claude to fill the cart.",
+      );
+    }
+    expect(bridge.calls).toEqual([]);
+  });
+
+  it("still reads the cart", async () => {
+    const { registry } = setup(true);
+    const result = await registry.run(
+      "get_cart",
+      {},
+      new FakeBridge({ cart: async () => cartOf("cart-get") }),
+    );
+    expect(result.text).toContain("Regular $21.48");
+  });
+});

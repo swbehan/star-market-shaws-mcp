@@ -3,16 +3,21 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { searchResults } from "@smsmcp/shared";
 import { McpServerAdapter } from "../../packages/server/src/mcp/McpServerAdapter";
+import { tempAddedItems } from "../fakes/addedItems";
 import { createToolRegistry } from "../../packages/server/src/tools/createToolRegistry";
 import { FakeBridge } from "../fakes/FakeBridge";
 import { fixture } from "../fakes/fixtures";
 
 async function connectedClient(bridge: FakeBridge) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await new McpServerAdapter(createToolRegistry(), bridge, {
-    name: "test",
-    version: "0.0.0",
-  }).connect(serverSide);
+  await new McpServerAdapter(
+    createToolRegistry({ readOnly: false, added: tempAddedItems().store }),
+    bridge,
+    {
+      name: "test",
+      version: "0.0.0",
+    },
+  ).connect(serverSide);
   const client = new Client({ name: "test-client", version: "0.0.0" });
   await client.connect(clientSide);
   return client;
@@ -26,6 +31,10 @@ describe("McpServerAdapter", () => {
       "connection_status",
       "search_products",
       "get_product",
+      "get_cart",
+      "add_to_cart",
+      "update_cart_item",
+      "remove_from_cart",
     ]);
     expect(
       tools.find((tool) => tool.name === "search_products")?.inputSchema.properties,

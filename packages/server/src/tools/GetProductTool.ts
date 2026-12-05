@@ -14,6 +14,7 @@ const Input = z.object({
 
 export class GetProductTool implements Tool<z.infer<typeof Input>> {
   readonly name = "get_product";
+  readonly writes = false;
   readonly description = "Get current details for one product by the id search_products returned.";
   readonly input = Input;
 

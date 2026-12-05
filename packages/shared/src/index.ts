@@ -9,6 +9,7 @@ export * from "./errors/TabNotReadyError";
 export * from "./errors/StoreTimeoutError";
 export * from "./errors/NoStoreTabError";
 export * from "./errors/CartRejectedError";
+export * from "./errors/ReadOnlyModeError";
 export * from "./errors/errorFromWire";
 export * from "./banners/Banner";
 export * from "./banners/AlbertsonsBanner";

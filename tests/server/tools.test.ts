@@ -1,18 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { ApiChangedError, NotConnectedError, searchResults } from "@smsmcp/shared";
 import { createToolRegistry } from "../../packages/server/src/tools/createToolRegistry";
+import { tempAddedItems } from "../fakes/addedItems";
 import { FakeBridge } from "../fakes/FakeBridge";
 import { fixture } from "../fakes/fixtures";
 
-const registry = createToolRegistry();
+const registry = createToolRegistry({ readOnly: false, added: tempAddedItems().store });
 const products = () => searchResults(fixture("search-bananas").response);
 
 describe("tools", () => {
-  it("are exactly the read-only Phase 1 tools", () => {
-    expect(registry.list().map((tool) => tool.name)).toEqual([
-      "connection_status",
-      "search_products",
-      "get_product",
+  it("are exactly these, and only the cart changes write", () => {
+    expect(registry.list().map((tool) => [tool.name, tool.writes])).toEqual([
+      ["connection_status", false],
+      ["search_products", false],
+      ["get_product", false],
+      ["get_cart", false],
+      ["add_to_cart", true],
+      ["update_cart_item", true],
+      ["remove_from_cart", true],
     ]);
   });
 
