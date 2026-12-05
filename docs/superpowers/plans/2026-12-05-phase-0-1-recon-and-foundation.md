@@ -4,85 +4,80 @@
 
 **Goal:** Learn the internal API starmarket.com / shaws.com use (Phase 0), then ship a read-only MCP server for Claude Code with terminal login, store selection, and product search (Phase 1).
 
-**Architecture:** A local stdio MCP server in TypeScript. A real browser (the user's installed Chrome via `playwright-core`) is used only by the `login` CLI command, which saves session cookies to a 600-mode file. Every network call goes through one guarded HTTP client that enforces a host allowlist, an endpoint allowlist, a checkout/payment denylist, read-only mode, and a rate limit. API responses are validated with zod so site changes surface as clear errors.
+**Architecture:** A local stdio MCP server in TypeScript built from small, encapsulated classes (one per file) behind interfaces: banners, endpoints, tools, CLI commands, errors. A real browser (the user's installed Chrome via `playwright-core`) is used only by the `login` command. Every network call goes through `StoreClient`, whose `RequestGuard` allows only registered `Endpoint` classes on the banner's own hosts and refuses checkout/payment paths, read-only writes, and bursts.
 
-**Tech Stack:** Node ≥ 20, TypeScript (ESM), `@modelcontextprotocol/sdk`, `zod`, `playwright-core`, Vitest, ESLint (typescript-eslint flat config), Prettier, GitHub Actions.
+**Tech Stack:** Node ≥ 20, TypeScript (ESM, strict), `@modelcontextprotocol/sdk`, `zod`, `playwright-core`, Vitest, ESLint (typescript-eslint flat config), Prettier, GitHub Actions.
 
 **Spec:** `docs/superpowers/specs/2026-12-05-star-market-shaws-mcp-design.md`
 
 ## Global Constraints
 
-- No tool, function, or endpoint that places an order, selects a slot, or touches payment. The guard refuses checkout/order/payment paths.
-- No password or credential ever accepted as a tool argument or CLI flag. Login happens only in the browser window.
-- No network calls except to the selected banner's own domains (allowlist), no telemetry.
-- Nothing personal (email, name, address, phone, customer/household IDs, tokens) is logged, printed in tool output, or committed (including fixtures and `docs/api-notes.md`).
-- Config dir: `$XDG_CONFIG_HOME/star-market-shaws-mcp/` else `~/.config/star-market-shaws-mcp/`; files written mode `0o600`, dir `0o700`.
-- Banners: `starmarket` and `shaws` only. Read-only env var: `STORE_MCP_READ_ONLY=1`.
-- API changes or unexpected responses produce an `ApiChangedError` with a message naming the endpoint; never a guessed or silently empty result.
-- Laptop constraint: before launching a browser (Task 2, Task 5 manual check), run `pgrep -fl 'pytest|vitest|playwright|docker compose|docker build'`; if another session's heavy job is running, wait and tell the author. Close the browser when done. Locally run only the test files being changed plus lint/typecheck; CI runs the full suite.
+- No tool, endpoint, or command that places an order, selects a slot, or touches payment. `RequestGuard` refuses checkout/order/payment/slot paths even if registered.
+- No password or credential ever accepted as a tool argument or CLI flag.
+- No network calls except to the selected banner's hosts; no telemetry.
+- Nothing personal (email, name, address, phone, customer/household IDs, tokens) is logged, returned in tool output, or committed (fixtures and `docs/api-notes.md` included).
+- Config dir: `$XDG_CONFIG_HOME/star-market-shaws-mcp/` else `~/.config/star-market-shaws-mcp/`; files mode `0o600`, dir `0o700`.
+- Banners: `starmarket`, `shaws`. Env: `STORE_MCP_BANNER`, `STORE_MCP_READ_ONLY=1`.
+- Unexpected responses → `ApiChangedError` naming the endpoint; never guessed or silently empty results.
+- Code rules (spec "Code structure and conventions"; written into `AGENTS.md` in Task 1 and enforced by ESLint): one class per file, ≤ 150 lines per file, ≤ 40 lines per function, max depth 3, complexity ≤ 10, named exports only, constructor injection, no module-level singletons, TSDoc only on public interfaces, no narrating comments.
+- Laptop: before launching a browser, run `pgrep -fl 'pytest|vitest|playwright|docker compose|docker build'`; if another session's heavy job is running, wait and tell the author. Locally run only changed test files plus lint/typecheck; CI runs the full suite.
 
 ## Review Focus
 
-1. Session expires mid-conversation → every tool returns "Your Star Market session expired. Run `npx star-market-shaws-mcp login` in a terminal." (no stack trace, no partial data). Test in Task 6.
-2. No store selected yet → `search_products` says to call `find_stores`/`set_store` first, does not fall back to an arbitrary store. Test in Task 8.
-3. Search with zero hits → success with an empty list and "No products found for …", distinct from `ApiChangedError`. Test in Task 8.
-4. Weighed / per-lb items and items with no member price → nullable `memberPrice` / `unitPrice`, parsed without crashing. Test in Task 8.
-5. Banner switched after login (session for `starmarket`, config now `shaws`) → `login_status` reports not logged in for Shaw's; client refuses to send Star Market cookies to shaws.com. Tests in Tasks 5 and 6.
+1. Session expires mid-conversation → tool says to run `npx star-market-shaws-mcp login` in a terminal; no stack trace or partial data. Test in Task 6.
+2. No store selected → `search_products` says to use `find_stores` then `set_store`; never an arbitrary store. Test in Task 8.
+3. Search with zero hits → success with empty list and "No products found for …", distinct from `ApiChangedError`. Test in Task 8.
+4. Weighed/per-lb items and items with no member price → nullable fields, parsed without crashing. Test in Task 8.
+5. Banner switched after login → `login_status` reports not logged in for the new banner; Star Market cookies never sent to shaws.com. Tests in Tasks 5 and 6.
 
 ---
 
 ## File structure
 
 ```
-package.json, tsconfig.json, eslint.config.js, .prettierrc, vitest.config.ts, .gitignore
+AGENTS.md  README.md  package.json  tsconfig.json  eslint.config.js  .prettierrc  vitest.config.ts  .gitignore
 .github/workflows/ci.yml
+docs/api-notes.md  docs/ARCHITECTURE.md  docs/ADDING-A-TOOL.md  docs/ADDING-A-STORE.md  docs/PRIVACY.md  docs/CONTRIBUTING.md
 src/
-  cli.ts                 # bin entry: no args → MCP server; `login`, `logout`
-  errors.ts              # SessionExpiredError, ApiChangedError, GuardError, NotConfiguredError, ReadOnlyError
-  config/banners.ts      # Banner type + per-banner hosts
-  config/paths.ts        # config dir resolution
-  config/config.ts       # load/save { banner, storeId }
-  session/store.ts       # read/write/delete session file
-  session/login.ts       # Playwright login flow
-  http/guard.ts          # allow/deny decision for a request
-  http/rateLimit.ts      # simple async rate limiter
-  http/client.ts         # StoreClient: the only thing that does fetch()
-  api/schemas.ts         # zod schemas for raw responses (from api-notes)
-  api/types.ts           # Store, Product (our clean shapes)
-  api/stores.ts          # findStores()
-  api/products.ts        # searchProducts(), getProduct()
-  mcp/server.ts          # builds McpServer, registers tools
-  mcp/tools.ts           # tool handlers + error → message mapping
-scripts/
-  recon.ts               # Phase 0 HAR recorder
-  scrub.ts               # PII scrubber for fixtures (also used by tests)
-tests/ (mirrors src/), tests/fixtures/*.json
-docs/api-notes.md
+  main.ts                         # bin entry: builds the object graph, runs CommandRouter
+  errors/  StoreMcpError.ts  SessionExpiredError.ts  NotLoggedInError.ts  NoStoreSelectedError.ts
+           ApiChangedError.ts  BlockedRequestError.ts  ReadOnlyError.ts  InvalidInputError.ts
+  config/  ConfigPaths.ts  Config.ts  ConfigStore.ts
+  banners/ Banner.ts  AlbertsonsBanner.ts  StarMarketBanner.ts  ShawsBanner.ts  BannerRegistry.ts
+  session/ Session.ts  SessionStore.ts  BrowserLogin.ts
+  http/    RateLimiter.ts  RequestGuard.ts  StoreClient.ts
+  endpoints/ Endpoint.ts  EndpointKind.ts  StoresEndpoint.ts  SearchEndpoint.ts  ProductEndpoint.ts
+  domain/  Store.ts  Product.ts
+  tools/   Tool.ts  ToolContext.ts  ToolRegistry.ts  ToolResult.ts
+           LoginStatusTool.ts  FindStoresTool.ts  SetStoreTool.ts  SearchProductsTool.ts  GetProductTool.ts
+  mcp/     McpServerAdapter.ts        # bridges ToolRegistry to @modelcontextprotocol/sdk
+  cli/     Command.ts  CommandRouter.ts  ServeCommand.ts  LoginCommand.ts  LogoutCommand.ts  HelpCommand.ts
+scripts/   recon.ts  scrub.ts
+tests/     mirrors src/;  tests/fakes/ (FakeFetch, InMemorySessionStore, ...);  tests/fixtures/<banner>/*.json
 ```
+
+`domain/*.ts` hold plain types (`type Store = {...}`), not classes.
 
 ---
 
 ## Phase 0: Recon
 
-### Task 1: Scaffold + PII scrubber
+### Task 1: Scaffold, coding rules, and PII scrubber
 
 **Files:**
-- Create: `package.json`, `tsconfig.json`, `eslint.config.js`, `.prettierrc`, `vitest.config.ts`, `.gitignore`, `.github/workflows/ci.yml`, `scripts/scrub.ts`
+- Create: `package.json`, `tsconfig.json`, `eslint.config.js`, `.prettierrc`, `vitest.config.ts`, `.gitignore`, `.github/workflows/ci.yml`, `AGENTS.md`, `scripts/scrub.ts`
 - Test: `tests/scripts/scrub.test.ts`
 
 **Interfaces:**
-- Produces: `scrub(value: unknown): unknown` (deep copy with PII replaced), exported from `scripts/scrub.ts`; CLI `npx tsx scripts/scrub.ts <in.json> <out.json>`.
+- Produces: `scrub(value: unknown): unknown` (deep copy, PII replaced) in `scripts/scrub.ts`; CLI `npx tsx scripts/scrub.ts <in.json> <out.json>`.
 
-- [ ] **Step 1:** Create the scaffold. `package.json`: name `star-market-shaws-mcp`, `"type": "module"`, `"bin": {"star-market-shaws-mcp": "dist/cli.js"}`, `engines.node ">=20"`, scripts `build` (tsc), `test` (vitest run), `lint` (eslint .), `typecheck` (tsc --noEmit), `format:check` (prettier --check .). Deps: `@modelcontextprotocol/sdk`, `zod`, `playwright-core`. Dev: `typescript`, `tsx`, `vitest`, `eslint`, `typescript-eslint`, `prettier`, `@types/node`. tsconfig: `module`/`moduleResolution` `NodeNext`, `strict`, `outDir dist`, `rootDir src`. `.gitignore`: `node_modules`, `dist`, `recon/`, `*.har`. CI: on push/PR, Node 20 and 22, `npm ci && npm run lint && npm run typecheck && npm test && npm run build`.
-- [ ] **Step 2: Write failing tests** in `tests/scripts/scrub.test.ts`:
-  - `replaces emails`: `scrub({a: "x@y.com"})` → `{a: "<email>"}`
-  - `replaces values under sensitive keys` (case-insensitive key match on `email, firstName, lastName, name` (only inside objects that also have an email/phone/address key), `phone, address, addressLine1, street, zip, postalCode, customerId, householdId, clubCard, loyalty, token, accessToken, refreshToken, authorization, cookie, uuid`): value → `"<redacted>"`
-  - `keeps product data`: `{name: "Bananas", price: 0.29, upc: "000000004011"}` unchanged
-  - `walks arrays and nesting`, `does not mutate input`
-- [ ] **Step 3:** Run `npx vitest run tests/scripts/scrub.test.ts` → FAIL (module not found).
-- [ ] **Step 4:** Implement `scrub` and the CLI wrapper.
-- [ ] **Step 5:** Run the test → PASS; run `npm run lint && npm run typecheck` → clean.
-- [ ] **Step 6:** Commit `chore: scaffold project and add fixture scrubber`.
+- [ ] **Step 1:** Scaffold. `package.json`: name `star-market-shaws-mcp`, `"type": "module"`, `"bin": {"star-market-shaws-mcp": "dist/main.js"}`, `engines.node ">=20"`, `files: ["dist"]`, scripts `build`, `test` (vitest run), `lint`, `typecheck`, `format`, `format:check`. Deps: `@modelcontextprotocol/sdk`, `zod`, `playwright-core`. Dev: `typescript`, `tsx`, `vitest`, `eslint`, `@eslint/js`, `typescript-eslint`, `prettier`, `@types/node`. tsconfig: `NodeNext`, `strict`, `outDir dist`, `rootDir src`. ESLint config sets the code rules from Global Constraints (`max-classes-per-file: 1`, `max-lines: [error, {max: 150, skipBlankLines: true, skipComments: true}]`, `max-lines-per-function: 40`, `max-depth: 3`, `complexity: 10`, `no-restricted-exports` default, plus typescript-eslint recommended). `.gitignore`: `node_modules`, `dist`, `recon/`, `*.har`, `coverage`. CI: push + PR, Node 20 and 22, `npm ci`, lint, typecheck, format:check, test, build.
+- [ ] **Step 2:** Write `AGENTS.md` in Stewart's style: before-you-start, writing code (the OOD rules above, with "add a file, don't grow one"), safety rules (no checkout path, no credentials as input, no PII in fixtures/logs/issues), testing (fixtures only, never the live site in tests), docs to update when adding a tool or store.
+- [ ] **Step 3: Failing tests** in `tests/scripts/scrub.test.ts`: `replaces emails anywhere` (`"x@y.com"` → `"<email>"`); `redacts sensitive keys` (case-insensitive: `email, firstName, lastName, phone, address, addressLine1, street, zip, postalCode, customerId, householdId, clubCard, loyaltyNumber, token, accessToken, refreshToken, authorization, cookie, uuid`) → `"<redacted>"`; `keeps product data` (`{name: "Bananas", price: 0.29, upc: "000000004011"}` unchanged); `walks arrays and nesting`; `does not mutate input`.
+- [ ] **Step 4:** `npx vitest run tests/scripts/scrub.test.ts` → FAIL.
+- [ ] **Step 5:** Implement `scrub` + CLI wrapper.
+- [ ] **Step 6:** Test → PASS; `npm run lint && npm run typecheck` clean.
+- [ ] **Step 7:** Commit `chore: scaffold project, coding rules, and fixture scrubber`.
 
 ### Task 2: Record and document the site's internal API (with the author)
 
@@ -90,126 +85,137 @@ docs/api-notes.md
 - Create: `scripts/recon.ts`, `docs/api-notes.md`, `tests/fixtures/{starmarket,shaws}/*.json`
 
 **Interfaces:**
-- Consumes: `scrub` (Task 1).
-- Produces: `docs/api-notes.md` with, per action: method, URL pattern, required headers/cookies (names only), query/body params, response shape, and whether the two banners differ. Actions: store lookup by ZIP, set/choose store, search, product details, list coupons/for U deals, clip coupon, get cart, add/update/remove cart item, plus the URL patterns of checkout/order/payment/slot calls (for the denylist). Scrubbed fixtures named `<action>.json` (e.g. `search-bananas.json`, `search-empty.json`, `search-weighed.json`, `product.json`, `stores-by-zip.json`, `session-expired.json` if observable).
+- Consumes: `scrub`.
+- Produces: `docs/api-notes.md` listing per action (store lookup by ZIP, choose store, search, product, coupons/for U, clip, cart read, cart add/update/remove) the method, URL pattern, required header and cookie *names*, params, response shape, banner differences; plus the URL patterns of checkout/order/payment/slot calls for the guard's denylist; and the name of the cookie that shows a user is logged in. Fixtures: `stores-by-zip.json`, `search-bananas.json`, `search-empty.json`, `search-weighed.json`, `product.json`, and `session-expired.json` if observable.
 
-- [ ] **Step 1:** Write `scripts/recon.ts`: `npx tsx scripts/recon.ts <banner>` launches headed Chrome (`chromium.launch({channel: "chrome", headless: false})`) with a fresh context recording a HAR to `recon/<banner>-<timestamp>.har` (gitignored), filtered (`recordHar.urlFilter`) to the banner's domains. Prints instructions, waits for the window to close.
-- [ ] **Step 2:** Check for heavy jobs (Global Constraints). Run recon for `starmarket` with the author: they log in; then search "bananas", a nonsense term, and a weighed item ("ground beef"); open a product; look up stores by a ZIP; view coupons; clip one coupon; add one item, change its quantity, remove it; open (do not submit) the cart page. Repeat a shorter pass for `shaws`. Author must not click "Place order".
-- [ ] **Step 3:** Analyze the HARs; write `docs/api-notes.md`. Note any bot-protection signals (challenge pages, required browser-generated headers, 403s on replay).
-- [ ] **Step 4:** Replay test: with cookies from the HAR, call search, product, and cart-read endpoints with plain `fetch` from a throwaway script in `recon/`. Record in api-notes which actions work over plain HTTP.
-- [ ] **Step 5:** Extract fixtures, pass them through `scrub`, then grep them for the author's email, name, ZIP, and street; must be zero hits. Delete the HAR files.
+- [ ] **Step 1:** `scripts/recon.ts <banner>`: headed Chrome (`chromium.launch({channel: "chrome", headless: false})`), context recording HAR to `recon/<banner>-<timestamp>.har` (gitignored) with `urlFilter` on the banner's domains; prints instructions; exits when the window closes.
+- [ ] **Step 2:** Heavy-job check. With the author on Star Market: log in; search "bananas", a nonsense word, and "ground beef"; open a product; store lookup by ZIP; view coupons; clip one coupon; add one item, change quantity, remove it; open (not submit) the cart page. Shorter pass on Shaw's. The author never clicks "Place order".
+- [ ] **Step 3:** Analyze HARs, write `docs/api-notes.md`; record any bot-protection signals.
+- [ ] **Step 4:** Replay search, product, and cart-read with plain `fetch` from a throwaway script under `recon/`; record which work over plain HTTP.
+- [ ] **Step 5:** Extract fixtures through `scrub`; grep them and api-notes for the author's email, name, ZIP, street → zero hits. Delete the HARs.
 - [ ] **Step 6:** Commit `docs: record Star Market/Shaw's internal API notes and fixtures`.
 
 ### Task 3: Checkpoint with the author (go/no-go)
 
-- [ ] **Step 1:** Report: which actions work over plain HTTP; whether banners share endpoints; whether choosing a store writes to the account or reprices/clears the cart; anything blocked.
-- [ ] **Step 2:** If plain HTTP is broadly blocked: stop. Author decides (persistent browser vs approach B). Otherwise update `src/api/schemas.ts`-related details in Tasks 7–8 of this plan to the recorded endpoints and continue.
+- [ ] **Step 1:** Report: plain-HTTP results per action, whether banners share endpoints, whether choosing a store writes to the account or reprices/clears the cart, anything blocked.
+- [ ] **Step 2:** If broadly blocked: stop; author decides (persistent browser vs approach B). Otherwise fill the recorded URLs/schemas into Tasks 6–8 and continue.
 
 ---
 
 ## Phase 1: Foundation
 
-### Task 4: Errors, banners, paths, config
+### Task 4: Errors, config, and banners
 
 **Files:**
-- Create: `src/errors.ts`, `src/config/banners.ts`, `src/config/paths.ts`, `src/config/config.ts`
-- Test: `tests/config/config.test.ts`
+- Create: `src/errors/*.ts`, `src/config/{ConfigPaths,Config,ConfigStore}.ts`, `src/banners/{Banner,AlbertsonsBanner,StarMarketBanner,ShawsBanner,BannerRegistry}.ts`
+- Test: `tests/errors/errors.test.ts`, `tests/config/ConfigStore.test.ts`, `tests/banners/BannerRegistry.test.ts`
 
 **Interfaces:**
 - Produces:
-  - `class SessionExpiredError`, `ApiChangedError(endpoint: string, detail: string)`, `GuardError(url: string)`, `NotConfiguredError(what: "store" | "login")`, `ReadOnlyError(action: string)`, all `extends Error`.
-  - `type Banner = "starmarket" | "shaws"`; `BANNERS: Record<Banner, { displayName: string; hosts: string[]; homeUrl: string }>` (`Star Market` / `Shaw's`; hosts from api-notes).
-  - `configDir(env = process.env): string`.
-  - `interface Config { banner: Banner; storeId: string | null }`; `loadConfig(dir?): Promise<Config>` (defaults `{banner: "starmarket", storeId: null}`; env `STORE_MCP_BANNER` overrides banner); `saveConfig(cfg, dir?): Promise<void>`.
+  - `abstract class StoreMcpError extends Error { abstract userMessage(banner: Banner): string }`. Subclasses and their exact `userMessage` text (`{name}` = `banner.displayName`):
+    - `NotLoggedInError`, `SessionExpiredError` → "You're not logged in to {name} (or your session expired). Ask the user to run `npx star-market-shaws-mcp login` in a terminal."
+    - `NoStoreSelectedError` → "No store selected. Use find_stores with a ZIP code, then set_store."
+    - `ReadOnlyError(action: string)` → "Read-only mode is on (STORE_MCP_READ_ONLY=1), so {action} is disabled."
+    - `ApiChangedError(endpoint: string)` → "{name}'s website changed ({endpoint}). Update the package or report it at https://github.com/swbehan/star-market-shaws-mcp/issues."
+    - `BlockedRequestError(url: string)` → "Blocked: this server never contacts {url}."
+    - `InvalidInputError(detail: string)` → "Invalid input: {detail}"
+  - `interface Banner { readonly id: BannerId; readonly displayName: string; readonly hosts: readonly string[]; readonly homeUrl: string; readonly loginCookieName: string; ownsHost(host: string): boolean }`, `type BannerId = "starmarket" | "shaws"`.
+  - `abstract class AlbertsonsBanner implements Banner` (shared `ownsHost`); `StarMarketBanner`, `ShawsBanner` supply values from api-notes.
+  - `class BannerRegistry { constructor(banners: Banner[]); get(id: string): Banner /* throws InvalidInputError */; ids(): BannerId[] }`
+  - `class ConfigPaths { constructor(env: NodeJS.ProcessEnv, homeDir: string); dir(): string; file(name: string): string }`
+  - `type Config = { bannerId: BannerId; storeId: string | null }`
+  - `class ConfigStore { constructor(paths: ConfigPaths, env: NodeJS.ProcessEnv); load(): Promise<Config>; save(config: Config): Promise<void>; isReadOnly(): boolean }`
 
-- [ ] **Step 1: Failing tests:** `configDir` honors `XDG_CONFIG_HOME` and falls back to `~/.config/star-market-shaws-mcp`; `loadConfig` returns defaults when no file; round-trip save/load; saved file mode is `0o600` and dir `0o700`; invalid banner in file → throws a clear error; `STORE_MCP_BANNER=shaws` overrides. Use a temp dir.
-- [ ] **Step 2:** Run → FAIL. **Step 3:** Implement. **Step 4:** Run → PASS.
-- [ ] **Step 5:** Commit `feat: config, banners, and error types`.
+- [ ] **Step 1: Failing tests:** each error's `userMessage` equals the exact text; `ConfigPaths` honors `XDG_CONFIG_HOME`, falls back to `~/.config/star-market-shaws-mcp`; `ConfigStore.load` defaults `{bannerId: "starmarket", storeId: null}`; save/load round trip in a temp dir; file `0o600`, dir `0o700`; `STORE_MCP_BANNER=shaws` overrides; invalid banner in file → `InvalidInputError`; `isReadOnly` true only for `STORE_MCP_READ_ONLY=1`; `BannerRegistry.get("safeway")` → `InvalidInputError`; `StarMarketBanner.ownsHost` true for its hosts, false for shaws hosts.
+- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS + lint.
+- [ ] **Step 5:** Commit `feat: errors, config, and banners`.
 
-### Task 5: Session storage and login/logout commands
+### Task 5: Session storage and browser login
 
 **Files:**
-- Create: `src/session/store.ts`, `src/session/login.ts`
-- Test: `tests/session/store.test.ts`
+- Create: `src/session/{Session,SessionStore,BrowserLogin}.ts`
+- Test: `tests/session/SessionStore.test.ts`, `tests/fakes/InMemorySessionStore.ts`
 
 **Interfaces:**
-- Consumes: `configDir`, `Banner`, `BANNERS`.
+- Consumes: `ConfigPaths`, `Banner`.
 - Produces:
-  - `interface Session { banner: Banner; cookies: { name: string; value: string; domain: string; path: string; expires: number }[]; savedAt: string }`
-  - `readSession(banner: Banner, dir?): Promise<Session | null>` (null if file missing or file's banner differs)
-  - `writeSession(s: Session, dir?): Promise<void>` (file `session-<banner>.json`, mode 0o600)
-  - `deleteSession(banner: Banner, dir?): Promise<void>`
-  - `login(banner: Banner): Promise<void>`: headed Chrome to `BANNERS[banner].homeUrl` sign-in; polls until the logged-in cookie named in api-notes appears (timeout 10 min); saves only cookies whose domain matches `BANNERS[banner].hosts`; closes the browser. If Chrome isn't installed, throws with "Install Google Chrome, or run `npx playwright install chromium`" and retries with bundled Chromium if present.
+  - `type Cookie = { name: string; value: string; domain: string; path: string; expires: number }`; `type Session = { bannerId: BannerId; cookies: Cookie[]; savedAt: string }`
+  - `interface SessionRepository { read(banner: Banner): Promise<Session | null>; write(session: Session): Promise<void>; delete(banner: Banner): Promise<void> }`
+  - `class SessionStore implements SessionRepository` (file `session-<bannerId>.json`, `0o600`; corrupt or other-banner file → `null`)
+  - `class BrowserLogin { constructor(launcher: () => Promise<Browser>); run(banner: Banner): Promise<Session> }` — opens `banner.homeUrl`, waits (10 min max) for `banner.loginCookieName`, keeps only cookies where `banner.ownsHost(domain)`, closes the browser. Default launcher tries `channel: "chrome"`, then bundled Chromium; if neither exists, throws with "Install Google Chrome, or run `npx playwright install chromium`."
 
-- [ ] **Step 1: Failing tests:** round-trip write/read; file mode 0o600; `readSession("shaws")` returns null when only a starmarket session exists (Review Focus 5); `deleteSession` removes file and is a no-op when missing; corrupt JSON → returns null (treat as logged out).
-- [ ] **Step 2:** Run → FAIL. **Step 3:** Implement store.ts and login.ts. **Step 4:** Run → PASS.
-- [ ] **Step 5: Manual check** (heavy-job check first): `npx tsx src/cli.ts login` is wired in Task 9; for now run `npx tsx -e "import('./src/session/login.ts').then(m=>m.login('starmarket'))"`, log in, confirm the session file exists with mode 600 and contains no password.
-- [ ] **Step 6:** Commit `feat: browser login and local session storage`.
+- [ ] **Step 1: Failing tests:** round trip; `0o600`; reading `shaws` with only a `starmarket` session → `null` (Review Focus 5); delete is a no-op when missing; corrupt JSON → `null`.
+- [ ] **Step 2:** FAIL → **Step 3:** implement (BrowserLogin is verified manually in Task 9) → **Step 4:** PASS + lint.
+- [ ] **Step 5:** Commit `feat: session storage and browser login`.
 
-### Task 6: Guarded HTTP client
+### Task 6: Endpoints, request guard, and store client
 
 **Files:**
-- Create: `src/http/guard.ts`, `src/http/rateLimit.ts`, `src/http/client.ts`
-- Test: `tests/http/guard.test.ts`, `tests/http/client.test.ts`
+- Create: `src/endpoints/{EndpointKind,Endpoint}.ts`, `src/http/{RateLimiter,RequestGuard,StoreClient}.ts`
+- Test: `tests/http/RequestGuard.test.ts`, `tests/http/StoreClient.test.ts`, `tests/fakes/FakeFetch.ts`
 
 **Interfaces:**
-- Consumes: errors, `Banner`, `BANNERS`, `Session`.
+- Consumes: errors, `Banner`, `SessionRepository`.
 - Produces:
-  - `type EndpointKind = "stores" | "search" | "product" | "coupons" | "clip" | "cart-read" | "cart-write"`
-  - `classify(method: string, url: URL, banner: Banner): EndpointKind` — throws `GuardError` for hosts outside `BANNERS[banner].hosts`, for any path matching the denylist (`/checkout`, `/order`, `/payment`, `/slot`, plus patterns from api-notes), and for anything not on the allowlist (patterns from api-notes).
-  - `WRITE_KINDS: ReadonlySet<EndpointKind>` = `{"clip", "cart-write"}`.
-  - `createRateLimiter(minIntervalMs: number): () => Promise<void>`.
-  - `class StoreClient { constructor(opts: { banner: Banner; session: Session | null; readOnly: boolean; fetchImpl?: typeof fetch; minIntervalMs?: number }); request<T>(method: string, url: string, schema: z.ZodType<T>, body?: unknown): Promise<T> }` — classify → refuse writes when `readOnly` (`ReadOnlyError`) → throw `NotConfiguredError("login")` when no session → wait for rate limiter (default 500 ms) → fetch with only that banner's cookies → 401/403-with-login-redirect → `SessionExpiredError`; other non-2xx or schema failure → `ApiChangedError(endpoint kind, short reason)` (no response body in the message).
+  - `type EndpointKind = "stores" | "search" | "product" | "coupons" | "clip" | "cart-read" | "cart-write"`; `isWrite(kind: EndpointKind): boolean` (`clip`, `cart-write`).
+  - `abstract class Endpoint<TParams, TResult> { abstract readonly kind: EndpointKind; abstract readonly name: string; abstract buildRequest(banner: Banner, params: TParams): { method: string; url: URL; body?: unknown }; abstract readonly schema: z.ZodType; abstract parse(raw: unknown, params: TParams): TResult }`
+  - `class RequestGuard { constructor(denyPatterns: RegExp[]); check(banner: Banner, endpoint: Endpoint<unknown, unknown>, url: URL): void }` — throws `BlockedRequestError` when host not owned by banner or path matches a deny pattern. `DEFAULT_DENY_PATTERNS` (own export in `RequestGuard.ts`): `/checkout/i`, `/\/order(s)?\b/i` except read paths recorded in api-notes, `/payment/i`, `/slot/i`, plus api-notes patterns.
+  - `class RateLimiter { constructor(minIntervalMs: number, now?: () => number, sleep?: (ms: number) => Promise<void>); wait(): Promise<void> }`
+  - `class StoreClient { constructor(deps: { banner: Banner; sessions: SessionRepository; guard: RequestGuard; limiter: RateLimiter; readOnly: boolean; fetch: typeof fetch }); call<P, R>(endpoint: Endpoint<P, R>, params: P): Promise<R> }` — order: read-only check for writes (`ReadOnlyError`) → guard → session (`NotLoggedInError`) → limiter → fetch with only that banner's cookies → 401, or redirect to sign-in → `SessionExpiredError`; other non-2xx or schema failure → `ApiChangedError(endpoint.name)`.
 
-- [ ] **Step 1: Failing guard tests:** allows each recorded endpoint for its banner; refuses `https://evil.com/...`; refuses a Star Market endpoint when banner is `shaws`; refuses `POST` to every checkout/order/payment/slot URL recorded in api-notes plus synthetic `/checkout`, `/abs/pub/order/submit`; refuses unknown paths on an allowed host.
-- [ ] **Step 2: Failing client tests** (fake `fetchImpl`): read-only mode refuses `cart-write` and `clip` before fetch is called; no session → `NotConfiguredError`; 401 → `SessionExpiredError` (Review Focus 1); 200 with wrong shape → `ApiChangedError` naming the endpoint; cookies sent are only the session's, and never sent to a non-allowlisted host; two calls are spaced ≥ `minIntervalMs`.
-- [ ] **Step 3:** Run both files → FAIL. **Step 4:** Implement. **Step 5:** Run → PASS.
-- [ ] **Step 6:** Commit `feat: guarded HTTP client with checkout denylist and read-only mode`.
+- [ ] **Step 1: Failing guard tests** (with a tiny test Endpoint): allows owned host; refuses `https://evil.example/`; refuses a Star Market URL when banner is Shaw's; refuses every checkout/order-submit/payment/slot URL from api-notes plus synthetic `/checkout` and `/order/submit`.
+- [ ] **Step 2: Failing client tests** (`FakeFetch`): read-only refuses a `cart-write` endpoint before fetch; no session → `NotLoggedInError`; 401 → `SessionExpiredError` (Review Focus 1); 200 with wrong shape → `ApiChangedError` naming the endpoint; Cookie header contains only the session's cookies (Review Focus 5); two calls spaced ≥ `minIntervalMs` (fake clock).
+- [ ] **Step 3:** FAIL → **Step 4:** implement → **Step 5:** PASS + lint.
+- [ ] **Step 6:** Commit `feat: endpoint base, request guard, and store client`.
 
-### Task 7: Store lookup
-
-**Files:**
-- Create: `src/api/types.ts`, `src/api/schemas.ts` (stores part), `src/api/stores.ts`
-- Test: `tests/api/stores.test.ts` (uses `tests/fixtures/<banner>/stores-by-zip.json`)
-
-**Interfaces:**
-- Consumes: `StoreClient`.
-- Produces: `interface Store { id: string; name: string; address: string; city: string; distanceMiles: number | null }`; `findStores(client: StoreClient, zip: string): Promise<Store[]>`.
-
-- [ ] **Step 1: Failing tests:** parses fixture into `Store[]`; rejects a ZIP that isn't 5 digits without calling fetch; empty result → `[]`.
-- [ ] **Step 2:** FAIL → **Step 3:** implement per api-notes → **Step 4:** PASS.
-- [ ] **Step 5:** Commit `feat: store lookup by ZIP`.
-
-### Task 8: Product search and details
+### Task 7: Store lookup endpoint
 
 **Files:**
-- Modify: `src/api/types.ts`, `src/api/schemas.ts`
-- Create: `src/api/products.ts`
-- Test: `tests/api/products.test.ts`
+- Create: `src/domain/Store.ts`, `src/endpoints/StoresEndpoint.ts`
+- Test: `tests/endpoints/StoresEndpoint.test.ts`
 
 **Interfaces:**
-- Consumes: `StoreClient`, `Config`.
+- Produces: `type Store = { id: string; name: string; address: string; city: string; distanceMiles: number | null }`; `class StoresEndpoint extends Endpoint<{ zip: string }, Store[]>` (kind `stores`, URL/schema from api-notes).
+
+- [ ] **Step 1: Failing tests:** fixture → `Store[]`; empty response → `[]`; `buildRequest` builds the recorded URL for each banner.
+- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS + lint.
+- [ ] **Step 5:** Commit `feat: store lookup endpoint`.
+
+### Task 8: Search and product endpoints
+
+**Files:**
+- Create: `src/domain/Product.ts`, `src/endpoints/{SearchEndpoint,ProductEndpoint}.ts`
+- Test: `tests/endpoints/SearchEndpoint.test.ts`, `tests/endpoints/ProductEndpoint.test.ts`
+
+**Interfaces:**
 - Produces:
-  - `interface Product { id: string; name: string; size: string | null; regularPrice: number | null; memberPrice: number | null; unitPrice: { amount: number; unit: string } | null; soldByWeight: boolean; inStock: boolean | null; dealIds: string[] }`
-  - `searchProducts(client: StoreClient, storeId: string | null, query: string, limit = 20): Promise<Product[]>` — throws `NotConfiguredError("store")` when `storeId` is null; `limit` clamped 1–50.
-  - `getProduct(client: StoreClient, storeId: string | null, productId: string): Promise<Product>`
+  - `type Product = { id: string; name: string; size: string | null; regularPrice: number | null; memberPrice: number | null; unitPrice: { amount: number; unit: string } | null; soldByWeight: boolean; inStock: boolean | null; dealIds: string[] }`
+  - `class SearchEndpoint extends Endpoint<{ storeId: string; query: string; limit: number }, Product[]>` (kind `search`)
+  - `class ProductEndpoint extends Endpoint<{ storeId: string; productId: string }, Product>` (kind `product`)
 
-- [ ] **Step 1: Failing tests:** `search-bananas.json` → products with prices; `search-empty.json` → `[]` (Review Focus 3); `search-weighed.json` → `soldByWeight: true`, null member price allowed (Review Focus 4); null storeId → `NotConfiguredError("store")` and fetch not called (Review Focus 2); limit clamping; `product.json` → one `Product`.
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
-- [ ] **Step 5:** Commit `feat: product search and details`.
+- [ ] **Step 1: Failing tests:** `search-bananas.json` → products with prices; `search-empty.json` → `[]` (Review Focus 3); `search-weighed.json` → `soldByWeight: true`, null `memberPrice` allowed (Review Focus 4); `product.json` → one `Product`; request URLs include the store ID and limit.
+- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS + lint.
+- [ ] **Step 5:** Commit `feat: search and product endpoints`.
 
-### Task 9: MCP server, tools, and CLI
+### Task 9: Tools, MCP adapter, CLI, and docs
 
 **Files:**
-- Create: `src/mcp/tools.ts`, `src/mcp/server.ts`, `src/cli.ts`
-- Test: `tests/mcp/tools.test.ts`
+- Create: `src/tools/*.ts`, `src/mcp/McpServerAdapter.ts`, `src/cli/*.ts`, `src/main.ts`, `README.md`, `docs/{ARCHITECTURE,ADDING-A-TOOL,ADDING-A-STORE,PRIVACY,CONTRIBUTING}.md`
+- Test: `tests/tools/*.test.ts`, `tests/tools/ToolRegistry.test.ts`, `tests/cli/CommandRouter.test.ts`
 
 **Interfaces:**
 - Consumes: everything above.
-- Produces tools (names exact): `login_status`, `find_stores {zip}`, `set_store {store_id}`, `search_products {query, limit?}`, `get_product {product_id}`. Each returns text content plus JSON. `toolErrorMessage(e: unknown, banner: Banner): string` maps: `SessionExpiredError`/`NotConfiguredError("login")` → "You're not logged in to {displayName} (or the session expired). Ask the user to run `npx star-market-shaws-mcp login` in a terminal."; `NotConfiguredError("store")` → "No store selected. Use find_stores with a ZIP code, then set_store."; `ReadOnlyError` → "Read-only mode is on (STORE_MCP_READ_ONLY=1); {action} is disabled."; `ApiChangedError` → "{displayName}'s site changed ({endpoint}). Please update the package or report an issue at https://github.com/swbehan/star-market-shaws-mcp/issues."; `GuardError` → "Blocked: this server never contacts {url}." Anything else → "Unexpected error" with no stack.
-- CLI: `star-market-shaws-mcp` (no args) starts stdio server; `login [--banner starmarket|shaws]`; `logout [--banner ...]`; `--help`. Nothing written to stdout in server mode except MCP protocol (log to stderr).
+- Produces:
+  - `type ToolResult = { text: string; data?: unknown }`
+  - `type ToolContext = { banner: Banner; config: ConfigStore; sessions: SessionRepository; client: StoreClient }`
+  - `interface Tool<I = unknown> { readonly name: string; readonly description: string; readonly input: z.ZodType<I>; execute(input: I, ctx: ToolContext): Promise<ToolResult> }`
+  - `class ToolRegistry { constructor(tools: Tool[]); list(): Tool[]; run(name: string, rawInput: unknown, ctx: ToolContext): Promise<ToolResult> }` — validates input (`InvalidInputError`), catches `StoreMcpError` → `{ text: err.userMessage(banner) }`, any other error → `{ text: "Unexpected error." }` with no stack.
+  - Tools (names exact): `LoginStatusTool` `login_status {}`; `FindStoresTool` `find_stores {zip: 5 digits}`; `SetStoreTool` `set_store {store_id}`; `SearchProductsTool` `search_products {query, limit? 1–50 default 20}` (throws `NoStoreSelectedError` when `storeId` null; zero results → "No products found for "{query}"." with `data: []`); `GetProductTool` `get_product {product_id}`.
+  - `class McpServerAdapter { constructor(registry: ToolRegistry, ctxFactory: () => Promise<ToolContext>); start(transport: Transport): Promise<void> }`
+  - `interface Command { readonly name: string; readonly summary: string; run(args: string[]): Promise<number> }`; `CommandRouter`, `ServeCommand` (default), `LoginCommand [--banner]`, `LogoutCommand [--banner]`, `HelpCommand`. Server mode writes only MCP protocol to stdout (logs to stderr).
 
-- [ ] **Step 1: Failing tests:** each error class maps to its message (exact strings above); `set_store` persists `storeId` via `saveConfig`; `login_status` reports logged-out for the other banner (Review Focus 5); tool input schemas reject a missing `query` / bad `zip`; listed tool names are exactly the five above (no checkout-like tool can appear).
+- [ ] **Step 1: Failing tests:** `ToolRegistry.list()` names are exactly the five above; registry maps each error subclass to its `userMessage`; invalid `zip`/missing `query` → "Invalid input: …"; `SearchProductsTool` with null store → `NoStoreSelectedError` message and no fetch (Review Focus 2); zero results message (Review Focus 3); `SetStoreTool` persists `storeId`; `LoginStatusTool` reports logged out for Shaw's when only Star Market has a session (Review Focus 5); `CommandRouter` routes `login`, `logout`, `--help`, no args → serve, unknown → help + exit code 1.
 - [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS; `npm run lint && npm run typecheck && npm run build`.
-- [ ] **Step 5: Manual smoke with the author** (heavy-job check first): `claude mcp add star-market -- node /Users/swbehan/star-market-shaws-mcp/dist/cli.js`; in Claude Code: login_status → find_stores → set_store → search "bananas". Then with `STORE_MCP_READ_ONLY=1` confirm search still works.
-- [ ] **Step 6:** Commit `feat: MCP server with login status, store, and search tools`; push the branch, open a PR, let CI run; check-in with the author to close Phase 1.
+- [ ] **Step 5:** Write docs: README (what it is, can/can't, quickstart: install Node, `npx star-market-shaws-mcp login`, `claude mcp add star-market -- npx -y star-market-shaws-mcp`, first prompts, read-only mode, logout, not-affiliated and ToS caveat); ARCHITECTURE (folders, object graph built in `main.ts`, request flow through the guard); ADDING-A-TOOL and ADDING-A-STORE (step lists: which file to add, which registry line, which tests and docs); PRIVACY (what's stored, where, how to delete, what's never sent); CONTRIBUTING (setup, rules link to AGENTS.md, fixtures-only tests, PR checklist).
+- [ ] **Step 6: Manual smoke with the author** (heavy-job check first): `node dist/main.js login`; `claude mcp add star-market -- node /Users/swbehan/star-market-shaws-mcp/dist/main.js`; in Claude Code: login_status → find_stores → set_store → search "bananas"; repeat search with `STORE_MCP_READ_ONLY=1`.
+- [ ] **Step 7:** Commit `feat: MCP tools, server, CLI, and docs`; push the branch, open a PR, watch CI; check in with the author to close Phase 1.

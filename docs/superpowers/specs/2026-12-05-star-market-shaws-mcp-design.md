@@ -160,6 +160,32 @@ Store choice is local config when the site allows it.
   hits the live site in CI. A separate opt-in script exercises the live site.
 - GitHub Actions: lint, typecheck, tests.
 
+## Code structure and conventions (decided with author)
+
+The author reads code through object-oriented design: small, encapsulated classes with
+clear boundaries. Extension must mean adding a file, not editing a large one.
+
+- One class per file, about 100 lines per file. Folders by responsibility, each with an
+  interface and its implementations: `banners/` (Banner, AlbertsonsBanner, StarMarketBanner,
+  ShawsBanner), `tools/` (Tool, ToolRegistry, one class per MCP tool), `endpoints/`
+  (Endpoint base: request, response schema, parsing; one class per site call), `http/`
+  (StoreClient, RequestGuard, RateLimiter), `session/` (SessionStore, BrowserLogin),
+  `errors/` (StoreMcpError base with `userMessage()`, one subclass per error), `cli/`
+  (Command interface, one class per command), `config/` (ConfigStore).
+- Dependencies are passed in through constructors; no module-level singletons.
+- Polymorphism over `switch`/`if` chains (errors render their own message, tools
+  describe themselves).
+- The request guard allows only endpoints registered as `Endpoint` classes; no
+  checkout-path endpoint can be registered.
+- Classes only where something varies; small helpers stay plain functions.
+- Comments: brief TSDoc on public interfaces (contract and why); no narrating comments.
+- Enforced by ESLint in CI: `max-classes-per-file: 1`, `max-lines` 150, 
+  `max-lines-per-function` 40, `max-depth` 3, `complexity` 10, no default exports.
+- Docs modeled on the author's Stewart project: `README.md` (quickstart, can/can't,
+  privacy), `AGENTS.md` (these rules), `docs/ARCHITECTURE.md`, `docs/ADDING-A-TOOL.md`,
+  `docs/ADDING-A-STORE.md`, `docs/PRIVACY.md`, `docs/CONTRIBUTING.md`. Plain npm
+  scripts, no mise.
+
 ## Phases (each ends with a check-in with the author)
 
 0. **Recon.** Done once by the author on their own Star Market and Shaw's accounts
