@@ -1,5 +1,5 @@
 import type { Coupon, Product } from "@smsmcp/shared";
-import { couponValue } from "./couponValue";
+import { couponValue, type CouponValue } from "./couponValue";
 
 export type EstimateLine = {
   productId: string;
@@ -25,23 +25,25 @@ type Counted = { id: string; saving: number } | { id: string; why: string };
 
 const cents = (amount: number) => Math.round(amount * 100) / 100;
 
+function rawSaving(product: Product, value: CouponValue, quantity: number): number | string {
+  if (value.kind === "off") return Math.min(value.amount, product.price * quantity);
+  if (value.kind === "each") return Math.max(0, product.price - value.price) * quantity;
+  const perLb = product.unitPrice;
+  if (!product.soldByWeight || perLb?.unit !== "lb" || product.averageWeightLb === null) {
+    return "needs an item sold by the pound with a known weight";
+  }
+  return Math.max(0, perLb.amount - value.price) * product.averageWeightLb * quantity;
+}
+
 function savingFor(product: Product, coupon: Coupon, quantity: number): Counted {
   const value = couponValue(coupon.value);
   if (!value) return { id: coupon.id, why: "value can't be worked out" };
-  if (value.kind === "off") {
-    const needed = coupon.minQuantity ?? 1;
-    if (quantity < needed) return { id: coupon.id, why: `needs ${needed}` };
-    return { id: coupon.id, saving: value.amount };
-  }
-  if (value.kind === "each") {
-    return { id: coupon.id, saving: Math.max(0, product.price - value.price) * quantity };
-  }
-  const perLb = product.unitPrice;
-  if (!product.soldByWeight || perLb?.unit !== "lb" || product.averageWeightLb === null) {
-    return { id: coupon.id, why: "needs an item sold by the pound with a known weight" };
-  }
-  const per = Math.max(0, perLb.amount - value.price) * product.averageWeightLb;
-  return { id: coupon.id, saving: per * quantity };
+  const needed = coupon.minQuantity ?? 1;
+  if (quantity < needed) return { id: coupon.id, why: `needs ${needed}` };
+  const saving = rawSaving(product, value, quantity);
+  if (typeof saving === "string") return { id: coupon.id, why: saving };
+  if (saving <= 0) return { id: coupon.id, why: "no saving at this price" };
+  return { id: coupon.id, saving };
 }
 
 function lineFor(product: Product, quantity: number, coupons: Coupon[]): EstimateLine {
@@ -62,7 +64,7 @@ function lineFor(product: Product, quantity: number, coupons: Coupon[]): Estimat
     (top, r) => (top === null || r.saving > top.saving ? r : top),
     null,
   );
-  line.coupon = best && best.saving > 0 ? best : null;
+  line.coupon = best;
   line.notCounted = results
     .filter((r) => r !== line.coupon)
     .map((r) => ({ id: r.id, why: "why" in r ? r.why : "one coupon per item" }));

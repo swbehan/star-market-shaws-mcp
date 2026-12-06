@@ -58,6 +58,27 @@ describe("estimateOrder", () => {
     expect(e.couponSavings).toBe(0);
   });
 
+  it("does not count an each coupon below its minimum quantity", () => {
+    const c = coupon({ minQuantity: 3 });
+    const e = estimateOrder(order(), { products: [product()], coupons: [c] });
+    expect(e.lines[0]?.coupon).toBeNull();
+    expect(e.lines[0]?.notCounted).toEqual([{ id: "c1", why: "needs 3" }]);
+  });
+
+  it("caps an OFF coupon at the line's member price", () => {
+    const c = coupon({ value: "$5.00 OFF" });
+    const e = estimateOrder(order(1), { products: [product()], coupons: [c] });
+    expect(e.lines[0]?.coupon).toEqual({ id: "c1", saving: 3.49 });
+    expect(e.estimatedTotal).toBe(0);
+  });
+
+  it("explains a coupon that saves nothing at this price", () => {
+    const c = coupon({ value: "$3.99 each" });
+    const e = estimateOrder(order(), { products: [product()], coupons: [c] });
+    expect(e.lines[0]?.coupon).toBeNull();
+    expect(e.lines[0]?.notCounted).toEqual([{ id: "c1", why: "no saving at this price" }]);
+  });
+
   it("counts only the bigger of two coupons", () => {
     const p = product({ couponIds: ["c1", "c2"] });
     const small = coupon({ id: "c1", value: "$1.00 off" });
