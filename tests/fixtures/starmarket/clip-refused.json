@@ -1,0 +1,32 @@
+{
+  "response": {
+    "items": [
+      {
+        "clipType": "C",
+        "itemId": "95462954",
+        "itemType": "XX",
+        "status": 0,
+        "faultCode": {
+          "code": "EMJOC4012E",
+          "description": "Invalid item type."
+        },
+        "checked": false,
+        "errorCd": "EMJOC4012E",
+        "errorMsg": "Invalid item type."
+      },
+      {
+        "clipType": "L",
+        "itemId": "95462954",
+        "itemType": "XX",
+        "status": 0,
+        "faultCode": {
+          "code": "EMJOC4012E",
+          "description": "Invalid item type."
+        },
+        "checked": false,
+        "errorCd": "EMJOC4012E",
+        "errorMsg": "Invalid item type."
+      }
+    ]
+  }
+}

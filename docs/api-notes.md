@@ -28,8 +28,8 @@ the MCP server never sees them.
   (`SWY.CONFIGSERVICE.initWcaxXapiConfig(...)`); different services use different keys.
 - Coupon (`j4u`) calls send `x-swy_api_key: emjou`, `x-swy_banner: <banner>`,
   `x-swy_version`, `x-ibm-client-id`, `x-ibm-client-secret`, and
-  `x-swyconsumerdirectorypro` (a JWT for the logged-in user). Where the page gets the
-  last three is not yet confirmed; to be found in the Phase 1 extension spike.
+  `x-swyconsumerdirectorypro` (the user's `SWY_SHOP_TOKEN`). Details in "Coupons and
+  deals".
 - `storeId` is the user's chosen store (a number such as `9001`).
 
 ## Findings from the live extension test (2026-12-05)
@@ -58,9 +58,7 @@ OSSR0033-R"`). It isn't a timestamp and isn't stored in cookies or storage. We d
   (`/shop/search-results.html?q=<text>&tab=products`) in its own background tab and
   reads the reply to the page's own `pgmsearch` request.
 - Search doesn't need the account IDs or a login token.
-- Coupon clipping headers (`x-ibm-client-id`, `x-ibm-client-secret`,
-  `x-swyconsumerdirectorypro`) were not found in storage or cookies; to be worked out
-  in Phase 3 (the site's own coupon page may have to do the clipping).
+- Coupon clipping headers: worked out in Phase 3; see "Coupons and deals".
 
 ## Calls
 
@@ -109,15 +107,56 @@ OSSR0033-R"`). It isn't a timestamp and isn't stored in cookies or storage. We d
 
 ### Coupons and deals
 
-- List all: `GET /abs/pub/xapi/offers/companiongalleryoffer?storeId=<store>` →
-  `{ companionGalleryOffer: { <offerId>: { offerId, name, brand, description, offerPrice,
-category, startDate, endDate (epoch ms strings), limits, offerPgm, status, ... } } }`.
-  About 380 offers for one store.
-- Clip: `POST /abs/pub/web/j4u/api/offers/clip?storeId=<store>` with
-  `{ items: [{ clipType: "C", itemId: <offerId>, itemType: "PD" }, { clipType: "L", itemId: <offerId>, itemType: "PD" }] }`
-  (the page sends a "C" and an "L" entry for one offer). Response echoes items with
-  `status: 1` on success and a `clipId`.
-- Fixtures: `coupons-gallery.json`, `clip.json`.
+Checked live on starmarket.com on 2026-12-05 and 2026-12-06 with a throwaway extension in
+the author's logged-in Chrome.
+
+- **List all:** `GET /abs/pub/xapi/offers/companiongalleryoffer?storeId=<store>&rand=<cache-buster>&includeRedmBonusPathFPOffers=…`
+  with headers `Authorization: Bearer <SWY_SHOP_TOKEN>`, `X-SWY_API_KEY: emjou`,
+  `X-SWY_VERSION: 1.0`, `X-SWY_BANNER: <banner>`, `X-SWY-APPLICATION-TYPE: web`.
+  Reply: `{ companionGalleryOffer: { <offerId>: { offerId, name, brand, description,
+offerPrice, category, startDate, endDate (epoch ms strings), limits, offerPgm, status, ... } } }`.
+  About 385 offers for one store: `offerPgm` `MF` (manufacturer), `SC` (store), `PD`
+  (personalized "for U"); `status` `C` clipped, `U` not. **No product or UPC fields**:
+  which products a coupon covers comes from product replies.
+- **Value text** (`offerPrice`) seen: `$N OFF` / `$N off` (most), `$N.NN each` /
+  `$N.NN  Each`, `$N.NN per lb.`, and ones we don't count: `$N REBATE via Venmo or PayPal`,
+  `Earn NX Points*`, `N% OFF`, `FREE …`, `Buy N, get N FREE`, `N for $N.NN`, `$N off*`,
+  `$N off Bread`.
+- **Products with their coupons, in one call:**
+  `GET /abs/pub/xapi/catalog/products-by-bpn?bpn=<id>,<id>&banner=<banner>&store-id=<store>&includeOffer=true`
+  with the product service's `ocp-apim-subscription-key`. Reply `response.docs[]` (same
+  product fields as search) and `response.offersData.upcs[<upc>].offers[<offerId>]`.
+  Most offers there are **not coupons**: hidden store promotions (`isClippable: false`,
+  `isDisplayable: false`) and automatic deals ("Buy 1 Get 1 50% Off", `isClippable:
+false`). One test product had 19 offers and one real coupon. Only `isClippable: true`
+  offers count as coupons. Coupon fields: `offerPgm`, `ecomDescription` /
+  `forUDescription` (value text, may have extra spaces), `description`, `minPurchaseQty`,
+  `maxPurchaseQty`, `endDate`, `clipId` (present when clipped).
+- **Clip:** `POST /abs/pub/web/j4u/api/offers/clip?storeId=<store>` with
+  `{ items: [{ clipType: "C", itemId: <offerId>, itemType: <offerPgm> }, { clipType: "L", ... }] }`.
+  `itemType` must be the coupon's own program (`MF`, `SC` or `PD`); a wrong one is
+  refused with `EMJOC4012E` "Invalid item type." Headers, all built by the extension:
+  `X-IBM-Client-Id` and `X-IBM-Client-Secret` (public, the same for every visitor; the
+  page keeps them in `window.SWY.CONFIGSERVICE.datapowerConfig`),
+  `X-swyConsumerDirectoryPro: <SWY_SHOP_TOKEN>`, `X-SWY_API_KEY: emjou`,
+  `X-SWY_VERSION: 1.1`, `X-SWY_BANNER: <banner>`, `Content-Type: application/json`. The
+  page also sends `SWY_SSO_TOKEN` and `x-swy-correlation-id`; the clip works without them.
+- **Clip reply** is HTTP 200 either way. Success: every item `status: 1` with a `clipId`
+  and `clipTs` (account-specific; never passed on). Refusal: `status: 0` with
+  `errorCd` / `errorMsg`. `EMJOC4007E` "Duplicate, item already clipped".
+- **The cart applies clipped coupons.** Each cart line has `savings[]` entries with
+  `offerId`, `programCode` (`MF`/`SC`/`PD` for coupons, others such as `SPD` for
+  store-wide promotions like "10% Off Basket"), `discountAmount` (for the whole line),
+  `displayOfferTxt`, `discountMessage`, `isClippable`, `clipIds` (`["Once Per Offer",
+<clipId>]` when clipped). The cart's totals already include them. **A clippable coupon
+  that isn't clipped yet does not appear in `savings[]`**, so the cart can't be used to
+  find coupons to clip.
+- Fixtures: `coupons-gallery.json` (10 offers: every program, clipped and not, each value
+  format), `products-by-bpn-offers.json` (two products; offers trimmed to the clippable
+  one plus three that aren't), `clip.json`, `clip-refused.json`,
+  `cart-coupon-unclipped.json` (as recorded: an item with an unclipped coupon, empty
+  `savings`), `cart-coupons.json` (the same cart with a coupon and a promotion in
+  `savings`, copied from a logged reply; its totals were not adjusted).
 
 ### Cart
 
