@@ -1,3 +1,4 @@
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,7 +33,13 @@ const adapter = new McpServerAdapter(
 const extensionFolder = fileURLToPath(new URL("./extension/", import.meta.url));
 
 const commands: Command[] = [
-  new ServeCommand(bridge, adapter, log),
+  new ServeCommand(bridge, adapter, log, {
+    transport: () => new StdioServerTransport(),
+    closed: new Promise<void>((resolve) => {
+      process.stdin.once("end", resolve);
+      process.stdin.once("close", resolve);
+    }),
+  }),
   new ExtensionPathCommand(extensionFolder, out),
 ];
 const help = new HelpCommand(() => commands, out);

@@ -21,8 +21,11 @@ export class McpServerAdapter {
     private readonly prompts: Prompt[] = [],
   ) {}
 
+  private server: McpServer | undefined;
+
   async connect(transport: Transport): Promise<void> {
     const server = new McpServer(this.info);
+    this.server = server;
     for (const tool of this.registry.list()) {
       server.registerTool(
         tool.name,
@@ -48,5 +51,9 @@ export class McpServerAdapter {
       );
     }
     await server.connect(transport);
+  }
+
+  async close(): Promise<void> {
+    await this.server?.close();
   }
 }
