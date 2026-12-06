@@ -9,6 +9,7 @@ type Reply = { status: number; body: unknown };
 export class FakeRuntime implements OperationRuntime {
   readonly fetched: SiteRequest[] = [];
   readonly searchPages: { url: URL; query: string }[] = [];
+  paced = 0;
   private readonly replies: Reply[];
 
   constructor(
@@ -22,6 +23,10 @@ export class FakeRuntime implements OperationRuntime {
     this.fetched.push(request);
     const index = Math.min(this.fetched.length, this.replies.length) - 1;
     return this.replies[index]!;
+  }
+
+  async pace(): Promise<void> {
+    this.paced += 1;
   }
 
   async loadSearchPage(url: URL, query: string): Promise<unknown> {

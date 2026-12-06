@@ -62,4 +62,24 @@ describe("RequestGuard", () => {
   ] as const)("allows the cart call %s %s", (method, url) => {
     expect(() => guard.check(starMarketContext(), request(url, method))).not.toThrow();
   });
+
+  describe("coupons", () => {
+    const J4U = "https://www.starmarket.com/abs/pub/web/j4u/api";
+    const check = (url: string, method: SiteRequest["method"] = "GET") =>
+      guard.check(starMarketContext(), request(url, method));
+
+    it("allows clipping one coupon and reading the gallery", () => {
+      expect(() => check(`${J4U}/offers/clip`, "POST")).not.toThrow();
+      expect(() =>
+        check("https://www.starmarket.com/abs/pub/xapi/offers/companiongalleryoffer"),
+      ).not.toThrow();
+    });
+
+    it.each([`${J4U}/offers/unclip`, `${J4U}/offers/clip/all`, `${J4U}/bulkclip`])(
+      "blocks %s",
+      (url) => {
+        expect(() => check(url, "POST")).toThrow(BlockedRequestError);
+      },
+    );
+  });
 });

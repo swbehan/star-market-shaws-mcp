@@ -10,9 +10,11 @@ export class RateLimiter {
     private readonly sleep: (ms: number) => Promise<void> = realSleep,
   ) {}
 
+  /** Reserves the next free slot before sleeping, so concurrent callers never share one. */
   async wait(): Promise<void> {
-    const waitMs = this.nextAllowed - this.now();
-    if (waitMs > 0) await this.sleep(waitMs);
-    this.nextAllowed = this.now() + this.minIntervalMs;
+    const now = this.now();
+    const slot = Math.max(now, this.nextAllowed);
+    this.nextAllowed = slot + this.minIntervalMs;
+    if (slot > now) await this.sleep(slot - now);
   }
 }

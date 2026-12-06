@@ -7,9 +7,12 @@ import {
   StarMarketBanner,
 } from "@smsmcp/shared";
 import { AccountContextLoader } from "../../packages/extension/src/content/AccountContextLoader";
+import { FAKE_COUPON_CLIENT } from "../fakes/accountContext";
 import { FakePageFetcher, LOGGED_IN_USERINFO, USERINFO_PATH } from "../fakes/FakePageFetcher";
 
 const banners = new BannerRegistry([new StarMarketBanner(), new ShawsBanner()]);
+const noClient = async () => null;
+const loggedIn = () => new FakePageFetcher({ [USERINFO_PATH]: LOGGED_IN_USERINFO });
 
 describe("AccountContextLoader", () => {
   it("reads the store, account ids and login token from the site's userinfo", async () => {
@@ -17,6 +20,7 @@ describe("AccountContextLoader", () => {
       new FakePageFetcher({ [USERINFO_PATH]: LOGGED_IN_USERINFO }),
       banners,
       "www.shaws.com",
+      noClient,
     );
     const ctx = await loader.load();
     expect(ctx).toMatchObject({
@@ -36,6 +40,7 @@ describe("AccountContextLoader", () => {
       new FakePageFetcher({ [USERINFO_PATH]: loggedOut }),
       banners,
       "www.starmarket.com",
+      noClient,
     );
     await expect(loader.load()).rejects.toThrow(NotLoggedInError);
   });
@@ -46,6 +51,7 @@ describe("AccountContextLoader", () => {
       new FakePageFetcher({ [USERINFO_PATH]: refused }),
       banners,
       "www.starmarket.com",
+      noClient,
     );
     await expect(loader.load()).rejects.toThrow(NotLoggedInError);
   });
@@ -55,6 +61,7 @@ describe("AccountContextLoader", () => {
       new FakePageFetcher({}),
       banners,
       "www.starmarket.com",
+      noClient,
     );
     await expect(missing.load()).rejects.toThrow(ApiChangedError);
     const renamed = { status: 200, body: { shopStoreId: "9001", SWY_SHOP_TOKEN: "eyJfake" } };
@@ -62,6 +69,7 @@ describe("AccountContextLoader", () => {
       new FakePageFetcher({ [USERINFO_PATH]: renamed }),
       banners,
       "www.starmarket.com",
+      noClient,
     );
     await expect(changed.load()).rejects.toThrow(ApiChangedError);
   });
@@ -75,7 +83,29 @@ describe("AccountContextLoader service type", () => {
       new FakePageFetcher({ [USERINFO_PATH]: { status: 200, body } }),
       banners,
       "www.starmarket.com",
+      noClient,
     );
     await expect(loader.load()).rejects.toThrow(ApiChangedError);
+  });
+});
+
+describe("AccountContextLoader coupon client", () => {
+  it("adds the page's coupon client to the context", async () => {
+    const client = async () => ({ ...FAKE_COUPON_CLIENT });
+    const loader = new AccountContextLoader(loggedIn(), banners, "www.starmarket.com", client);
+    expect((await loader.load()).couponClient).toEqual(FAKE_COUPON_CLIENT);
+  });
+
+  it("leaves it out when the page has none or an empty one", async () => {
+    const answers = [null, { id: "", secret: "x" }, { id: "x", secret: "" }];
+    for (const answer of answers) {
+      const loader = new AccountContextLoader(
+        loggedIn(),
+        banners,
+        "www.starmarket.com",
+        async () => answer,
+      );
+      expect((await loader.load()).couponClient).toBeNull();
+    }
   });
 });

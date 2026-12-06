@@ -22,11 +22,18 @@ const UserInfoSchema = z.object({
 /** The site answers a logged-out visitor with userinfo that has no shopping token. */
 const LoggedInSchema = z.object({ SWY_SHOP_TOKEN: z.string().min(1) });
 
+const CouponClientSchema = z.object({ id: z.string().min(1), secret: z.string().min(1) });
+
+export type CouponClient = { id: string; secret: string };
+/** Asks the page for its public coupon client; null when it has none. */
+export type CouponClientSource = () => Promise<CouponClient | null>;
+
 export class AccountContextLoader {
   constructor(
     private readonly fetcher: PageFetcher,
     private readonly banners: BannerRegistry,
     private readonly host: string,
+    private readonly couponClient: CouponClientSource,
   ) {}
 
   banner(): Banner {
@@ -51,6 +58,12 @@ export class AccountContextLoader {
       zipCode: info.data.shopZipcode,
       serviceType: info.data.preference,
       shopToken: info.data.SWY_SHOP_TOKEN,
+      couponClient: await this.loadCouponClient(),
     };
+  }
+
+  private async loadCouponClient(): Promise<CouponClient | null> {
+    const client = CouponClientSchema.safeParse(await this.couponClient());
+    return client.success ? { id: client.data.id, secret: client.data.secret } : null;
   }
 }

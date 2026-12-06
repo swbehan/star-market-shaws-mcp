@@ -12,4 +12,6 @@ export type AccountContext = {
   customerId: string;
   zipCode: string;
   shopToken: string;
+  /** The site's public coupon client from its page config; null when the page has none. */
+  couponClient: { id: string; secret: string } | null;
 };

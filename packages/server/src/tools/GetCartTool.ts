@@ -10,7 +10,7 @@ export class GetCartTool implements Tool<Record<string, never>> {
   readonly name = "get_cart";
   readonly writes = false;
   readonly description =
-    "Read the user's whole cart: every line with quantity, price and line total, whether Claude or the user added it, and the store's totals (regular, savings, estimated, with fees). Read it before adding, to avoid duplicates.";
+    "Read the user's whole cart: every line with quantity, price and line total, its coupon and promotion savings, whether Claude or the user added it, and the store's totals (regular, savings, estimated, with fees). Read it before adding, to avoid duplicates.";
   readonly input = z.object({});
 
   constructor(private readonly added: AddedItemsStore) {}

@@ -13,7 +13,10 @@ import { PendingRequests } from "./PendingRequests";
 export type BridgeServerOptions = {
   port: number;
   allowedOrigin: string;
+  /** How long a call waits for the extension; 20 s by default. */
   timeoutMs?: number;
+  /** Longer waits for operations that pace several store requests; clip gets 60 s by default. */
+  operationTimeoutsMs?: Partial<Record<OperationName, number>>;
   heartbeatMs?: number;
   retryMs?: number;
 };
@@ -28,11 +31,9 @@ export class BridgeServer implements ExtensionBridge {
   private heartbeat: NodeJS.Timeout | null = null;
   private retry: NodeJS.Timeout | null = null;
   private currentState: BridgeState = "listening";
-  private readonly pending: PendingRequests;
+  private readonly pending = new PendingRequests();
 
-  constructor(private readonly options: BridgeServerOptions) {
-    this.pending = new PendingRequests(options.timeoutMs ?? 20_000);
-  }
+  constructor(private readonly options: BridgeServerOptions) {}
 
   /** Resolves once the port is ours or known to be taken. A taken port is retried until it frees up. */
   start(): Promise<void> {
@@ -84,9 +85,14 @@ export class BridgeServer implements ExtensionBridge {
   call(operation: OperationName, params: unknown): Promise<unknown> {
     if (this.currentState === "port-taken") return Promise.reject(new BridgeBusyError());
     if (!this.isConnected()) return Promise.reject(new NotConnectedError());
-    const { id, result } = this.pending.open();
+    const { id, result } = this.pending.open(this.timeoutFor(operation));
     this.socket!.send(JSON.stringify({ id, operation, params }));
     return result;
+  }
+
+  private timeoutFor(operation: OperationName): number {
+    const slow = { clip: 60_000, ...this.options.operationTimeoutsMs };
+    return slow[operation] ?? this.options.timeoutMs ?? 20_000;
   }
 
   private adopt(socket: WebSocket): void {

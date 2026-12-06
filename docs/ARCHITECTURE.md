@@ -39,7 +39,7 @@ receives (`SearchResponseObserver`).
 2. `McpServerAdapter` hands it to `ToolRegistry`, which validates input and runs
    `SearchProductsTool`.
 3. The tool calls `bridge.call("search", {query, limit})`. `BridgeServer` sends a
-   `BridgeRequest` with an id over the WebSocket and waits (20 s timeout).
+   `BridgeRequest` with an id over the WebSocket and waits (20 s timeout; 60 s for `clip`, which paces its clips a second apart).
 4. The extension's `RequestDispatcher` finds a store tab (`StoreTabLocator`) and forwards
    the request to its content script.
 5. `ContentMain` loads the account context (store id etc., which stays in the tab),
@@ -66,7 +66,7 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   at is yours to show, by having starmarket.com or shaws.com open. With none open, tools
   say so.
 - The search tab is pinned and reused, also after Chrome restarts the extension's worker.
-  A search gives up after 15 s; any call gives up after 20 s with "didn't answer in time".
+  A search gives up after 15 s; any call gives up after 20 s (a clip after 60 s) with "didn't answer in time".
 - The server sends a heartbeat every 20 s; the extension reconnects every 30 s through
   `chrome.alarms`, since Chrome may stop an idle service worker.
 
@@ -81,7 +81,51 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
 - `AddedItemsStore` keeps the product ids Claude added in `added-items.json` in the config
   folder. `update_cart_item` and `remove_from_cart` need `user_asked: true` for anything
   else. Every cart reply drops ids that are no longer in the cart, so an item you add back yourself counts as yours.
-- Read-only mode (`STORE_MCP_READ_ONLY=1`): every tool with `writes: true` is refused by
-  `ToolRegistry` before it reaches the bridge.
+- Read-only mode (`STORE_MCP_READ_ONLY=1`): `ToolRegistry.list()` leaves out every tool
+  with `writes: true`, so Claude isn't offered them, and `connection_status` says the mode
+  is on. A write tool called by name anyway is still refused before it reaches the bridge.
 - `RequestGuard` also refuses writes to `/cart/preferences` (the cart's store and service
   type) and any checkout, order or payment path under the cart service.
+
+## Coupons and clipping
+
+- `list_coupons` and `estimate_order` read coupons. A coupon's link to products comes from
+  product data (`ProductCouponsOperation`, batched), since the coupon list itself doesn't
+  say which products a coupon covers. The coupon list gives each coupon's program and
+  clipped state.
+- Clipping is a direct call from the store tab (`ClipOperation`). The extension builds
+  the headers itself: the coupon client id and secret, your login token, and a few fixed
+  values. The coupon client lives in the page's own config, which a content script can't
+  read. So a small script in the page (`CouponClientResponder`) answers a `postMessage`
+  from the content script (`CouponClientRequester`) with the public id and secret. It
+  changes nothing, and gives up after 2 s.
+- The clip flow, for up to 10 coupon ids:
+  1. Read the cart.
+  2. Ask for the coupons of the cart's products, in batches of 30 (product-coupons). An
+     empty cart skips this.
+  3. Read the coupon list for each coupon's program and clipped state, but only if some
+     requested coupon is linked to a cart product.
+  4. For each coupon: check it is linked to a cart product, wait on the clip pacer
+     (1000 ms), then send one clip request. A coupon not linked is reported as
+     `not-in-cart` and never sent. One already clipped is skipped.
+- The clip pacer is its own `RateLimiter`, apart from the one every request waits for.
+  Operations that make several paced requests call `runtime.pace()` before each.
+- Clip refusals come back from the site as HTTP 200 with an error code per item; the
+  operation turns them into a `refused` result with the store's reason.
+- `RequestGuard` refuses every path under `/j4u/` except `.../j4u/api/offers/clip`. The
+  guard checks only the path, so it allows any method there; `ClipOperation` only sends
+  `POST`.
+- `estimate_order` is a pure calculator in the server (`estimateOrder`). It takes the
+  items and coupons from product data, counts each item's best coupon, and lists coupons
+  whose value it can't read exactly as not counted. An item sold by the pound is priced at
+  its average weight, and the line says so; an out-of-stock item is shown without a price
+  and left out of the totals. It writes nothing. The store's cart totals are the final
+  numbers.
+
+## Prompts
+
+An MCP prompt is a canned set of instructions the user starts, such as
+`plan_my_order`. Each is a `Prompt` class (`packages/server/src/prompts/`) with a name,
+arguments and `render()`. `McpServerAdapter` registers them next to the tools, and
+`main.ts` lists them. `plan_my_order` tells Claude to propose a cart and cost breakdown
+first, and not to add items or clip coupons until the user says yes.
