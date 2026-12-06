@@ -1,27 +1,40 @@
 # star-market-shaws-mcp
 
-Let Claude help with your Star Market or Shaw's grocery order. Claude can search your
-store, compare prices and unit prices, fill your online cart, and clip the coupons that
-match it. **It never checks out.** You review the cart and place the
-order yourself, or use it as a shopping list.
+Let Claude Code search Star Market, clip matching coupons and fill your online cart.
+**It never checks out.** You review the cart and place the order yourself, or use it as a
+shopping list.
 
-Not affiliated with Albertsons, Star Market or Shaw's. See [Terms and risk](#terms-and-risk).
+A Chrome extension makes the requests from your own logged-in store tab. Claude Code talks
+to it through a small MCP server on your computer. No passwords, no cloud service.
+
+## Quick start
+
+You need Chrome, Claude Code and a Star Market account.
+
+1. Check that `node -v` says 22 or newer.
+2. Run `npx star-market-shaws-mcp extension-path`. In Chrome, open `chrome://extensions`,
+   turn on **Developer mode**, click **Load unpacked** and pick the folder it printed.
+3. Run `claude mcp add star-market -- npx -y star-market-shaws-mcp`
+4. Start Claude Code, then click the extension's toolbar icon. It should say
+   "Connected to Claude Code".
+5. Log in at [starmarket.com](https://www.starmarket.com/) in that Chrome, and leave the tab
+   open.
+6. Ask Claude: "Check my Star Market connection, then find the cheapest bananas per pound."
+
+Something not working? See [Setup and troubleshooting][setup].
 
 ## What it can and can't do
 
 | Can                                               | Can't, ever                                            |
 | ------------------------------------------------- | ------------------------------------------------------ |
-| Search products at your chosen store              | Place an order or pick a pickup/delivery slot          |
+| Search products at your store                     | Place an order or pick a pickup or delivery slot       |
 | Show price, sale price, unit price, size, stock   | Touch payment                                          |
-| Look up one product's details                     | See your password (you log in on the store's own site) |
-| Check that it's connected and you're logged in    | Send anything anywhere except the store's own website  |
-| Read your cart and add, change or remove items    | Change your store or delivery/pickup choice            |
-| List coupons and clip ones for items in your cart | Clip coupons in bulk, or for items not in your cart    |
-| Estimate what an order would cost                 |                                                        |
+| Read your cart and add, change or remove items    | See your password (you log in on the store's own site) |
+| List coupons and clip ones for items in your cart | Send anything anywhere except the store's own website  |
+| Estimate what an order would cost                 | Change your store or your delivery or pickup choice    |
 
-Claude leaves items you added yourself alone unless you ask it to change them.
-
-Coming next: a packaged release (Phase 4).
+Claude leaves items you added yourself alone unless you ask it to change them. To keep
+Claude from changing your cart at all, use [read-only mode][setup-readonly].
 
 ### Tools
 
@@ -32,111 +45,74 @@ Coming next: a packaged release (Phase 4).
 | `get_product`       | Details for one product by the id from a search                  |
 | `get_cart`          | Your whole cart, who added each item, and the store's totals     |
 | `add_to_cart`       | Add a product that isn't in the cart yet (`quantity` 1–99)       |
-| `update_cart_item`  | Set a cart item's quantity                                       |
-| `remove_from_cart`  | Remove a cart item                                               |
+| `update_cart_item`  | Set the quantity of a product on one cart line                   |
+| `remove_from_cart`  | Remove a product on one cart line                                |
 | `list_coupons`      | Coupons for some products (`product_ids`) or by search (`query`) |
 | `clip_coupons`      | Clip up to 10 coupons for items already in the cart              |
 | `estimate_order`    | Estimate the cost of items and coupons, without adding them      |
 
 For items sold by weight, the quantity counts pieces; the cart shows the estimated weight.
-
-`clip_coupons` clips only coupons that cover a product in your cart, never in bulk. It
-clips about one coupon per second. `estimate_order` is plain arithmetic on prices and
-coupon values; it sends nothing to the store except the lookups for those products.
+`clip_coupons` never clips in bulk. `estimate_order` is plain arithmetic and changes
+nothing.
 
 ### Plan an order
 
-The `plan_my_order` prompt walks Claude through a whole order. In Claude Code, type
-`/mcp__star-market__plan_my_order` (the name after `mcp__` is the one you gave in
-`claude mcp add`). It asks for a list or meals, how long it should last, how many people
-are eating and an optional budget. Claude then checks your cart, searches prices, finds
-coupons, and shows a proposed cart with a cost breakdown. It stops there and waits for
-your yes. Only then does it add the items, clip the matching coupons and show the store's
-final totals. It never checks out.
+In Claude Code, type `/mcp__star-market__plan_my_order`. Claude asks for a list or meals,
+how long it should last, how many people are eating and an optional budget. It shows a
+proposed cart with a cost breakdown and waits for your yes. Only then does it add the
+items and clip the matching coupons.
 
-### Read-only mode
+## Documentation
 
-To try it without letting Claude change your cart, add the server with
-`STORE_MCP_READ_ONLY=1`:
+| Doc                                    | What it covers                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------------- |
+| [docs/SETUP.md][setup]                 | Install, config folder, read-only mode, updating, uninstalling, troubleshooting |
+| [docs/PRIVACY.md][privacy]             | What reaches Claude, what stays in Chrome, what is stored                       |
+| [docs/ARCHITECTURE.md][architecture]   | How the server, the extension and the store tab fit together                    |
+| [docs/CONTRIBUTING.md][contributing]   | Building from source, checks, commits and releases                              |
+| [docs/ADDING-A-TOOL.md][adding-tool]   | Step by step: a new tool Claude can call                                        |
+| [docs/ADDING-A-STORE.md][adding-store] | Step by step: a new store, or turning one on                                    |
+| [docs/api-notes.md][api-notes]         | The store website's own requests, as recorded                                   |
+| [CHANGELOG.md][changelog]              | What changed in each release                                                    |
+| [SECURITY.md][security]                | How to report a security problem                                                |
+| [AGENTS.md][agents]                    | Code rules, and what this server must never do                                  |
 
-```sh
-claude mcp add star-market -e STORE_MCP_READ_ONLY=1 -- node "$PWD/packages/server/dist/main.js"
-```
+## Known limitations and future work
 
-Search, product details, coupon lists, estimates and `get_cart` work. The four tools that
-change your account (the three cart-changing tools and `clip_coupons`) aren't offered to
-Claude at all, and `connection_status` says read-only mode is on, so Claude can tell you
-what it can and can't do. `plan_my_order` still plans and estimates, then gives you a shopping list and the
-coupons to clip, so you can fill the cart on the site yourself.
-
-## How it works
-
-Two small pieces run on your computer:
-
-1. **A Chrome extension.** It makes requests from inside your own logged-in store tab, the
-   same requests the website makes when you click around.
-2. **An MCP server** that Claude Code starts. It talks to the extension over a local
-   connection (`127.0.0.1`, never the internet) and accepts only this extension.
-
-No passwords, no browser automation, no cloud service. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Setup
-
-You need Node 22 or newer, Chrome, Claude Code, and a Star Market or Shaw's account.
-
-It isn't on npm yet, so for now install from source:
-
-```sh
-git clone https://github.com/swbehan/star-market-shaws-mcp.git
-cd star-market-shaws-mcp
-npm install
-npm run build
-```
-
-1. **Load the extension.** Run `node packages/server/dist/main.js extension-path` to see
-   the folder. In Chrome open `chrome://extensions`, turn on **Developer mode**, click
-   **Load unpacked**, and choose that folder.
-2. **Add the server to Claude Code:**
-   ```sh
-   claude mcp add star-market -- node "$PWD/packages/server/dist/main.js"
-   ```
-3. **Log in** at [starmarket.com](https://www.starmarket.com/) or
-   [shaws.com](https://www.shaws.com/) in that Chrome, and pick your store there if you
-   haven't. Leave a store tab open.
-4. **Ask Claude**, for example: "Check my Star Market connection, then find the cheapest
-   bananas per pound."
-
-The extension's toolbar popup shows whether it's connected.
-
-When search runs, the extension opens a pinned background tab on the store's search page
-and reads the results the page loads. It reuses that tab.
-
-## Privacy
-
-Only product, price, coupon and cart information goes to Claude: names, prices, sizes,
-stock, coupon details, cart lines and totals, and your store's public name and town. Your
-name, email, address, ZIP code, customer IDs, clip IDs and login token stay inside the
-extension. Details:
-[docs/PRIVACY.md](docs/PRIVACY.md).
+- Star Market only. Shaw's is planned for a later version.
+- Chrome only, and Claude Code only.
+- You load the extension with **Load unpacked**; it isn't in the Chrome Web Store.
+- It uses the store website's own requests, so a change to the site can break it.
 
 ## Terms and risk
 
-This uses the store website's own requests from your own browser, at a gentle pace: each
-tool call starts at least half a second after the last one, and coupon clips are at least
-one second apart. After that wait, one call may send a few requests back to back (for
-example reading the cart, looking up its products' coupons in batches, and reading the
-coupon list before clipping). It doesn't try to get around the site's bot protection. Still, automated use may be against the store's terms of use, and the
-website can change at any time and break this. Use it at your own risk.
+Not affiliated with Albertsons, Star Market or Shaw's.
 
-If you'd rather not install anything, Claude in Chrome can browse the store site for you
-directly.
+This uses the store website's own requests from your own browser, at a gentle pace: tool
+calls at least half a second apart, coupon clips at least a second apart. It doesn't try
+to get around the site's bot protection. Still, automated use may be against the store's
+terms of use, and the site can change at any time and break this. Use it at your own risk.
 
-## Contributing
+If you'd rather not install anything, Claude in Chrome can browse the store site for you.
 
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Guides:
-[adding a tool](docs/ADDING-A-TOOL.md), [adding a store](docs/ADDING-A-STORE.md).
+## AI use disclosure
+
+Built with Claude Code (Anthropic). Sean directed the design, decided the safety rules and
+reviewed every change; Claude wrote most of the code and docs.
 
 ## License
 
-MIT
+MIT, see [LICENSE][license].
+
+[setup]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/SETUP.md
+[setup-readonly]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/SETUP.md#read-only-mode
+[privacy]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/PRIVACY.md
+[architecture]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/ARCHITECTURE.md
+[contributing]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/CONTRIBUTING.md
+[adding-tool]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/ADDING-A-TOOL.md
+[adding-store]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/ADDING-A-STORE.md
+[api-notes]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/api-notes.md
+[changelog]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/CHANGELOG.md
+[security]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/SECURITY.md
+[agents]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/AGENTS.md
+[license]: https://github.com/swbehan/star-market-shaws-mcp/blob/main/LICENSE

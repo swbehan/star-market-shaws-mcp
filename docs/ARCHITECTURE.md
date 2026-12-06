@@ -1,5 +1,7 @@
 # Architecture
 
+How the MCP server, the Chrome extension and your store tab fit together, and how a tool call flows through them.
+
 ```
 Claude Code ──stdio (MCP)──▶ MCP server (Node) ──WebSocket 127.0.0.1:47823──▶ Chrome extension
                                                                               │
@@ -9,7 +11,7 @@ Claude Code ──stdio (MCP)──▶ MCP server (Node) ──WebSocket 127.0.0
                                                content script in your store tab
                                                               │ same-origin fetch, your cookies
                                                               ▼
-                                                 www.starmarket.com / www.shaws.com
+                                                       www.starmarket.com
 ```
 
 ## Why a browser extension
@@ -32,6 +34,21 @@ receives (`SearchResponseObserver`).
 | `packages/extension` | The Chrome extension: background worker, content script, page script, popup                                                                   |
 
 `shared` is bundled into both; it is not published on its own.
+
+## Stores
+
+Each store is a `Banner` class in `packages/shared/src/banners/`, with an id, a name, a
+host and an `enabled` flag. Star Market is on. Shaw's is in the code but off
+(`enabled = false`) until its cart and coupons have been checked live.
+
+- `supportedBanners()` returns only the enabled stores. The server and the extension use
+  it, so neither treats shaws.com as a store.
+- `allBanners()` returns every store, enabled or not, for tests and for store ids already
+  saved in `added-items.json`.
+- The extension's `manifest.json` asks for the enabled stores' hosts only. A test
+  (`tests/extension/manifest.test.ts`) fails if the two lists differ.
+
+Turning a store on is in [ADDING-A-STORE.md](ADDING-A-STORE.md#turning-a-store-on).
 
 ## A tool call, end to end
 
@@ -59,11 +76,13 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
 - The server listens on `127.0.0.1` only and accepts only the origin
   `chrome-extension://agloejpmcenipjbbcgnmhlalcammhcgm`. The extension's ID is fixed by
   the public `key` in its manifest.
+- The server exits when Claude Code closes its stdin, so the port is free for the next
+  session.
 - Only one server can own the port. A second Claude Code session reports
   "Another Claude Code session…" instead of fighting over it, and takes the port over
   within a few seconds once the first session closes.
 - The extension never opens a store tab on its own for direct calls: which store you shop
-  at is yours to show, by having starmarket.com or shaws.com open. With none open, tools
+  at is yours to show, by having starmarket.com open. With none open, tools
   say so.
 - The search tab is pinned and reused, also after Chrome restarts the extension's worker.
   A search gives up after 15 s; any call gives up after 20 s (a clip after 60 s) with "didn't answer in time".
@@ -73,15 +92,17 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
 ## Cart
 
 - Cart calls run in the store tab like product calls, with your login token and the cart
-  service's public key added by the extension. Changing or removing a line reads the cart
-  first, because the site addresses lines by an entry id only the cart knows
-  (`CartLineOperation`).
+  service's public key added by the extension.
+- `update_cart_item` and `remove_from_cart` read the cart first (`cartWriteCheck`). They
+  change nothing, and say so plainly, when the product isn't in the cart, is on more than
+  one line, or was added by the user and `user_asked` isn't `true`.
+- The site addresses a line by an entry id only the cart knows, so the change itself reads
+  the cart again for it (`CartLineOperation`).
 - The site caps a quantity above an item's limit instead of refusing it; the tools compare
   the quantity they asked for with the one they got and say so.
 - `AddedItemsStore` keeps the product ids Claude added in `added-items.json` in the config
-  folder. `update_cart_item` and `remove_from_cart` need `user_asked: true` for anything
-  else. Every cart reply drops ids that are no longer in the cart, so an item you add back yourself counts as yours.
-- Read-only mode (`STORE_MCP_READ_ONLY=1`): `ToolRegistry.list()` leaves out every tool
+  folder, per store. Every cart reply drops ids that are no longer in the cart, so an item you add back yourself counts as yours.
+- [Read-only mode](SETUP.md#read-only-mode): `ToolRegistry.list()` leaves out every tool
   with `writes: true`, so Claude isn't offered them, and `connection_status` says the mode
   is on. A write tool called by name anyway is still refused before it reaches the bridge.
 - `RequestGuard` also refuses writes to `/cart/preferences` (the cart's store and service
