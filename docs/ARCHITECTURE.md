@@ -39,7 +39,7 @@ receives (`SearchResponseObserver`).
 2. `McpServerAdapter` hands it to `ToolRegistry`, which validates input and runs
    `SearchProductsTool`.
 3. The tool calls `bridge.call("search", {query, limit})`. `BridgeServer` sends a
-   `BridgeRequest` with an id over the WebSocket and waits (20 s timeout).
+   `BridgeRequest` with an id over the WebSocket and waits (20 s timeout; 60 s for `clip`, which paces its clips a second apart).
 4. The extension's `RequestDispatcher` finds a store tab (`StoreTabLocator`) and forwards
    the request to its content script.
 5. `ContentMain` loads the account context (store id etc., which stays in the tab),
@@ -66,7 +66,7 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   at is yours to show, by having starmarket.com or shaws.com open. With none open, tools
   say so.
 - The search tab is pinned and reused, also after Chrome restarts the extension's worker.
-  A search gives up after 15 s; any call gives up after 20 s with "didn't answer in time".
+  A search gives up after 15 s; any call gives up after 20 s (a clip after 60 s) with "didn't answer in time".
 - The server sends a heartbeat every 20 s; the extension reconnects every 30 s through
   `chrome.alarms`, since Chrome may stop an idle service worker.
 

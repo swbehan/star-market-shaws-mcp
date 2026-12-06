@@ -11,12 +11,11 @@ export class PendingRequests {
   private readonly waiting = new Map<string, Waiter>();
   private nextId = 1;
 
-  constructor(private readonly timeoutMs: number) {}
-
-  open(): { id: string; result: Promise<unknown> } {
+  /** `timeoutMs` is how long this one call may wait for its reply. */
+  open(timeoutMs: number): { id: string; result: Promise<unknown> } {
     const id = String(this.nextId++);
     const result = new Promise<unknown>((resolve, reject) => {
-      const timer = setTimeout(() => this.fail(id, new StoreTimeoutError()), this.timeoutMs);
+      const timer = setTimeout(() => this.fail(id, new StoreTimeoutError()), timeoutMs);
       this.waiting.set(id, { resolve, reject, timer });
     });
     return { id, result };

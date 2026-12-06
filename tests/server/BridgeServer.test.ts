@@ -99,6 +99,19 @@ describe("BridgeServer", () => {
     await expect(server.call("search", { query: "milk" })).rejects.toThrow(StoreTimeoutError);
   });
 
+  it("gives a clip its own longer wait, and every other call the normal one", async () => {
+    const server = await startServer(0, 100);
+    const socket = await connect(server, ORIGIN);
+    socket.on("message", (data) => {
+      const request = JSON.parse(String(data));
+      const reply = { id: request.id, ok: true, data: [] };
+      if (request.id) setTimeout(() => socket.send(JSON.stringify(reply)), 250);
+    });
+    await until(() => server.isConnected());
+    await expect(server.call("clip", { couponIds: ["1"] })).resolves.toEqual([]);
+    await expect(server.call("coupons", {})).rejects.toThrow(StoreTimeoutError);
+  });
+
   it("reports a busy port instead of crashing when another session owns it", async () => {
     const first = await startServer();
     const second = await startServer(first.port());

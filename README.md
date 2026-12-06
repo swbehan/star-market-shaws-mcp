@@ -119,9 +119,11 @@ extension. Details:
 
 ## Terms and risk
 
-This uses the store website's own requests from your own browser, at a gentle pace (one
-request at a time, at least half a second apart, and coupon clips one second apart). It doesn't try to get around the site's
-bot protection. Still, automated use may be against the store's terms of use, and the
+This uses the store website's own requests from your own browser, at a gentle pace: each
+tool call starts at least half a second after the last one, and coupon clips are at least
+one second apart. After that wait, one call may send a few requests back to back (for
+example reading the cart, looking up its products' coupons in batches, and reading the
+coupon list before clipping). It doesn't try to get around the site's bot protection. Still, automated use may be against the store's terms of use, and the
 website can change at any time and break this. Use it at your own risk.
 
 If you'd rather not install anything, Claude in Chrome can browse the store site for you
