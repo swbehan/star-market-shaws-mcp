@@ -60,6 +60,29 @@ describe("CouponsOperation", () => {
     expect(byValue.map((coupon) => coupon.id)).toEqual(["55670928"]);
   });
 
+  it("matches the description, brand and category too", async () => {
+    const body = structuredClone(fixture("coupons-gallery").response) as {
+      companionGalleryOffer: Record<string, Record<string, unknown>>;
+    };
+    body.companionGalleryOffer["40475086"]!.brand = "Talking Rain";
+    const runtime = new FakeRuntime(ok(body));
+    const ids = async (query: string) =>
+      (await coupons.run(ctx, { query }, runtime)).map((coupon) => coupon.id);
+    expect(await ids("protein bars")).toEqual(["40545545"]);
+    expect(await ids("talking rain")).toEqual(["40475086"]);
+    expect(await ids("pet care")).toEqual(["40226653"]);
+  });
+
+  it("reads a gallery offer without brand or category", async () => {
+    const body = structuredClone(fixture("coupons-gallery").response) as {
+      companionGalleryOffer: Record<string, Record<string, unknown>>;
+    };
+    delete body.companionGalleryOffer["40226653"]!.brand;
+    delete body.companionGalleryOffer["40226653"]!.category;
+    const list = await coupons.run(ctx, { query: "beggin" }, new FakeRuntime(ok(body)));
+    expect(list.map((coupon) => coupon.id)).toEqual(["40226653"]);
+  });
+
   it("calls a refused list a logout and a strange one a changed site", async () => {
     await expect(coupons.run(ctx, {}, new FakeRuntime({ status: 401, body: {} }))).rejects.toThrow(
       NotLoggedInError,

@@ -28,7 +28,7 @@ export class ListCouponsTool implements Tool<Input> {
   readonly name = "list_coupons";
   readonly writes = false;
   readonly description =
-    "List digital coupons, either the ones that apply to some products (product_ids) or by search (query); give exactly one. Shows value, whether it's clipped, minimum quantity, end date and the coupon id that clip_coupons takes.";
+    "List digital coupons, either the ones that apply to some products (product_ids) or by search (query, matched on name, brand, description, category and value); give exactly one. Shows value, whether it's clipped, minimum quantity, end date and the coupon id that clip_coupons takes.";
   readonly input = Input;
 
   async execute(input: Input, bridge: ExtensionBridge): Promise<ToolResult> {

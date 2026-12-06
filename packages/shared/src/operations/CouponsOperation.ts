@@ -26,13 +26,6 @@ export class CouponsOperation extends DirectOperation<Params, Coupon[]> {
   }
 
   protected parse(body: unknown, params: Params): Coupon[] {
-    const coupons = couponsFromGallery(body);
-    const query = params.query?.toLowerCase();
-    if (!query) return coupons;
-    return coupons.filter((coupon) =>
-      [coupon.name, coupon.description, coupon.value ?? ""].some((text) =>
-        text.toLowerCase().includes(query),
-      ),
-    );
+    return couponsFromGallery(body, params.query);
   }
 }
