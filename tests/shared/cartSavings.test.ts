@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { cartFromReply } from "@smsmcp/shared";
+import { fixture } from "../fakes/fixtures";
+
+const reply = (name: string) => fixture(name).response as Record<string, unknown>;
+
+describe("cartFromReply savings", () => {
+  const lineSavings = (name: string) => cartFromReply(reply(name), "starmarket").lines[0]?.savings;
+
+  it("reads a clipped coupon and a promotion on a line", () => {
+    expect(lineSavings("cart-coupons")).toEqual([
+      { couponId: "95462954", kind: "coupon", text: "$8.09 each", amount: 2, clipped: true },
+      {
+        couponId: "44080668",
+        kind: "promotion",
+        text: "10% Off Basket",
+        amount: 0.81,
+        clipped: false,
+      },
+    ]);
+  });
+
+  it("never carries a clip id", () => {
+    const text = JSON.stringify(cartFromReply(reply("cart-coupons"), "starmarket"));
+    expect(text).not.toContain("1000000000001");
+    expect(text).not.toContain("clipId");
+  });
+
+  it("reads an unavailable line that has no total", () => {
+    const line = cartFromReply(reply("cart-coupons"), "starmarket").lines[1];
+    expect(line).toMatchObject({ available: false, lineTotal: 0, savings: [] });
+  });
+
+  it("has no savings on an unclipped cart or a reply without them", () => {
+    expect(lineSavings("cart-coupon-unclipped")).toEqual([]);
+    const raw = reply("cart-get") as { carts: { cartItemsList: Record<string, unknown>[] }[] };
+    const items = raw.carts[0]!.cartItemsList.map(({ savings: _gone, ...rest }) => rest);
+    const older = { ...raw, carts: [{ cartItemsList: items }] };
+    expect(cartFromReply(older, "starmarket").lines[0]?.savings).toEqual([]);
+  });
+
+  it("is clipped on a real clip id and blanks text that may hold account data", () => {
+    const raw = reply("cart-coupons") as { carts: { cartItemsList: Record<string, unknown>[] }[] };
+    const item = raw.carts[0]!.cartItemsList[0]!;
+    const saving = {
+      offerId: "1",
+      programCode: "PD",
+      displayOfferTxt: "Member 55512345678",
+      discountAmount: 1,
+      clipIds: ["Once Per Offer", "1000000000001"],
+    };
+    const changed = { ...raw, carts: [{ cartItemsList: [{ ...item, savings: [saving] }] }] };
+    expect(cartFromReply(changed, "starmarket").lines[0]?.savings).toEqual([
+      { couponId: "1", kind: "coupon", text: "", amount: 1, clipped: true },
+    ]);
+  });
+});

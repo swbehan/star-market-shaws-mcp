@@ -25,6 +25,22 @@ describe("cartFromReply", () => {
         soldByWeight: false,
         weightLb: null,
         available: true,
+        savings: [
+          {
+            couponId: "46150905",
+            kind: "promotion",
+            text: "5% Off Basket",
+            amount: 0.38,
+            clipped: false,
+          },
+          {
+            couponId: "75008347",
+            kind: "promotion",
+            text: "Associate Discount",
+            amount: 0.36,
+            clipped: false,
+          },
+        ],
       },
     ]);
     expect(cart).toMatchObject({

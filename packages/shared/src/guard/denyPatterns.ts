@@ -8,6 +8,7 @@ export const DENY_PATTERNS: readonly RegExp[] = [
   /subscriptionservice/i,
   /\/orders?\//i,
   /ciam\./i,
+  /\/j4u\/(?!api\/offers\/clip$)/i,
 ];
 
 /** Paths that may only be read, never written: the account's preferred store, and the cart's store and service type. */

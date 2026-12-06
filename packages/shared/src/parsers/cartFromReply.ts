@@ -1,5 +1,6 @@
 import type { BannerId } from "../banners/Banner";
 import type { Cart, CartLine } from "../domain/Cart";
+import { cartSavings } from "./cartSavings";
 import { type CartItem, cartItems, readCartReply } from "./cartReply";
 
 function lineFrom(item: CartItem): CartLine {
@@ -11,10 +12,11 @@ function lineFrom(item: CartItem): CartLine {
     quantity: item.qty,
     price: item.price,
     regularPrice: item.basePrice,
-    lineTotal: item.totalPrice,
+    lineTotal: item.totalPrice ?? 0,
     soldByWeight,
     weightLb: soldByWeight ? (item.selectedWeight ?? null) : null,
     available: (item.isAvailable ?? true) && !(item.isOOS ?? false),
+    savings: cartSavings(item.savings),
   };
 }
 

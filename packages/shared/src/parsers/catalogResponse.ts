@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Product } from "../domain/Product";
+import { couponIdsOn } from "./couponsFromOffersData";
 import { ProductDocSchema, productFromDoc } from "./productFromDoc";
 
 /** The `{ numFound, docs }` block both search and catalog replies use. */
@@ -21,7 +22,7 @@ export const OffersDataSchema = z
 type OffersData = z.infer<typeof OffersDataSchema>;
 
 function couponIdsFor(upc: string | number, offers: OffersData): string[] {
-  return Object.keys(offers?.upcs[String(upc)]?.offers ?? {});
+  return couponIdsOn(offers?.upcs[String(upc)]?.offers);
 }
 
 export function productsFrom(
