@@ -18,7 +18,7 @@ import {
 const cases: [StoreMcpError, string][] = [
   [
     new NotConnectedError(),
-    "The Star Market extension isn't connected. Open Chrome with the extension installed (see README).",
+    "The Star Market extension isn't connected. Open Chrome with the extension installed. Help: https://github.com/swbehan/star-market-shaws-mcp/blob/main/docs/SETUP.md#troubleshooting",
   ],
   [
     new BridgeBusyError(),
