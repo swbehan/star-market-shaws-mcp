@@ -1,6 +1,6 @@
 {
   "name": "star-market-shaws-mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cart-only MCP server for Star Market (Shaw's planned). Claude fills your cart; you check out.",
   "keywords": [
     "mcp",
