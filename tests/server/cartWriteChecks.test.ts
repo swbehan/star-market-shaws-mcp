@@ -44,7 +44,33 @@ describe("cart writes check the cart first", () => {
     const bridge = new FakeBridge({ cart: async () => cartOf("cart-get") });
     const result = await registry.run("update_cart_item", { product_id: PB, quantity: 2 }, bridge);
     expect(result.text).toBe(
-      `You added ${PB} yourself. Ask the user first, then call again with user_asked: true.`,
+      `The user added ${PB} themselves. Ask them first, then call again with user_asked: true.`,
+    );
+    expect(bridge.calls).toEqual([READ]);
+  });
+
+  it("still refuses a product that isn't in the cart when the user asked", async () => {
+    const { registry } = setup();
+    const bridge = new FakeBridge({ cart: async () => cartOf("cart-get") });
+    const result = await registry.run(
+      "update_cart_item",
+      { product_id: "999", quantity: 2, user_asked: true },
+      bridge,
+    );
+    expect(result.text).toBe("999 isn't in your cart.");
+    expect(bridge.calls).toEqual([READ]);
+  });
+
+  it("still refuses a product on more than one line when the user asked", async () => {
+    const { registry } = setup();
+    const bridge = new FakeBridge({ cart: async () => cartOf("cart-duplicate-lines") });
+    const result = await registry.run(
+      "remove_from_cart",
+      { product_id: PB, user_asked: true },
+      bridge,
+    );
+    expect(result.text).toBe(
+      `${PB} is on 2 lines in your cart. Change it on the store's site; Claude only changes items on one line.`,
     );
     expect(bridge.calls).toEqual([READ]);
   });

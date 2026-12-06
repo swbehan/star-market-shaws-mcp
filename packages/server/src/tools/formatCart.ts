@@ -12,7 +12,7 @@ function weightText(line: CartLine): string {
 function lineText(line: CartLine): string {
   const weight = weightText(line);
   const unavailable = line.available ? "" : " (unavailable)";
-  const who = line.addedBy === "claude" ? "Claude" : "you";
+  const who = line.addedBy === "claude" ? "Claude" : "the user";
   return `${line.name} × ${line.quantity}${weight} — ${money(line.lineTotal)}${unavailable} [id ${line.productId}, added by ${who}]`;
 }
 

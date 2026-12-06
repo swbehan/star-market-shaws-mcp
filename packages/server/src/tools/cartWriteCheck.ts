@@ -16,6 +16,6 @@ export function cartWriteCheck(
   if (lines > 1)
     return `${productId} is on ${lines} lines in your cart. Change it on the store's site; Claude only changes items on one line.`;
   if (!userAsked && !added.has(cart.banner, productId))
-    return `You added ${productId} yourself. Ask the user first, then call again with user_asked: true.`;
+    return `The user added ${productId} themselves. Ask them first, then call again with user_asked: true.`;
   return null;
 }

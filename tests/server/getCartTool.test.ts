@@ -24,7 +24,7 @@ describe("get_cart", () => {
       new FakeBridge({ cart: async () => cartOf("cart-get") }),
     );
     expect(result.text).toContain(
-      `Signature SELECT Peanut Butter Chunky - 28 Oz × 1 — $3.49 [id ${PB}, added by you]`,
+      `Signature SELECT Peanut Butter Chunky - 28 Oz × 1 — $3.49 [id ${PB}, added by the user]`,
     );
     expect(result.text).toContain(
       `Dietz & Watson Oven Roasted Homestyle Turkey Breast × 5 (~1.25 lb, sold by weight) — $12.49 [id ${TURKEY}, added by Claude]`,

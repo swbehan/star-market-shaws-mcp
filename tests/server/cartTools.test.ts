@@ -53,7 +53,7 @@ describe("update_cart_item and remove_from_cart", () => {
     ] as const) {
       const result = await registry.run(tool, input, bridge);
       expect(result.text).toBe(
-        `You added ${PB} yourself. Ask the user first, then call again with user_asked: true.`,
+        `The user added ${PB} themselves. Ask them first, then call again with user_asked: true.`,
       );
     }
     expect(bridge.calls).toEqual([READ, READ]);
