@@ -33,3 +33,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsx scripts/checkPackage.ts
+
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check commit subjects
+        shell: bash
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git log --format=%s --no-merges "origin/$BASE_REF..HEAD" | npx tsx scripts/release/checkCommits.ts
