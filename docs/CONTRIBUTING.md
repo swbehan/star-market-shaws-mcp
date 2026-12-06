@@ -57,7 +57,17 @@ number; from 1.0 on, the major number.
 
 ## Releases
 
-Releases are automatic, from `.github/workflows/release.yml` on every push to `main`:
+Releases are automatic, from `.github/workflows/release.yml` on every push to `main`. The
+repository needs these settings first:
+
+- An `NPM_TOKEN` repository secret, until the move to
+  [trusted publishing](#moving-from-the-npm-token-to-trusted-publishing).
+- **Settings** → **Actions** → **General** → **Allow GitHub Actions to create and approve
+  pull requests**, so the workflow can open the release pull request.
+- **Private vulnerability reporting** turned on in the repository's security settings, so
+  the reporting steps in [SECURITY.md](../SECURITY.md) work.
+
+How a release goes:
 
 1. When `main` has new `feat`, `fix` or `perf` commits since the last `v*` tag, the
    workflow opens or updates one release pull request on the branch `release/next`. It

@@ -12,11 +12,12 @@ to it through a small MCP server on your computer. No passwords, no cloud servic
 You need Chrome, Claude Code and a Star Market account.
 
 1. Check that `node -v` says 22 or newer.
-2. Run `npx star-market-shaws-mcp extension-path`. In Chrome, open `chrome://extensions`,
-   turn on **Developer mode**, click **Load unpacked** and pick the folder it printed.
+2. Run `npx -y star-market-shaws-mcp extension-path`. In Chrome, open
+   `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the
+   folder it printed.
 3. Run `claude mcp add star-market -- npx -y star-market-shaws-mcp`
-4. Start Claude Code, then click the extension's toolbar icon. It should say
-   "Connected to Claude Code".
+4. Start Claude Code, then click the extension's toolbar icon (puzzle-piece menu, or pin
+   it). It should say "Connected to Claude Code".
 5. Log in at [starmarket.com](https://www.starmarket.com/) in that Chrome, and leave the tab
    open.
 6. Ask Claude: "Check my Star Market connection, then find the cheapest bananas per pound."
@@ -74,7 +75,7 @@ items and clip the matching coupons.
 | [docs/ADDING-A-STORE.md][adding-store] | Step by step: a new store, or turning one on                                    |
 | [docs/api-notes.md][api-notes]         | The store website's own requests, as recorded                                   |
 | [CHANGELOG.md][changelog]              | What changed in each release                                                    |
-| [SECURITY.md][security]                | How to report a security problem                                                |
+| [SECURITY.md][security]                | How to report a security problem, and the local connection's known limits       |
 | [AGENTS.md][agents]                    | Code rules, and what this server must never do                                  |
 
 ## Known limitations and future work
