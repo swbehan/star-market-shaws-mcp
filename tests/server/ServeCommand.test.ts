@@ -2,7 +2,7 @@ import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { describe, expect, it } from "vitest";
 import { ServeCommand } from "../../packages/server/src/cli/ServeCommand";
 
-function setup() {
+function setup(closeAdapter: () => Promise<void> = async () => undefined) {
   const events: string[] = [];
   const logs: string[] = [];
   let close!: () => void;
@@ -20,7 +20,10 @@ function setup() {
     connect: async (t: Transport) => {
       events.push(t === transport ? "connect" : "connect-wrong-transport");
     },
-    close: async () => void events.push("close"),
+    close: async () => {
+      events.push("close");
+      await closeAdapter();
+    },
   };
   const command = new ServeCommand(bridge, adapter, (line) => logs.push(line), {
     transport: () => transport,
@@ -51,5 +54,15 @@ describe("ServeCommand", () => {
     await run;
     expect(events).toEqual(["start", "connect", "close", "stop"]);
     expect(logs).toContain("Claude Code closed the connection; stopping.");
+  });
+
+  it("still frees the bridge when closing the adapter throws", async () => {
+    const { command, events, close } = setup(async () => {
+      throw new Error("adapter close failed");
+    });
+    const run = command.run();
+    close();
+    await expect(run).rejects.toThrow("adapter close failed");
+    expect(events).toEqual(["start", "connect", "close", "stop"]);
   });
 });

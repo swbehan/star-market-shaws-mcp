@@ -28,8 +28,11 @@ export class ServeCommand implements Command {
     else this.log(`Waiting for the Chrome extension on 127.0.0.1:${this.bridge.port()}.`);
     await this.adapter.connect(this.stdio.transport());
     await this.stdio.closed;
-    await this.adapter.close();
-    await this.bridge.stop();
+    try {
+      await this.adapter.close();
+    } finally {
+      await this.bridge.stop();
+    }
     this.log("Claude Code closed the connection; stopping.");
     return 0;
   }
