@@ -6,7 +6,7 @@ Every release, newest first. Written by the release workflow.
 
 ### Fixes
 
-- send a real service type to the cart service
+- Reading and adding to the cart work again after you visit the coupons page.
 
 ## 0.1.0 - 2026-12-06
 
