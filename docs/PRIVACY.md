@@ -46,12 +46,19 @@ extension. None of these go to Claude or the server.
 
 - Your password. You log in on the store's site yourself.
 - Your home address or ZIP code. The store you already chose on your account is used.
-- The server writes one file, `added-items.json` in the
-  [config folder](SETUP.md#the-config-folder), readable only by you. It lists the product ids Claude added
-  to each store's cart, like `{"starmarket":["970004172"]}`, so Claude can tell its items
-  from yours. Nothing else.
-- No logs with personal data, no telemetry, no analytics. The only network traffic is between your browser and the store's website,
-  plus the local `127.0.0.1` connection between the extension and the server.
+- The server writes two things in the [config folder](SETUP.md#the-config-folder), and
+  nothing else:
+  - `added-items.json`, readable only by you. It lists the product ids Claude added to
+    each store's cart, like `{"starmarket":["970004172"]}`, so Claude can tell its items
+    from yours.
+  - `extension/`, a copy of the Chrome extension, written when you run `extension-path`.
+- No logs with personal data, no telemetry, no analytics. The extension talks only to the
+  store's website, from your store tab, and to the server over the local `127.0.0.1`
+  connection. The server talks only to Claude Code and the extension. A program already
+  on your computer can pose as either end; see
+  [Known limitations](../SECURITY.md#known-limitations).
+- When Claude Code starts the server, `npx` contacts the npm registry
+  (`registry.npmjs.org` unless you set another) to check for a newer version. That is npm, not this server.
 
 ## Extension permissions
 

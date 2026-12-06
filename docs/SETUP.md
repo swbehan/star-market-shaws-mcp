@@ -16,13 +16,15 @@ doesn't work. The short version is the quick start in the [README](../README.md)
 1. **Load the extension.** Run:
 
    ```sh
-   npx star-market-shaws-mcp extension-path
+   npx -y star-market-shaws-mcp extension-path
    ```
 
-   It prints the folder of the Chrome extension that ships in the package. In Chrome, open
+   It copies the Chrome extension that ships in the package into the
+   [config folder](#the-config-folder) and prints that folder's path. In Chrome, open
    `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick that
-   folder. The extension is called "Star Market for Claude". Pin it to the toolbar if you
-   want to see its status at a glance.
+   folder. It's usually inside a hidden folder, so in the folder picker press Cmd+Shift+G
+   (macOS) or Ctrl+L (Linux) and paste the path. The extension is called "Star Market for Claude".
+   Pin it to the toolbar (puzzle-piece menu) if you want to see its status at a glance.
 
 2. **Add the server to Claude Code:**
 
@@ -52,19 +54,25 @@ page and reads the results the page loads. It reuses that tab.
 ## How the extension connects
 
 There is no pairing code to copy and no token to keep. The extension connects on its own
-to the server on `127.0.0.1` port 47823, and retries every 30 seconds. The server accepts
-only this extension, by its fixed extension ID, and nothing from the internet. Details are
-in [ARCHITECTURE.md](ARCHITECTURE.md#connection-details).
+to the server on `127.0.0.1` port 47823, and retries every 30 seconds. The server turns
+away web pages, other browser extensions and other computers. It can't tell the extension
+from another program on your computer that pretends to be it; see
+[Known limitations](../SECURITY.md#known-limitations). More details are in
+[ARCHITECTURE.md](ARCHITECTURE.md#connection-details).
 
 ## The config folder
 
-The server keeps one small file in `~/.config/star-market-shaws-mcp/`, or in
+The server keeps its files in `~/.config/star-market-shaws-mcp/`, or in
 `$XDG_CONFIG_HOME/star-market-shaws-mcp/` if you set `XDG_CONFIG_HOME`:
 
 - `added-items.json`: which cart items Claude added, so it can tell them from yours.
   [PRIVACY.md](PRIVACY.md#what-is-never-asked-for-or-stored) says exactly what is in it.
+- `extension/`: the copy of the Chrome extension that you load in Chrome. Each
+  `extension-path` run replaces it with the copy from the installed package.
 
-You can delete the folder any time. Claude then treats every cart item as yours.
+You can delete `added-items.json` any time. Claude then treats every cart item as yours.
+If you delete `extension/`, Chrome can't load the extension until you run
+`extension-path` again.
 
 ## Read-only mode
 
@@ -88,15 +96,25 @@ Any other value leaves read-only mode off, and the server prints a warning that 
 
 ## Updating
 
-`npx` keeps a copy of the package and may not fetch a new version on its own.
+The server updates itself: each time Claude Code starts it, `npx` checks npm for a newer
+version and installs it. The extension doesn't. When a new version is out (see the
+[changelog](../CHANGELOG.md)):
 
-1. Run `npx -y star-market-shaws-mcp@latest --version` to get the newest version and see
-   its number.
-2. Run `npx -y star-market-shaws-mcp@latest extension-path`. If the folder is the one you
-   loaded, press the reload button on the extension's card in `chrome://extensions`. If
-   it's a different folder, remove the extension and **Load unpacked** the new folder.
-3. Check that the version on the extension's card matches the number from step 1.
-4. Restart Claude Code.
+1. Run `npx -y star-market-shaws-mcp extension-path`. It installs the new version too, and
+   copies its extension over the old one in the same folder.
+2. In `chrome://extensions`, press the reload button on the extension's card.
+3. Restart Claude Code if it's open, so the server is the new version as well.
+4. Check that the version on the card matches `npx -y star-market-shaws-mcp --version`.
+
+To stay on one version instead, add the server with that version pinned:
+
+```sh
+claude mcp add star-market -- npx -y star-market-shaws-mcp@0.1.0
+```
+
+Load the extension from `npx -y star-market-shaws-mcp@0.1.0 extension-path` too, so it
+matches. To move to another version, run `claude mcp remove star-market` and add it
+again with the new number.
 
 ## Uninstalling
 

@@ -75,7 +75,8 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
 
 - The server listens on `127.0.0.1` only and accepts only the origin
   `chrome-extension://agloejpmcenipjbbcgnmhlalcammhcgm`. The extension's ID is fixed by
-  the public `key` in its manifest.
+  the public `key` in its manifest. What this check does and doesn't stop is in
+  [Known limitations](../SECURITY.md#known-limitations).
 - The server exits when Claude Code closes its stdin, so the port is free for the next
   session.
 - Only one server can own the port. A second Claude Code session reports
