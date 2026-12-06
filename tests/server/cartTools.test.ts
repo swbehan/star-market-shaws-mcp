@@ -36,6 +36,17 @@ describe("get_cart", () => {
     expect(data.lines.map((line) => line.addedBy)).toEqual(["user", "claude"]);
   });
 
+  it("shows coupon and promotion savings under their line", async () => {
+    const { registry } = setup();
+    const result = await registry.run(
+      "get_cart",
+      {},
+      new FakeBridge({ cart: async () => cartOf("cart-coupons") }),
+    );
+    expect(result.text).toContain("\n  coupon: $8.09 each −$2.00 (clipped — coupon 95462954)\n");
+    expect(result.text).toContain("\n  promotion: 10% Off Basket −$0.81\n");
+  });
+
   it("says when the cart is empty", async () => {
     const { registry } = setup();
     const result = await registry.run(

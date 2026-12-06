@@ -18,6 +18,8 @@ describe("tools", () => {
       ["add_to_cart", true],
       ["update_cart_item", true],
       ["remove_from_cart", true],
+      ["list_coupons", false],
+      ["clip_coupons", true],
     ]);
   });
 
