@@ -7,3 +7,5 @@ recon/
 .DS_Store
 spike/
 *.pem
+packages/server/README.md
+packages/server/LICENSE

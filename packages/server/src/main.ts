@@ -7,16 +7,18 @@ import { BridgeServer } from "./bridge/BridgeServer";
 import type { Command } from "./cli/Command";
 import { AddedItemsStore } from "./config/AddedItemsStore";
 import { configDir } from "./config/configDir";
+import { packageVersion } from "./config/packageVersion";
 import { readOnlyFromEnv } from "./config/readOnlyFromEnv";
 import { CommandRouter } from "./cli/CommandRouter";
 import { ExtensionPathCommand } from "./cli/ExtensionPathCommand";
 import { HelpCommand } from "./cli/HelpCommand";
 import { ServeCommand } from "./cli/ServeCommand";
+import { VersionCommand } from "./cli/VersionCommand";
 import { McpServerAdapter } from "./mcp/McpServerAdapter";
 import { PlanMyOrderPrompt } from "./prompts/PlanMyOrderPrompt";
 import { createToolRegistry } from "./tools/createToolRegistry";
 
-const VERSION = "0.1.0";
+const VERSION = packageVersion(new URL("../package.json", import.meta.url));
 const out = (line: string) => process.stdout.write(`${line}\n`);
 const log = (line: string) => process.stderr.write(`[star-market-shaws-mcp] ${line}\n`);
 
@@ -41,6 +43,7 @@ const commands: Command[] = [
     }),
   }),
   new ExtensionPathCommand(extensionFolder, out),
+  new VersionCommand(VERSION, out),
 ];
 const help = new HelpCommand(() => commands, out);
 const code = await new CommandRouter(commands, help, "serve").run(process.argv.slice(2));
