@@ -10,11 +10,14 @@ Everything a tool returns, and nothing else:
   unit price, sold-by-weight and average weight, stock, aisle, purchase limit, linked
   coupon ids.
 - Cart: for each line the product id, UPC, name, quantity, price, regular price, line
-  total, sold-by-weight and estimated weight, whether it's available, and whether Claude
-  or you added it; plus the store's totals (regular, savings, estimated, with fees).
+  total, sold-by-weight and estimated weight, whether it's available, whether Claude
+  or you added it, and its savings (each with the coupon or promotion id, kind `coupon` or
+  `promotion`, text, amount, and whether it's clipped); plus the store's totals (regular,
+  savings, estimated, with fees).
 - Coupons: coupon id, name, description, value text, program (manufacturer, store or
   "for U"), end date, minimum quantity, whether it's clipped, and the ids of the products
-  it covers. A clip result says clipped, already clipped, refused (with the store's
+  it covers. "for U" coupons are personalized by the store, so which ones you see says a
+  little about what you buy. A clip result says clipped, already clipped, refused (with the store's
   reason) or not in the cart.
 - Connection status: whether the extension is connected, which site (Star Market or
   Shaw's), your store's public town name, and whether you're logged in.
