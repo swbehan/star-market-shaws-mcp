@@ -26,7 +26,7 @@ const adapter = new McpServerAdapter(
   createToolRegistry({ readOnly, added }),
   bridge,
   { name: "star-market-shaws-mcp", version: VERSION },
-  [new PlanMyOrderPrompt()],
+  [new PlanMyOrderPrompt(readOnly)],
 );
 const extensionFolder = fileURLToPath(new URL("./extension/", import.meta.url));
 
