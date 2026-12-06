@@ -11,6 +11,7 @@ import { ExtensionPathCommand } from "./cli/ExtensionPathCommand";
 import { HelpCommand } from "./cli/HelpCommand";
 import { ServeCommand } from "./cli/ServeCommand";
 import { McpServerAdapter } from "./mcp/McpServerAdapter";
+import { PlanMyOrderPrompt } from "./prompts/PlanMyOrderPrompt";
 import { createToolRegistry } from "./tools/createToolRegistry";
 
 const VERSION = "0.1.0";
@@ -21,10 +22,12 @@ const bridge = new BridgeServer({ port: BRIDGE_PORT, allowedOrigin: EXTENSION_OR
 const readOnly = process.env.STORE_MCP_READ_ONLY === "1";
 if (readOnly) log("Read-only mode: cart changes are off.");
 const added = new AddedItemsStore(join(configDir(process.env, homedir()), "added-items.json"), log);
-const adapter = new McpServerAdapter(createToolRegistry({ readOnly, added }), bridge, {
-  name: "star-market-shaws-mcp",
-  version: VERSION,
-});
+const adapter = new McpServerAdapter(
+  createToolRegistry({ readOnly, added }),
+  bridge,
+  { name: "star-market-shaws-mcp", version: VERSION },
+  [new PlanMyOrderPrompt()],
+);
 const extensionFolder = fileURLToPath(new URL("./extension/", import.meta.url));
 
 const commands: Command[] = [
