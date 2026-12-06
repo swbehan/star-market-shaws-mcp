@@ -9,6 +9,7 @@ import { AddedItemsStore } from "./config/AddedItemsStore";
 import { configDir } from "./config/configDir";
 import { packageVersion } from "./config/packageVersion";
 import { readOnlyFromEnv } from "./config/readOnlyFromEnv";
+import { replaceFolder } from "./config/replaceFolder";
 import { CommandRouter } from "./cli/CommandRouter";
 import { ExtensionPathCommand } from "./cli/ExtensionPathCommand";
 import { HelpCommand } from "./cli/HelpCommand";
@@ -25,14 +26,15 @@ const log = (line: string) => process.stderr.write(`[star-market-shaws-mcp] ${li
 const bridge = new BridgeServer({ port: BRIDGE_PORT, allowedOrigin: EXTENSION_ORIGIN });
 const readOnly = readOnlyFromEnv(process.env.STORE_MCP_READ_ONLY, log);
 if (readOnly) log("Read-only mode: cart changes and coupon clipping are off.");
-const added = new AddedItemsStore(join(configDir(process.env, homedir()), "added-items.json"), log);
+const config = configDir(process.env, homedir());
+const added = new AddedItemsStore(join(config, "added-items.json"), log);
 const adapter = new McpServerAdapter(
   createToolRegistry({ readOnly, added }),
   bridge,
   { name: "star-market-shaws-mcp", version: VERSION },
   [new PlanMyOrderPrompt(readOnly)],
 );
-const extensionFolder = fileURLToPath(new URL("./extension/", import.meta.url));
+const bundledExtension = fileURLToPath(new URL("./extension/", import.meta.url));
 
 const commands: Command[] = [
   new ServeCommand(bridge, adapter, log, {
@@ -42,7 +44,7 @@ const commands: Command[] = [
       process.stdin.once("close", resolve);
     }),
   }),
-  new ExtensionPathCommand(extensionFolder, out),
+  new ExtensionPathCommand(bundledExtension, join(config, "extension"), replaceFolder, out),
   new VersionCommand(VERSION, out),
 ];
 const help = new HelpCommand(() => commands, out);
