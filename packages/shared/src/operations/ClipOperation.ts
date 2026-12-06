@@ -31,7 +31,8 @@ function batches(ids: string[]): string[][] {
 /**
  * Clips coupons to the account, but only ones that cover a product in the cart, and one
  * paced request at a time. A coupon's link to the cart comes from the product data: the
- * cart itself lists only coupons that are clipped already.
+ * cart itself lists only coupons that are clipped already. The coupon list (for clipped
+ * state and program) is read only when some requested coupon is linked.
  */
 export class ClipOperation implements Operation<Params, ClipResult[]> {
   readonly name = "clip";
@@ -47,7 +48,9 @@ export class ClipOperation implements Operation<Params, ClipResult[]> {
     requireCouponClient(ctx);
     const deps: CartCallDeps = { guard: this.guard, runtime, name: this.name };
     const linked = await this.cartCoupons(deps, ctx);
-    const listed = new Map((await this.coupons.run(ctx, {}, runtime)).map((c) => [c.id, c]));
+    const listed = params.couponIds.some((id) => linked.has(id))
+      ? new Map((await this.coupons.run(ctx, {}, runtime)).map((c) => [c.id, c]))
+      : new Map<string, Coupon>();
     const results: ClipResult[] = [];
     for (const couponId of params.couponIds) {
       const coupon = linked.get(couponId);
