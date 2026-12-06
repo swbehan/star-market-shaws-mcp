@@ -7,11 +7,11 @@ const STEPS = [
   "Call get_cart first, and treat what is already in it as owned.",
   "Call search_products for each ingredient and pick by unit price, in stock.",
   "Call list_coupons with the chosen product IDs, and prefer products whose coupon makes them cheaper.",
-  "Call estimate_order with the chosen items and coupons. Show the proposed cart with the breakdown: regular total, member savings, coupon savings, estimated total, and the coupons that are not counted. Store-wide promotions show up only in the store's cart. Flag it if the estimate is over budget.",
-  "Stop and wait for the user's yes. Do not add anything before then.",
+  "Call estimate_order with the chosen items and coupons. Show the proposed cart with the breakdown: regular total, member savings, coupon savings, estimated total, and the coupons that are not counted. Store-wide promotions show up only in the store's cart. Flag it if the estimate is over budget. estimate_order takes up to 30 items per call.",
+  "Stop and wait for the user's yes. Do not call add_to_cart or clip_coupons before then.",
   "Call add_to_cart for each item.",
-  "Call clip_coupons for the coupons that match the items you added. Clipping is paced about one coupon per second.",
-  "Call get_cart again and present the store's final numbers. Say that this never checks out: the user reviews the cart and checks out on the store's site.",
+  "Call clip_coupons for the coupons that match the items you added. Clip in batches of up to 10 coupon IDs. Clipping is paced about one coupon per second.",
+  "Call get_cart again and present the store's final numbers as the same breakdown: regular total, member savings, coupon savings, estimated total. Say that this never checks out: the user reviews the cart and checks out on the store's site. End with the breakdown.",
 ];
 
 /** Walks Claude through planning a grocery order and filling the cart after the user approves it. */
