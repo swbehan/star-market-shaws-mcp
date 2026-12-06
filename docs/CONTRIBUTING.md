@@ -60,8 +60,8 @@ number; from 1.0 on, the major number.
 Releases are automatic, from `.github/workflows/release.yml` on every push to `main`. The
 repository needs these settings first:
 
-- An `NPM_TOKEN` repository secret, until the move to
-  [trusted publishing](#moving-from-the-npm-token-to-trusted-publishing).
+- A trusted publisher on npmjs.com for this repository and `release.yml` (see
+  [Trusted publishing](#trusted-publishing)). No npm token is stored anywhere.
 - **Settings** → **Actions** → **General** → **Allow GitHub Actions to create and approve
   pull requests**, so the workflow can open the release pull request.
 - **Private vulnerability reporting** turned on in the repository's security settings, so
@@ -85,17 +85,16 @@ How a release goes:
 The workflow never publishes `0.0.0`. If two pushes to `main` land close together, the
 tag may point at the later commit.
 
-### Moving from the npm token to trusted publishing
+### Trusted publishing
 
-The first publish uses an `NPM_TOKEN` repository secret. After it, switch to trusted
-publishing once:
+The release workflow publishes through npm's trusted publishing (OpenID Connect), so no
+npm token is stored. The trusted publisher on npmjs.com (package → **Settings** →
+**Trusted publishing**) names the repository `swbehan/star-market-shaws-mcp` and the
+workflow `release.yml`, with direct publishing allowed. The package's publishing access
+requires two-factor authentication and refuses tokens that bypass it. If you rename
+`release.yml`, update the trusted publisher too.
 
-1. On npmjs.com, open the package → **Settings** → **Trusted publishing** → **GitHub
-   Actions**.
-2. Enter the repository `swbehan/star-market-shaws-mcp` and the workflow `release.yml`.
-3. Delete the `NPM_TOKEN` secret from the GitHub repository.
-4. Remove the `NODE_AUTH_TOKEN` line (and its `env:`) from the "Publish to npm" step in
-   `release.yml`.
+0.1.0 was published by hand, so it has no provenance; every later version has it.
 
 ## Layout
 
