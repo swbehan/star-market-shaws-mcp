@@ -1,5 +1,6 @@
 const HEADING = "# Changelog";
 
+/** Inserts the version's section above the newest existing one, below the heading and any intro. */
 export function prependChangelog(
   changelog: string,
   version: string,
@@ -7,9 +8,11 @@ export function prependChangelog(
   notes: string,
 ): string {
   const body = changelog.startsWith(HEADING) ? changelog.slice(HEADING.length) : `\n${changelog}`;
-  const rest = body.replace(/^\s+/, "");
-  const section = `## ${version} - ${date}\n\n${notes.trimEnd()}\n`;
-  return `${HEADING}\n\n${section}${rest ? `\n${rest}` : ""}`;
+  const firstSection = body.search(/^## /m);
+  const intro = firstSection < 0 ? body : body.slice(0, firstSection);
+  const older = firstSection < 0 ? "" : body.slice(firstSection);
+  const blocks = [HEADING, intro.trim(), `## ${version} - ${date}`, notes.trim(), older.trim()];
+  return `${blocks.filter((block) => block !== "").join("\n\n")}\n`;
 }
 
 export function changelogSection(changelog: string, version: string): string | null {

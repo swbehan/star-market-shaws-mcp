@@ -70,6 +70,22 @@ describe("changelog", () => {
     expect(changelogSection(text, "0.1.0")).toBe("### Fixes\n\n- b");
     expect(changelogSection(text, "0.3.0")).toBeNull();
   });
+
+  it("keeps intro text above the new section and older sections below it", () => {
+    const intro = "# Changelog\n\nEvery release, newest first.\n";
+    const older = prependChangelog(intro, "0.1.0", "2026-12-07", "### Fixes\n\n- b\n");
+    expect(older).toBe(
+      "# Changelog\n\nEvery release, newest first.\n\n## 0.1.0 - 2026-12-07\n\n### Fixes\n\n- b\n",
+    );
+    const text = prependChangelog(older, "0.2.0", "2026-12-08", "### Features\n\n- a\n");
+    expect(text).toBe(
+      "# Changelog\n\nEvery release, newest first.\n\n" +
+        "## 0.2.0 - 2026-12-08\n\n### Features\n\n- a\n\n" +
+        "## 0.1.0 - 2026-12-07\n\n### Fixes\n\n- b\n",
+    );
+    expect(changelogSection(text, "0.2.0")).toBe("### Features\n\n- a");
+    expect(changelogSection(text, "0.1.0")).toBe("### Fixes\n\n- b");
+  });
 });
 
 describe("releaseAction", () => {
