@@ -41,6 +41,7 @@ describe("CouponsOperation", () => {
     expect(request!.url.pathname).toBe("/abs/pub/xapi/offers/companiongalleryoffer");
     expect(request!.url.searchParams.get("storeId")).toBe("9001");
     expect(request!.url.searchParams.get("rand")).toMatch(/^\d+$/);
+    expect([...request!.url.searchParams.keys()].sort()).toEqual(["rand", "storeId"]);
     expect(request!.headers).toEqual({
       Authorization: `Bearer ${FAKE_SECRETS.shopToken}`,
       "X-SWY_API_KEY": "emjou",

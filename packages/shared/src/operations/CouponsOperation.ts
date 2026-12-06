@@ -22,7 +22,6 @@ export class CouponsOperation extends DirectOperation<Params, Coupon[]> {
     const url = new URL(GALLERY_PATH, ctx.banner.homeUrl);
     url.searchParams.set("storeId", ctx.storeId);
     url.searchParams.set("rand", String(Date.now()));
-    url.searchParams.set("includeRedmBonusPathFPOffers", "true");
     return { method: "GET", url, headers: j4uHeaders(ctx, "list") };
   }
 

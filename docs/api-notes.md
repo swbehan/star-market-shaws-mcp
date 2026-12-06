@@ -118,6 +118,8 @@ offerPrice, category, startDate, endDate (epoch ms strings), limits, offerPgm, s
   About 385 offers for one store: `offerPgm` `MF` (manufacturer), `SC` (store), `PD`
   (personalized "for U"); `status` `C` clipped, `U` not. **No product or UPC fields**:
   which products a coupon covers comes from product replies.
+  The page also sends `includeRedmBonusPathFPOffers`, but the call works without it: the
+  extension sends only `storeId` and `rand` (Phase 1 read the list with `storeId` alone).
 - **Value text** (`offerPrice`) seen: `$N OFF` / `$N off` (most), `$N.NN each` /
   `$N.NN  Each`, `$N.NN per lb.`, and ones we don't count: `$N REBATE via Venmo or PayPal`,
   `Earn NX Points*`, `N% OFF`, `FREE …`, `Buy N, get N FREE`, `N for $N.NN`, `$N off*`,
