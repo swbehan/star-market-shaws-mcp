@@ -9,6 +9,9 @@ export type EstimateLine = {
   member: number;
   coupon: { id: string; saving: number } | null;
   notCounted: { id: string; why: string }[];
+  /** Set on items sold by the pound: priced at this average weight, the real one varies. */
+  estimatedWeightLb: number | null;
+  /** Why the line is left out of the totals, such as "out of stock". */
   note: string | null;
 };
 
@@ -46,6 +49,10 @@ function savingFor(product: Product, coupon: Coupon, quantity: number): Counted 
   return { id: coupon.id, saving };
 }
 
+function weightOf(product: Product, quantity: number): number | null {
+  return product.averageWeightLb === null ? null : cents(product.averageWeightLb * quantity);
+}
+
 function lineFor(product: Product, quantity: number, coupons: Coupon[]): EstimateLine {
   const line: EstimateLine = {
     productId: product.id,
@@ -55,6 +62,7 @@ function lineFor(product: Product, quantity: number, coupons: Coupon[]): Estimat
     member: product.price * quantity,
     coupon: null,
     notCounted: [],
+    estimatedWeightLb: product.soldByWeight ? weightOf(product, quantity) : null,
     note: product.inStock ? null : "out of stock",
   };
   if (!product.inStock) return line;

@@ -6,12 +6,15 @@ const CLOSING =
   "Estimate from current prices and the coupons above. Store-wide promotions (like basket discounts) appear only once items are in the cart; get_cart shows the store's final totals.";
 
 function lineText(line: EstimateLine): string {
-  const parts = [`${line.quantity} × ${line.name}: ${money(line.member)}`];
+  const item = `${line.quantity} × ${line.name}`;
+  if (line.note) return `${item}: ${line.note}, not in totals [id ${line.productId}]`;
+  const parts = [`${item}: ${money(line.member)}`];
+  if (line.estimatedWeightLb !== null)
+    parts.push(`priced at the average weight, ~${line.estimatedWeightLb} lb`);
   if (line.regular !== line.member) parts.push(`regular ${money(line.regular)}`);
   if (line.coupon) parts.push(`coupon ${line.coupon.id} saves ${money(line.coupon.saving)}`);
   for (const skipped of line.notCounted)
     parts.push(`coupon ${skipped.id} not counted: ${skipped.why}`);
-  if (line.note) parts.push(line.note.toUpperCase());
   return `${parts.join(" · ")} [id ${line.productId}]`;
 }
 

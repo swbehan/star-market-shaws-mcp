@@ -112,8 +112,10 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
 - `RequestGuard` refuses every path under `/j4u/` except `POST .../j4u/api/offers/clip`.
 - `estimate_order` is a pure calculator in the server (`estimateOrder`). It takes the
   items and coupons from product data, counts each item's best coupon, and lists coupons
-  whose value it can't read exactly as not counted. It writes nothing. The store's cart
-  totals are the final numbers.
+  whose value it can't read exactly as not counted. An item sold by the pound is priced at
+  its average weight, and the line says so; an out-of-stock item is shown without a price
+  and left out of the totals. It writes nothing. The store's cart totals are the final
+  numbers.
 
 ## Prompts
 

@@ -129,6 +129,13 @@ describe("estimateOrder", () => {
     const c = coupon({ value: "$0.50 per lb." });
     const e = estimateOrder(order(1), { products: [p], coupons: [c] });
     expect(e.lines[0]?.coupon).toEqual({ id: "c1", saving: 1 });
+    expect(e.lines[0]?.estimatedWeightLb).toBe(2);
+    expect(e.lines[0]?.note).toBeNull();
+  });
+
+  it("has no estimated weight on an item sold by the piece", () => {
+    const e = estimateOrder(order(), { products: [product()], coupons: [] });
+    expect(e.lines[0]?.estimatedWeightLb).toBeNull();
   });
 
   it("does not count a coupon text it cannot read", () => {
@@ -152,5 +159,21 @@ describe("formatEstimate", () => {
         "Estimate from current prices and the coupons above. Store-wide promotions (like basket discounts) appear only once items are in the cart; get_cart shows the store's final totals.",
       ),
     ).toBe(true);
+  });
+});
+
+describe("formatEstimate lines", () => {
+  it("says a per-pound line is priced at the average weight", () => {
+    const p = product({ soldByWeight: true, averageWeightLb: 1.25 });
+    const text = formatEstimate(estimateOrder(order(2), { products: [p], coupons: [] }));
+    expect(text).toContain("priced at the average weight, ~2.5 lb");
+  });
+
+  it("shows an out-of-stock line without a price, and says it's not in the totals", () => {
+    const p = product({ inStock: false });
+    const line = formatEstimate(estimateOrder(order(), { products: [p], coupons: [] })).split(
+      "\n",
+    )[0];
+    expect(line).toBe("2 × Cheese: out of stock, not in totals [id 1]");
   });
 });
