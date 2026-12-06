@@ -150,7 +150,10 @@ false`). One test product had 19 offers and one real coupon. Only `isClippable: 
   `offerId`, `programCode` (`MF`/`SC`/`PD` for coupons, others such as `SPD` for
   store-wide promotions like "10% Off Basket"), `discountAmount` (for the whole line),
   `displayOfferTxt`, `discountMessage`, `isClippable`, `clipIds` (`["Once Per Offer",
-<clipId>]` when clipped). The cart's totals already include them. **A clippable coupon
+<clipId>]` when clipped; the other entries are usage limits such as `Once Per Transaction`
+  or `No Limit`, and only an all-digit entry is a clip id). The server counts a saving as a
+  coupon only when its program is `MF`/`SC`/`PD` and `isClippable` is true; anything else is
+  a promotion. The cart's totals already include them. **A clippable coupon
   that isn't clipped yet does not appear in `savings[]`**, so the cart can't be used to
   find coupons to clip.
 - Fixtures: `coupons-gallery.json` (10 offers: every program, clipped and not, each value

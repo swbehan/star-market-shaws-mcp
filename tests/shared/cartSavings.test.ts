@@ -47,12 +47,37 @@ describe("cartFromReply savings", () => {
       programCode: "PD",
       displayOfferTxt: "Member 55512345678",
       discountAmount: 1,
+      isClippable: true,
       clipIds: ["Once Per Offer", "1000000000001"],
     };
     const changed = { ...raw, carts: [{ cartItemsList: [{ ...item, savings: [saving] }] }] };
     expect(cartFromReply(changed, "starmarket").lines[0]?.savings).toEqual([
       { couponId: "1", kind: "coupon", text: "", amount: 1, clipped: true },
     ]);
+  });
+
+  const savingsOf = (saving: Record<string, unknown>) => {
+    const raw = reply("cart-coupons") as { carts: { cartItemsList: Record<string, unknown>[] }[] };
+    const item = raw.carts[0]!.cartItemsList[0]!;
+    const changed = { ...raw, carts: [{ cartItemsList: [{ ...item, savings: [saving] }] }] };
+    return cartFromReply(changed, "starmarket").lines[0]?.savings[0];
+  };
+  const base = { offerId: "1", programCode: "MF", discountAmount: 1 };
+
+  it("calls a saving a coupon only when its program is a coupon's and it can be clipped", () => {
+    expect(savingsOf({ ...base, isClippable: true })?.kind).toBe("coupon");
+    expect(savingsOf({ ...base, isClippable: false })?.kind).toBe("promotion");
+    expect(savingsOf(base)?.kind).toBe("promotion");
+    expect(savingsOf({ ...base, programCode: "SPD", isClippable: true })?.kind).toBe("promotion");
+  });
+
+  it("is clipped only with a real clip id, not a usage limit", () => {
+    const clipped = (clipIds: string[]) =>
+      savingsOf({ ...base, isClippable: true, clipIds })?.clipped;
+    expect(clipped(["Once Per Transaction"])).toBe(false);
+    expect(clipped(["No Limit"])).toBe(false);
+    expect(clipped(["Once Per Offer"])).toBe(false);
+    expect(clipped(["Once Per Transaction", "1000000000001"])).toBe(true);
   });
 
   const withItem = (change: Record<string, unknown>, drop: string[] = []) => {

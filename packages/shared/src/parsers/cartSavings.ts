@@ -10,8 +10,12 @@ const SavingSchema = z.object({
   displayOfferTxt: z.string().optional().nullable(),
   discountMessage: z.string().optional().nullable(),
   discountAmount: z.union([z.number(), z.string()]).transform(Number).refine(Number.isFinite),
+  isClippable: z.boolean().optional().nullable(),
   clipIds: z.array(z.string()).optional().nullable(),
 });
+
+/** Real clip ids are numbers; the list also holds usage limits such as "Once Per Offer" or "No Limit". */
+const CLIP_ID = /^\d+$/;
 
 function safeText(text: string | null | undefined): string {
   const trimmed = (text ?? "").trim();
@@ -28,9 +32,9 @@ export function cartSavings(items: unknown, operation = "cart"): CouponSaving[] 
   if (!parsed.success) throw new ApiChangedError(operation);
   return parsed.data.map((saving) => ({
     couponId: saving.offerId,
-    kind: couponProgram(saving.programCode) ? "coupon" : "promotion",
+    kind: couponProgram(saving.programCode) && saving.isClippable ? "coupon" : "promotion",
     text: safeText(saving.displayOfferTxt || saving.discountMessage),
     amount: saving.discountAmount,
-    clipped: (saving.clipIds ?? []).some((id) => id !== "Once Per Offer"),
+    clipped: (saving.clipIds ?? []).some((id) => CLIP_ID.test(id)),
   }));
 }
