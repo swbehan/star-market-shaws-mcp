@@ -61,7 +61,7 @@ describe("get_cart", () => {
     const { registry, store } = setup();
     store.add("starmarket", "555");
     await registry.run("get_cart", {}, new FakeBridge({ cart: async () => cartOf("cart-get") }));
-    expect(store.addedAnywhere("555")).toBe(false);
+    expect(store.has("starmarket", "555")).toBe(false);
   });
 
   it("rejects a cart carrying fields Claude must never see", async () => {

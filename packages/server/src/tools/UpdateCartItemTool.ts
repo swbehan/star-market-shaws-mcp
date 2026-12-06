@@ -2,7 +2,8 @@ import { z } from "zod";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import type { AddedItemsStore } from "../config/AddedItemsStore";
 import { productIdInput, quantityInput, userAskedInput } from "./cartInputs";
-import { changeText, readCart, userItemRefusal } from "./cartResult";
+import { cartWriteCheck } from "./cartWriteCheck";
+import { changeText, readCart } from "./cartResult";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 
@@ -23,7 +24,8 @@ export class UpdateCartItemTool implements Tool<Input> {
   constructor(private readonly added: AddedItemsStore) {}
 
   async execute(input: Input, bridge: ExtensionBridge): Promise<ToolResult> {
-    const refusal = userItemRefusal(this.added, input.product_id, input.user_asked);
+    const current = readCart(await bridge.call("cart", {}), this.added);
+    const refusal = cartWriteCheck(current, input.product_id, input.user_asked, this.added);
     if (refusal) return { text: refusal };
     const params = { productId: input.product_id, quantity: input.quantity };
     const cart = readCart(await bridge.call("cart-update", params), this.added);

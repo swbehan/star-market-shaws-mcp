@@ -12,7 +12,7 @@ describe("AddedItemsStore", () => {
     const reopened = new AddedItemsStore(file, () => {});
     expect(reopened.has("starmarket", "111")).toBe(true);
     expect(reopened.has("shaws", "111")).toBe(false);
-    expect(reopened.addedAnywhere("222")).toBe(true);
+    expect(reopened.has("shaws", "222")).toBe(true);
     expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ starmarket: ["111"], shaws: ["222"] });
   });
 
@@ -30,8 +30,8 @@ describe("AddedItemsStore", () => {
     store.add("shaws", "333");
     store.remove("starmarket", "111");
     store.keepOnly("starmarket", ["999"]);
-    expect(store.addedAnywhere("111")).toBe(false);
-    expect(store.addedAnywhere("222")).toBe(false);
+    expect(store.has("starmarket", "111")).toBe(false);
+    expect(store.has("starmarket", "222")).toBe(false);
     expect(store.has("shaws", "333")).toBe(true);
   });
 
@@ -40,7 +40,7 @@ describe("AddedItemsStore", () => {
     mkdirSync(dir, { recursive: true });
     writeFileSync(file, "not json");
     expect(store.has("starmarket", "111")).toBe(false);
-    expect(store.addedAnywhere("111")).toBe(false);
+    expect(store.has("starmarket", "111")).toBe(false);
     expect(logs).toHaveLength(1);
     store.add("starmarket", "111");
     expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ starmarket: ["111"] });

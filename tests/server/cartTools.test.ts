@@ -7,6 +7,7 @@ import { fixture } from "../fakes/fixtures";
 
 const cartOf = (name: string): Cart => cartFromReply(fixture(name).response, "starmarket");
 const PB = "104100028";
+const READ = { operation: "cart", params: {} };
 const TURKEY = "960129398";
 
 function setup(readOnly = false) {
@@ -45,28 +46,32 @@ describe("add_to_cart", () => {
 describe("update_cart_item and remove_from_cart", () => {
   it("won't touch an item Claude didn't add unless the user asked", async () => {
     const { registry } = setup();
-    const bridge = new FakeBridge();
+    const bridge = new FakeBridge({ cart: async () => cartOf("cart-get") });
     for (const [tool, input] of [
       ["update_cart_item", { product_id: PB, quantity: 2 }],
       ["remove_from_cart", { product_id: PB }],
     ] as const) {
       const result = await registry.run(tool, input, bridge);
       expect(result.text).toBe(
-        `Claude didn't add ${PB}. If it's in the cart, the user put it there: ask them first, then call again with user_asked: true.`,
+        `You added ${PB} yourself. Ask the user first, then call again with user_asked: true.`,
       );
     }
-    expect(bridge.calls).toEqual([]);
+    expect(bridge.calls).toEqual([READ, READ]);
   });
 
   it("changes a user's item when the user asked", async () => {
     const { registry } = setup();
-    const bridge = new FakeBridge({ "cart-update": async () => cartOf("cart-update") });
+    const bridge = new FakeBridge({
+      cart: async () => cartOf("cart-add"),
+      "cart-update": async () => cartOf("cart-update"),
+    });
     const result = await registry.run(
       "update_cart_item",
       { product_id: "970004172", quantity: 2, user_asked: true },
       bridge,
     );
     expect(bridge.calls).toEqual([
+      READ,
       { operation: "cart-update", params: { productId: "970004172", quantity: 2 } },
     ]);
     expect(result.text).toMatch(/^Set 970004172 to 2\./);
@@ -75,12 +80,16 @@ describe("update_cart_item and remove_from_cart", () => {
   it("removes an item Claude added without asking, and forgets it", async () => {
     const { registry, store } = setup();
     store.add("starmarket", "970004172");
-    const bridge = new FakeBridge({ "cart-remove": async () => cartOf("cart-remove") });
+    const bridge = new FakeBridge({
+      cart: async () => cartOf("cart-add"),
+      "cart-remove": async () => cartOf("cart-remove"),
+    });
     const result = await registry.run("remove_from_cart", { product_id: "970004172" }, bridge);
     expect(bridge.calls).toEqual([
+      READ,
       { operation: "cart-remove", params: { productId: "970004172" } },
     ]);
-    expect(store.addedAnywhere("970004172")).toBe(false);
+    expect(store.has("starmarket", "970004172")).toBe(false);
     expect(result.text).toBe("Removed 970004172.\nYour cart is empty.");
   });
 

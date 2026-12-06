@@ -23,10 +23,6 @@ export class AddedItemsStore {
     return (this.load()[banner] ?? []).includes(productId);
   }
 
-  addedAnywhere(productId: string): boolean {
-    return Object.values(this.load()).some((ids) => ids.includes(productId));
-  }
-
   add(banner: BannerId, productId: string): void {
     if (this.has(banner, productId)) return;
     this.save(banner, [...(this.load()[banner] ?? []), productId]);

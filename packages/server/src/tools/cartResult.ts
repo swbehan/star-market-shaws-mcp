@@ -38,13 +38,3 @@ export function changeText(summary: string, cart: Cart, productId: string, asked
       : "";
   return `${summary}${capped}\n${formatCart(cart)}`;
 }
-
-/** Update and remove leave the user's own items alone unless the user asked. */
-export function userItemRefusal(
-  added: AddedItemsStore,
-  productId: string,
-  userAsked: boolean,
-): string | null {
-  if (userAsked || added.addedAnywhere(productId)) return null;
-  return `Claude didn't add ${productId}. If it's in the cart, the user put it there: ask them first, then call again with user_asked: true.`;
-}
