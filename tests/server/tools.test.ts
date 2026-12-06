@@ -134,6 +134,6 @@ describe("tools", () => {
   it("treats a malformed product as a changed site", async () => {
     const bridge = new FakeBridge({ product: async () => ({ nope: true }) });
     const result = await registry.run("get_product", { product_id: "1" }, bridge);
-    expect(result.text).toBe(new ApiChangedError("product").userMessage("Star Market/Shaw's"));
+    expect(result.text).toBe(new ApiChangedError("product").userMessage("Star Market"));
   });
 });

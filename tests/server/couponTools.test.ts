@@ -87,7 +87,7 @@ describe("list_coupons", () => {
   it("treats a malformed reply as a changed site", async () => {
     const bridge = new FakeBridge({ coupons: async () => [{ ...coupon, clipId: "x" }] });
     const result = await registry.run("list_coupons", { query: "dole" }, bridge);
-    expect(result.text).toBe(new ApiChangedError("coupons").userMessage("Star Market/Shaw's"));
+    expect(result.text).toBe(new ApiChangedError("coupons").userMessage("Star Market"));
   });
 });
 
@@ -124,7 +124,7 @@ describe("clip_coupons", () => {
       clip: async () => [{ couponId: "1", outcome: "clipped", clipId: "secret" }],
     });
     const result = await registry.run("clip_coupons", { coupon_ids: ["1"] }, bridge);
-    expect(result.text).toBe(new ApiChangedError("clip").userMessage("Star Market/Shaw's"));
+    expect(result.text).toBe(new ApiChangedError("clip").userMessage("Star Market"));
   });
 
   it("warns that some coupons may be clipped when the call fails partway", async () => {
@@ -135,7 +135,7 @@ describe("clip_coupons", () => {
     });
     const result = await registry.run("clip_coupons", { coupon_ids: ["1"] }, bridge);
     expect(result.text).toBe(
-      `${new NotLoggedInError("https://www.starmarket.com/").userMessage("Star Market/Shaw's")} Some of these coupons may already be clipped; check with list_coupons before trying again.`,
+      `${new NotLoggedInError("https://www.starmarket.com/").userMessage("Star Market")} Some of these coupons may already be clipped; check with list_coupons before trying again.`,
     );
   });
 

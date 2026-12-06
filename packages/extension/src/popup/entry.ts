@@ -1,6 +1,6 @@
 import { PopupView } from "./PopupView";
 
-const STORE_TABS = ["https://www.starmarket.com/*", "https://www.shaws.com/*"];
+const STORE_TABS = ["https://www.starmarket.com/*"];
 
 async function status() {
   const fromBackground = (await chrome.runtime.sendMessage({ kind: "status" })) as {

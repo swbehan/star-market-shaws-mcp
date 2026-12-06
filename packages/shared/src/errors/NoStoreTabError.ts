@@ -4,7 +4,12 @@ import { StoreMcpError } from "./StoreMcpError";
 export class NoStoreTabError extends StoreMcpError {
   readonly code = "no-store-tab";
 
-  userMessage(): string {
-    return "No store tab is open in Chrome. Open starmarket.com or shaws.com, log in, then try again.";
+  /** The home URLs travel over the bridge as the detail, space-separated. */
+  constructor(readonly homeUrls: string[]) {
+    super(homeUrls.join(" "));
+  }
+
+  userMessage(bannerName: string): string {
+    return `No ${bannerName} tab is open in Chrome. Open ${this.homeUrls.join(" or ")}, log in, then try again. This version supports ${bannerName} only.`;
   }
 }

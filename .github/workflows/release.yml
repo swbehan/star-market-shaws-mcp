@@ -1,0 +1,147 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --tags --force
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: plan
+        run: |
+          npx tsx scripts/release/plan.ts > "$RUNNER_TEMP/plan.txt"
+          cat "$RUNNER_TEMP/plan.txt"
+          cat "$RUNNER_TEMP/plan.txt" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: plan
+    if: needs.plan.outputs.action == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --tags --force
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Check the version to publish
+        run: |
+          manifest=$(node -p "require('./packages/server/package.json').version")
+          if [ -z "$VERSION" ] || [ "$VERSION" = "0.0.0" ] || [ "$manifest" != "$VERSION" ]; then
+            echo "Refusing to publish: plan said '$VERSION', package.json says '$manifest'."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - run: npx tsx scripts/checkPackage.ts
+      - run: npx tsx scripts/release/plan.ts --notes "$RUNNER_TEMP/notes.md"
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ "$(npm view "star-market-shaws-mcp@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+            echo "star-market-shaws-mcp@$VERSION is already on npm; skipping publish."
+            exit 0
+          fi
+          npm publish -w packages/server --provenance --access public
+      - name: Create the GitHub Release and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION"
+          --notes-file "$RUNNER_TEMP/notes.md"
+
+  propose:
+    needs: plan
+    if: needs.plan.outputs.action == 'propose'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --tags --force
+      - run: git fetch origin '+refs/heads/release/next:refs/remotes/origin/release/next' || true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: owned
+        run: npx tsx scripts/release/plan.ts --branch-owned >> "$GITHUB_OUTPUT"
+      - id: pr
+        run: |
+          number=$(gh pr list --head release/next --base main --state open --json number --jq '.[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - name: Comment once on the hand-edited release PR
+        if: steps.owned.outputs.owned == 'false' && steps.pr.outputs.number != ''
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+          MESSAGE: New commits are on main since this release PR was edited by hand. Update the notes here, or close this PR and the next push opens a fresh one.
+        run: |
+          if gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qxF "$MESSAGE"; then
+            echo "Already commented on #$PR."
+            exit 0
+          fi
+          gh pr comment "$PR" --body "$MESSAGE"
+      - name: Reset release/next to main and write the release
+        if: steps.owned.outputs.owned == 'true' || steps.pr.outputs.number == ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B release/next "$GITHUB_SHA"
+          npx tsx scripts/release/plan.ts --write
+          npx prettier --write CHANGELOG.md
+          git add CHANGELOG.md packages/server/package.json package-lock.json
+          git commit -m "chore(release): $VERSION"
+          git push --force origin release/next
+      - name: Open or update the release PR
+        if: steps.owned.outputs.owned == 'true' || steps.pr.outputs.number == ''
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          title="chore(release): $VERSION"
+          body="Merging this publishes $VERSION to npm and creates the GitHub Release. Edit CHANGELOG.md here first if the notes need it. Checks don't run on this PR automatically; the release workflow runs them all before it publishes."
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --title "$title" --body "$body"
+          else
+            gh pr create --base main --head release/next --title "$title" --body "$body"
+          fi

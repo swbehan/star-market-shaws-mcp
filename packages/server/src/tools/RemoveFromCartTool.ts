@@ -2,7 +2,8 @@ import { z } from "zod";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import type { AddedItemsStore } from "../config/AddedItemsStore";
 import { productIdInput, userAskedInput } from "./cartInputs";
-import { changeText, inCart, readCart, userItemRefusal } from "./cartResult";
+import { cartWriteCheck } from "./cartWriteCheck";
+import { changeText, inCart, readCart } from "./cartResult";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 
@@ -19,7 +20,8 @@ export class RemoveFromCartTool implements Tool<Input> {
   constructor(private readonly added: AddedItemsStore) {}
 
   async execute(input: Input, bridge: ExtensionBridge): Promise<ToolResult> {
-    const refusal = userItemRefusal(this.added, input.product_id, input.user_asked);
+    const current = readCart(await bridge.call("cart", {}), this.added);
+    const refusal = cartWriteCheck(current, input.product_id, input.user_asked, this.added);
     if (refusal) return { text: refusal };
     const raw = await bridge.call("cart-remove", { productId: input.product_id });
     const cart = readCart(raw, this.added);

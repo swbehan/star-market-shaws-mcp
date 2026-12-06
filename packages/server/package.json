@@ -1,7 +1,18 @@
 {
   "name": "star-market-shaws-mcp",
   "version": "0.0.0",
-  "description": "Cart-only MCP server for Star Market and Shaw's. Your AI fills the cart, you check out.",
+  "description": "Cart-only MCP server for Star Market (Shaw's planned). Claude fills your cart; you check out.",
+  "keywords": [
+    "mcp",
+    "claude",
+    "grocery",
+    "star-market",
+    "albertsons"
+  ],
+  "homepage": "https://github.com/swbehan/star-market-shaws-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/swbehan/star-market-shaws-mcp/issues"
+  },
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -13,12 +24,17 @@
   "engines": {
     "node": ">=22"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/swbehan/star-market-shaws-mcp.git"
   },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "prepack": "cd ../.. && npm run build && cp README.md LICENSE packages/server/"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

@@ -1,11 +1,11 @@
 import type { TabInfo, TabsApi } from "./TabsApi";
 
-/** Matching the host permissions lets us read store tab URLs without the broad "tabs" permission. */
-const STORE_TAB_PATTERNS = ["https://www.starmarket.com/*", "https://www.shaws.com/*"];
-
 export class ChromeTabsApi implements TabsApi {
+  /** Matching the host permissions lets us read store tab URLs without the broad "tabs" permission. */
+  constructor(private readonly storeTabPatterns: string[]) {}
+
   async list(): Promise<TabInfo[]> {
-    const tabs = await chrome.tabs.query({ url: STORE_TAB_PATTERNS });
+    const tabs = await chrome.tabs.query({ url: this.storeTabPatterns });
     return tabs
       .filter((tab) => tab.id !== undefined && tab.url)
       .map((tab) => ({

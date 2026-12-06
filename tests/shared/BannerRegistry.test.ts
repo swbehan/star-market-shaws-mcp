@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { BannerRegistry, InvalidInputError, ShawsBanner, StarMarketBanner } from "@smsmcp/shared";
+import {
+  InvalidInputError,
+  StarMarketBanner,
+  allBanners,
+  storeNames,
+  supportedBanners,
+} from "@smsmcp/shared";
 
-const registry = new BannerRegistry([new StarMarketBanner(), new ShawsBanner()]);
+const registry = allBanners();
 
 describe("BannerRegistry", () => {
   it("finds a banner by host", () => {
@@ -16,6 +22,23 @@ describe("BannerRegistry", () => {
   it("finds a banner by id and rejects unknown ids", () => {
     expect(registry.get("shaws").host).toBe("www.shaws.com");
     expect(() => registry.get("safeway")).toThrow(InvalidInputError);
+  });
+});
+
+describe("supportedBanners", () => {
+  it("enables only Star Market in this version", () => {
+    expect(
+      supportedBanners()
+        .all()
+        .map((b) => b.id),
+    ).toEqual(["starmarket"]);
+    expect(supportedBanners().forHost("www.shaws.com")).toBeNull();
+    expect(allBanners().get("shaws").enabled).toBe(false);
+  });
+
+  it("names the stores it supports", () => {
+    expect(storeNames(supportedBanners())).toBe("Star Market");
+    expect(storeNames(allBanners())).toBe("Star Market/Shaw's");
   });
 });
 
