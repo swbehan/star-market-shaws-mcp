@@ -255,13 +255,17 @@ Settled with the author on 2026-12-05 after a live check in their logged-in Chro
 
 - **Clipping works as a direct call from the store tab**, like the cart. The extension
   builds every header itself: `X-IBM-Client-Id` / `X-IBM-Client-Secret` come from the
-  page's public config, which is in an inline `<script>` in the page HTML (the same for
-  every visitor), so the content script can read it. `X-swyConsumerDirectoryPro` is the
+  page's public config (the same for every visitor). The extension's page script reads it
+  from `window.SWY.CONFIGSERVICE.datapowerConfig` and hands it to the content script over
+  `postMessage`, with a 2 s timeout. It is not parsed from the page HTML: the live check
+  found no inline script that names it. `X-swyConsumerDirectoryPro` is the
   `SWY_SHOP_TOKEN` from `userinfo`, which the extension already reads.
   `X-SWY_API_KEY: emjou`, `X-SWY_VERSION` and `X-SWY_BANNER` are fixed values. The page
   also sends `SWY_SSO_TOKEN` and a correlation ID, but the clip works without them.
 - **The clip's `itemType` must be the coupon's program** (`MF` manufacturer, `SC` store,
   `PD` personalized "for U"), from the coupon list. A wrong type is refused.
+  The code uses the coupon list's program, and falls back to the program of the
+  product-linked coupon when the list doesn't have it.
 - **Clip refusals come back as HTTP 200** with `status: 0` and `errorCd` / `errorMsg` per
   item. `EMJOC4007E` means "already clipped".
 - **The coupon list (about 380 offers: 181 MF, 167 SC, 32 PD) doesn't say which products
