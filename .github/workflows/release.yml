@@ -68,9 +68,9 @@ jobs:
       - run: npm run build
       - run: npx tsx scripts/checkPackage.ts
       - run: npx tsx scripts/release/plan.ts --notes "$RUNNER_TEMP/notes.md"
+      # Trusted publishing (OIDC) needs npm 11.5.1 or newer; Node 22 ships npm 10.
+      - run: npm install -g npm@11
       - name: Publish to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ "$(npm view "star-market-shaws-mcp@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
             echo "star-market-shaws-mcp@$VERSION is already on npm; skipping publish."
