@@ -22,6 +22,17 @@ const UserInfoSchema = z.object({
 /** The site answers a logged-out visitor with userinfo that has no shopping token. */
 const LoggedInSchema = z.object({ SWY_SHOP_TOKEN: z.string().min(1) });
 
+const SERVICE_TYPES = ["DELIVERY", "PICKUP"];
+
+/**
+ * userinfo's preference is the site's last mode, not always a service type: after the coupons
+ * page it says "J4U", which the cart service refuses with 400. The cart holds the same lines for
+ * any service type, so anything else falls back to delivery.
+ */
+function serviceTypeOf(preference: string): string {
+  return SERVICE_TYPES.includes(preference.toUpperCase()) ? preference : "DELIVERY";
+}
+
 const CouponClientSchema = z.object({ id: z.string().min(1), secret: z.string().min(1) });
 
 export type CouponClient = { id: string; secret: string };
@@ -56,7 +67,7 @@ export class AccountContextLoader {
       storeId: info.data.shopStoreId,
       customerId: info.data.customerId,
       zipCode: info.data.shopZipcode,
-      serviceType: info.data.preference,
+      serviceType: serviceTypeOf(info.data.preference),
       shopToken: info.data.SWY_SHOP_TOKEN,
       couponClient: await this.loadCouponClient(),
     };

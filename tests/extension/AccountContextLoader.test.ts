@@ -76,6 +76,26 @@ describe("AccountContextLoader", () => {
 });
 
 describe("AccountContextLoader service type", () => {
+  const withPreference = (preference: string) =>
+    new AccountContextLoader(
+      new FakePageFetcher({
+        [USERINFO_PATH]: { status: 200, body: { ...LOGGED_IN_USERINFO.body, preference } },
+      }),
+      banners,
+      "www.starmarket.com",
+      noClient,
+    );
+
+  it("keeps a delivery or pickup choice as the site reports it", async () => {
+    expect((await withPreference("PICKUP").load()).serviceType).toBe("PICKUP");
+    expect((await withPreference("DELIVERY").load()).serviceType).toBe("DELIVERY");
+  });
+
+  it("falls back to delivery when the preference is a site mode, not a service type", async () => {
+    // After the coupons page, userinfo says "J4U", and the cart service answers that with 400.
+    expect((await withPreference("J4U").load()).serviceType).toBe("DELIVERY");
+  });
+
   it("calls a missing delivery or pickup choice a changed site", async () => {
     const body: Record<string, unknown> = { ...LOGGED_IN_USERINFO.body };
     delete body.preference;

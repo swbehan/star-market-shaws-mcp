@@ -191,6 +191,10 @@ checked yet, and is expected to match):
   refused (401 "Not Authorized").
 - **Service type.** `userinfo.preference` holds it (`DELIVERY`). The cart returns the
   same lines whichever `serviceType` the query sends, and its reply says `Delivery`.
+  But `preference` is the site's last mode, not always a service type: on 2026-12-06,
+  after the coupons page, it said `J4U`, and the cart read with `serviceType=J4U`
+  answered **400 Bad Request**, while the same call with `Delivery` answered 200. The
+  extension sends `preference` only when it is `DELIVERY` or `PICKUP`, otherwise `DELIVERY`.
 - **Adding a product already in the cart** (`POST cart/items` with no `entryId`)
   answers 200 with no error and keeps a single line. Whether it adds to or replaces the
   quantity was not settled; the tools never send it.
