@@ -139,6 +139,22 @@ describe("clip_coupons", () => {
     );
   });
 
+  it("refuses a coupon id that isn't a number, before asking the store", async () => {
+    const bridge = new FakeBridge();
+    const result = await registry.run("clip_coupons", { coupon_ids: ["12", "abc"] }, bridge);
+    expect(bridge.calls).toEqual([]);
+    expect(result.text).toContain("coupon ids are numbers");
+    expect(result.text).not.toContain("may already be clipped");
+  });
+
+  it("refuses repeated coupon ids, before asking the store", async () => {
+    const bridge = new FakeBridge();
+    const result = await registry.run("clip_coupons", { coupon_ids: ["12", "12"] }, bridge);
+    expect(bridge.calls).toEqual([]);
+    expect(result.text).toContain("coupon ids must be unique");
+    expect(result.text).not.toContain("may already be clipped");
+  });
+
   it("limits one call to 10 coupons", async () => {
     const bridge = new FakeBridge();
     const ids = Array.from({ length: 11 }, (_, i) => String(i + 1));

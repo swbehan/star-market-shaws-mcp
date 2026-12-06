@@ -7,9 +7,10 @@ import type { ToolResult } from "./ToolResult";
 
 const Input = z.object({
   coupon_ids: z
-    .array(z.string().min(1))
+    .array(z.string().regex(/^\d+$/, "coupon ids are numbers"))
     .min(1)
     .max(10)
+    .refine((ids) => new Set(ids).size === ids.length, "coupon ids must be unique")
     .describe("Coupon ids from list_coupons or get_cart"),
 });
 type Input = z.infer<typeof Input>;
