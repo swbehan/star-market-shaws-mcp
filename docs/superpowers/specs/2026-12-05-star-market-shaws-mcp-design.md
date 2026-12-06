@@ -246,6 +246,92 @@ clear boundaries. Extension must mean adding a file, not editing a large one.
 4. **Release.** README (install, privacy, ToS caveat, not-affiliated note), CI,
    npm publish, contributing notes.
 
+## Phase 3 decisions (savings)
+
+Settled with the author on 2026-12-05 after a live check in their logged-in Chrome
+(details in `docs/api-notes.md` → "Coupons and deals").
+
+### What the live check found
+
+- **Clipping works as a direct call from the store tab**, like the cart. The extension
+  builds every header itself: `X-IBM-Client-Id` / `X-IBM-Client-Secret` come from the
+  page's public config, which is in an inline `<script>` in the page HTML (the same for
+  every visitor), so the content script can read it. `X-swyConsumerDirectoryPro` is the
+  `SWY_SHOP_TOKEN` from `userinfo`, which the extension already reads.
+  `X-SWY_API_KEY: emjou`, `X-SWY_VERSION` and `X-SWY_BANNER` are fixed values. The page
+  also sends `SWY_SSO_TOKEN` and a correlation ID, but the clip works without them.
+- **The clip's `itemType` must be the coupon's program** (`MF` manufacturer, `SC` store,
+  `PD` personalized "for U"), from the coupon list. A wrong type is refused.
+- **Clip refusals come back as HTTP 200** with `status: 0` and `errorCd` / `errorMsg` per
+  item. `EMJOC4007E` means "already clipped".
+- **The coupon list (about 380 offers: 181 MF, 167 SC, 32 PD) doesn't say which products
+  a coupon covers.** That link comes from product data (`offersData` in search and
+  product replies) and from cart lines.
+- **The cart already applies clipped coupons.** Each cart line has `savings[]` (offer ID,
+  program, amount, `isClippable`, `clipIds`). The cart's totals include clipped coupons,
+  member prices and store-wide promotions such as "10% Off Basket".
+
+### Approaches considered for clipping
+
+1. **Direct call from the store tab (chosen).** Same guard, pacing and test style as the
+   cart. Proven by the live check.
+2. Have the page's own code send the clip. It copies nothing, but it is tied to the site's
+   code and harder to test. Not needed.
+3. Press the "Clip" button on the site's coupon page in a background tab. Slow, breaks
+   with the layout, and drifts toward driving the website. Rejected.
+
+### Approaches considered for the cost breakdown (author chose A)
+
+- **A. A server tool estimates in code before the user's yes; the store's cart totals are
+  the final numbers after adding (chosen).** Coupons whose value can't be read exactly
+  are listed as "not counted", never guessed.
+- B. Claude does the arithmetic from the prompt. Unchecked and error-prone.
+- C. No estimate; add first and show the store's totals. Breaks "propose first".
+
+### Design
+
+- **`list_coupons(product_ids? | query?)`**: coupons and "for U" deals at the user's
+  store. With `product_ids`, only the coupons linked to those products. With `query`,
+  matched on name, brand, description and category. Each coupon shows ID, name,
+  description, value text, program (manufacturer, store, for U), clipped or not, end
+  date, minimum quantity, and (with `product_ids`) the product IDs it applies to.
+- **`clip_coupons(coupon_ids)`** (`writes: true`, so off in read-only mode): clips only
+  coupons linked to a product already in the cart. Claude adds items first, then clips.
+  This replaces the spec's "or being added in the same call", which would need one tool
+  to do both. At most 10 coupon IDs per call, paced at about one clip per second by the
+  extension's rate limiter. It reports each coupon as clipped, already clipped, refused
+  (with the store's message), or not linked to a cart item.
+- **`estimate_order(items: [{ product_id, quantity }], coupon_ids?)`**: the proposal's
+  breakdown, computed in code from the products' current prices and the coupons' terms.
+  It gives the regular total, member savings, coupon savings and the estimated total,
+  per line and overall. Per-pound items use the average weight and say so. It counts a
+  coupon only when its value can be read exactly ("$X OFF", "$X.XX each", with the
+  minimum quantity met). It lists the rest as "not counted", and adds that store-wide
+  promotions are applied by the store once the items are in the cart.
+- **`get_cart`** shows each line's coupon and promotion savings from `savings[]`, and
+  flags clippable coupons that aren't clipped yet. Its totals stay the store's own.
+- **`plan_my_order` prompt** (arguments: the list or meal, how long it must last,
+  household size, optional budget). Steps: work out quantities for the time span and
+  household → search and choose by unit price → `list_coupons` for the chosen products
+  → `estimate_order` → show the proposed cart and breakdown and wait for the user's yes
+  → `add_to_cart` → `clip_coupons` for the matching coupons → `get_cart` and present the
+  store's final breakdown (regular, member savings, coupon savings, estimated total).
+- **Privacy:** coupon ID, text, value, program, dates and clipped/not cross to the
+  server. `clipId`s (account-specific), the client ID and secret, and the token stay in
+  the extension. Coupon and cart schemas are strict.
+- **Guard:** the clip endpoint is registered as allowed. Nothing else under `j4u` is
+  (no unclip, no bulk clip).
+- **Phase 2 follow-ups** stay in Phase 4.
+
+### Left to the builder (Phase 3)
+
+- How `list_coupons` and `clip_coupons` get product-to-coupon links for cart items
+  (product replies' `offersData`, the cart's `savings[]`, or both). Record a cart reply
+  with an unclipped clippable coupon to see whether `savings[]` lists it.
+- The exact coupon value formats `estimate_order` can read, from recorded offers.
+- Fixtures to record: the coupon list with all three programs, a clip refusal, a cart
+  with coupon savings. All scrubbed, with no store number or account IDs.
+
 ## Left to the builder
 
 - Exact endpoint shapes and auth headers (from Phase 0).
