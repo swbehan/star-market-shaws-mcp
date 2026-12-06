@@ -7,7 +7,7 @@ import { SearchTab } from "./SearchTab";
 import { StoreTabLocator } from "./StoreTabLocator";
 
 const banners = supportedBanners();
-const tabs = new ChromeTabsApi();
+const tabs = new ChromeTabsApi(banners.all().map((banner) => `https://${banner.host}/*`));
 const searchTab = new SearchTab(tabs);
 const searchPages = new SearchPageRequests(searchTab, banners);
 const dispatcher = new RequestDispatcher(

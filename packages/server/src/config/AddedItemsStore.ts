@@ -3,13 +3,16 @@ import { dirname } from "node:path";
 import { z } from "zod";
 import type { BannerId } from "@smsmcp/shared";
 
-const FileSchema = z.partialRecord(z.enum(["starmarket", "shaws"]), z.array(z.string()));
-type Added = z.infer<typeof FileSchema>;
+const FileSchema = z.record(z.string(), z.unknown());
+const IdsSchema = z.array(z.string());
+type Added = Record<string, unknown>;
 
 /**
  * Product ids Claude put in the cart, per store, so tools can tell them from the user's own
  * items. Holds nothing else. A missing or broken file counts as empty, so every line is
- * treated as the user's: the cautious default.
+ * treated as the user's: the cautious default. A known store whose value isn't a list of ids
+ * counts as empty and is overwritten on its next save; keys for other stores are written back
+ * unchanged.
  */
 export class AddedItemsStore {
   private added: Added | null = null;
@@ -20,29 +23,30 @@ export class AddedItemsStore {
   ) {}
 
   has(banner: BannerId, productId: string): boolean {
-    return (this.load()[banner] ?? []).includes(productId);
-  }
-
-  addedAnywhere(productId: string): boolean {
-    return Object.values(this.load()).some((ids) => ids.includes(productId));
+    return this.ids(banner).includes(productId);
   }
 
   add(banner: BannerId, productId: string): void {
     if (this.has(banner, productId)) return;
-    this.save(banner, [...(this.load()[banner] ?? []), productId]);
+    this.save(banner, [...this.ids(banner), productId]);
   }
 
   remove(banner: BannerId, productId: string): void {
     this.save(
       banner,
-      (this.load()[banner] ?? []).filter((id) => id !== productId),
+      this.ids(banner).filter((id) => id !== productId),
     );
   }
 
   keepOnly(banner: BannerId, productIds: readonly string[]): void {
-    const current = this.load()[banner] ?? [];
+    const current = this.ids(banner);
     const kept = current.filter((id) => productIds.includes(id));
     if (kept.length !== current.length) this.save(banner, kept);
+  }
+
+  private ids(banner: BannerId): string[] {
+    const ids = IdsSchema.safeParse(this.load()[banner]);
+    return ids.success ? ids.data : [];
   }
 
   private load(): Added {

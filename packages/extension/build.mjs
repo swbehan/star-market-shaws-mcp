@@ -1,4 +1,4 @@
-import { copyFile, mkdir } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 const shared = { "@smsmcp/shared": "../shared/src/index.ts" };
@@ -9,6 +9,7 @@ const entries = [
   { in: "src/popup/entry.ts", out: "popup", format: "iife" },
 ];
 
+await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 for (const entry of entries) {
   await build({
@@ -20,5 +21,7 @@ for (const entry of entries) {
     alias: shared,
   });
 }
-await copyFile("manifest.json", "dist/manifest.json");
+const manifest = JSON.parse(await readFile("manifest.json", "utf8"));
+const { version } = JSON.parse(await readFile("../server/package.json", "utf8"));
+await writeFile("dist/manifest.json", `${JSON.stringify({ ...manifest, version }, null, 2)}\n`);
 await copyFile("src/popup/popup.html", "dist/popup.html");

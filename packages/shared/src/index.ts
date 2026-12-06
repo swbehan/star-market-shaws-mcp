@@ -17,6 +17,7 @@ export * from "./banners/StarMarketBanner";
 export * from "./banners/ShawsBanner";
 export * from "./banners/BannerRegistry";
 export * from "./banners/supportedBanners";
+export * from "./banners/storeNames";
 export * from "./domain/Product";
 export * from "./domain/ConnectionInfo";
 export * from "./domain/Cart";

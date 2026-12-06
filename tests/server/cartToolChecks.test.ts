@@ -19,13 +19,16 @@ describe("checking what the store did", () => {
     const bridge = new FakeBridge({ "cart-add": async () => cartOf("cart-get-empty") });
     const result = await registry.run("add_to_cart", { product_id: "123" }, bridge);
     expect(result.text).toMatch(/^The store didn't add 123\./);
-    expect(store.addedAnywhere("123")).toBe(false);
+    expect(store.has("starmarket", "123")).toBe(false);
   });
 
   it("says so when a removed item is still in the cart", async () => {
     const { registry, store } = setup();
     store.add("starmarket", PB);
-    const bridge = new FakeBridge({ "cart-remove": async () => cartOf("cart-get") });
+    const bridge = new FakeBridge({
+      cart: async () => cartOf("cart-get"),
+      "cart-remove": async () => cartOf("cart-get"),
+    });
     const result = await registry.run("remove_from_cart", { product_id: PB }, bridge);
     expect(result.text).toMatch(new RegExp(`^${PB} is still in your cart\\.`));
   });
@@ -35,7 +38,7 @@ describe("checking what the store did", () => {
     store.add("starmarket", "555");
     const bridge = new FakeBridge({ "cart-add": async () => cartOf("cart-add") });
     await registry.run("add_to_cart", { product_id: "970004172" }, bridge);
-    expect(store.addedAnywhere("555")).toBe(false);
+    expect(store.has("starmarket", "555")).toBe(false);
     expect(store.has("starmarket", "970004172")).toBe(true);
   });
 });

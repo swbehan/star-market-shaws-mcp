@@ -1,5 +1,7 @@
 # Privacy
 
+What reaches Claude, what stays in Chrome, and what is stored on your computer.
+
 The short version: Claude sees groceries and prices. Your identity stays in Chrome.
 
 ## What reaches Claude
@@ -19,8 +21,7 @@ Everything a tool returns, and nothing else:
   it covers. "for U" coupons are personalized by the store, so which ones you see says a
   little about what you buy. A clip result says clipped, already clipped, refused (with the store's
   reason) or not in the cart.
-- Connection status: whether the extension is connected, which site (Star Market or
-  Shaw's), your store's public town name, and whether you're logged in.
+- Connection status: whether the extension is connected, which store's site, your store's public town name, and whether you're logged in.
 - Error messages, which never include account data.
 
 The server checks every reply from the extension against strict schemas. A reply with any
@@ -45,21 +46,28 @@ extension. None of these go to Claude or the server.
 
 - Your password. You log in on the store's site yourself.
 - Your home address or ZIP code. The store you already chose on your account is used.
-- The server writes one file: `~/.config/star-market-shaws-mcp/added-items.json` (or
-  under `$XDG_CONFIG_HOME`), readable only by you. It lists the product ids Claude added
-  to each store's cart, like `{"starmarket":["970004172"]}`, so Claude can tell its items
-  from yours. Nothing else. Delete it any time; Claude then treats every item as yours.
-- No logs with personal data, no telemetry, no analytics. The only network traffic is between your browser and the store's website,
-  plus the local `127.0.0.1` connection between the extension and the server.
+- The server writes two things in the [config folder](SETUP.md#the-config-folder), and
+  nothing else:
+  - `added-items.json`, readable only by you. It lists the product ids Claude added to
+    each store's cart, like `{"starmarket":["970004172"]}`, so Claude can tell its items
+    from yours.
+  - `extension/`, a copy of the Chrome extension, written when you run `extension-path`.
+- No logs with personal data, no telemetry, no analytics. The extension talks only to the
+  store's website, from your store tab, and to the server over the local `127.0.0.1`
+  connection. The server talks only to Claude Code and the extension. A program already
+  on your computer can pose as either end; see
+  [Known limitations](../SECURITY.md#known-limitations).
+- When Claude Code starts the server, `npx` contacts the npm registry
+  (`registry.npmjs.org` unless you set another) to check for a newer version. That is npm, not this server.
 
 ## Extension permissions
 
 - `alarms`: to reconnect to the server.
-- Access to `www.starmarket.com` and `www.shaws.com` only.
+- Access to `www.starmarket.com` only.
 
 No `tabs`, `cookies`, `storage`, `history` or all-sites permission.
 
 ## Reporting a problem
 
-If you find personal data anywhere it shouldn't be, please open an issue without pasting
-the data itself.
+If you find personal data anywhere it shouldn't be, please report it as described in
+[SECURITY.md](../SECURITY.md), without pasting the data itself.

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import type { Command } from "../../packages/server/src/cli/Command";
 import { CommandRouter } from "../../packages/server/src/cli/CommandRouter";
 import { HelpCommand } from "../../packages/server/src/cli/HelpCommand";
+import { VersionCommand } from "../../packages/server/src/cli/VersionCommand";
+import { packageVersion } from "../../packages/server/src/config/packageVersion";
 
 class Recording implements Command {
   ran: string[][] = [];
@@ -49,5 +52,19 @@ describe("CommandRouter", () => {
     const { lines, router } = setup();
     expect(await router.run(["checkout"])).toBe(1);
     expect(lines.join("\n")).toContain('Unknown command "checkout"');
+  });
+
+  it("prints the package.json version for --version", async () => {
+    const url = new URL("../../packages/server/package.json", import.meta.url);
+    const version = packageVersion(url);
+    expect(version).toBe(JSON.parse(readFileSync(url, "utf8")).version);
+    const lines: string[] = [];
+    const command = new VersionCommand(version, (line) => lines.push(line));
+    const help = new HelpCommand(
+      () => [command],
+      (line) => lines.push(line),
+    );
+    expect(await new CommandRouter([command], help, "--version").run(["--version"])).toBe(0);
+    expect(lines).toEqual([version]);
   });
 });

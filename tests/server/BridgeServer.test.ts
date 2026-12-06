@@ -131,6 +131,28 @@ describe("BridgeServer", () => {
     await until(() => second.isConnected());
   });
 
+  it("fails a waiting call promptly when it stops", async () => {
+    const server = new BridgeServer({ port: 0, allowedOrigin: ORIGIN, timeoutMs: 5000 });
+    await server.start();
+    await connect(server, ORIGIN);
+    await until(() => server.isConnected());
+    const started = Date.now();
+    const call = server.call("search", { query: "milk" });
+    await server.stop();
+    await expect(call).rejects.toThrow(NotConnectedError);
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it("lets a newer connection with the extension's origin replace the current one", async () => {
+    const server = await startServer();
+    const first = await connect(server, ORIGIN);
+    const closed = new Promise<void>((resolve) => first.on("close", () => resolve()));
+    await connect(server, ORIGIN, (request) => ({ id: request.id, ok: true, data: "second" }));
+    await closed;
+    await until(() => server.isConnected());
+    await expect(server.call("search", { query: "milk" })).resolves.toBe("second");
+  });
+
   it("sends heartbeats so the extension's worker stays awake", async () => {
     const server = await startServer(0, 2000, 20);
     const socket = await connect(server, ORIGIN);

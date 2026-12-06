@@ -12,13 +12,13 @@ import type { ToolResult } from "./ToolResult";
 import { STORE_NAME } from "./ToolRegistry";
 
 const READ_ONLY_NOTE =
-  "Read-only mode is on (STORE_MCP_READ_ONLY=1): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.";
+  "Read-only mode is on (STORE_MCP_READ_ONLY=1 or true): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.";
 
 export class ConnectionStatusTool implements Tool<Record<string, never>> {
   readonly name = "connection_status";
   readonly writes = false;
   readonly description =
-    "Check that the Chrome extension is connected and the user is logged in to Star Market or Shaw's. Call this first if another tool reports a connection problem.";
+    "Check that the Chrome extension is connected and the user is logged in to Star Market. Call this first if another tool reports a connection problem.";
   readonly input = z.object({});
 
   constructor(
