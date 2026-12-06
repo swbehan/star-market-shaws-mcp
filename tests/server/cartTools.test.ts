@@ -75,6 +75,22 @@ describe("get_cart", () => {
     expect(result.text).toContain("website changed");
     expect(JSON.stringify(result)).not.toContain("555-000-1111");
   });
+
+  it("rejects a saving carrying a field Claude must never see", async () => {
+    const { registry } = setup();
+    const cart = cartOf("cart-coupons");
+    const leaky = {
+      ...cart,
+      lines: cart.lines.map((line) => ({
+        ...line,
+        savings: line.savings.map((saving) => ({ ...saving, clipId: "1000000000001" })),
+      })),
+    };
+    expect(leaky.lines[0]!.savings).toHaveLength(2);
+    const result = await registry.run("get_cart", {}, new FakeBridge({ cart: async () => leaky }));
+    expect(result.text).toContain("website changed");
+    expect(JSON.stringify(result)).not.toContain("1000000000001");
+  });
 });
 
 describe("add_to_cart", () => {
