@@ -27,6 +27,9 @@ scope, and `RequestGuard` will refuse it anyway.
     when it doesn't match, and return only what the tool needs.
     For a change to one cart line, extend `CartLineOperation` instead: it reads the cart,
     finds the line, and calls your `write(ctx, params, line)`.
+    An operation that makes several paced requests, like `ClipOperation`, implements
+    `Operation` directly. It calls `await runtime.pace()` before each paced request; the
+    extension spaces those by one second.
 - Test it against the fixture with `FakeRuntime` (`tests/shared/`). Give it a list of
   replies for operations that make more than one call.
 - Register it in `packages/extension/src/content/entry.ts` (`OperationRegistry`).
@@ -51,3 +54,15 @@ scope, and `RequestGuard` will refuse it anyway.
 
 Add the tool to the table in `README.md`. If it sends anything new to Claude, update
 `docs/PRIVACY.md`.
+
+## Adding a prompt
+
+A prompt is a canned set of steps the user starts, like `plan_my_order`. It uses tools but
+adds no operation.
+
+- Create `packages/server/src/prompts/<Name>Prompt.ts` implementing `Prompt`: `name`
+  (snake_case), `description`, `args` (zod fields with `.describe()`), and
+  `render(args)`, which returns the instruction text.
+- Add `new <Name>Prompt()` to the prompts list in `packages/server/src/main.ts`.
+- Test `render()` for each argument, and that the steps keep any "stop and wait" rule.
+- Add it to `README.md`.

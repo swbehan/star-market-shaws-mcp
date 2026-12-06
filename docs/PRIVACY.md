@@ -12,6 +12,10 @@ Everything a tool returns, and nothing else:
 - Cart: for each line the product id, UPC, name, quantity, price, regular price, line
   total, sold-by-weight and estimated weight, whether it's available, and whether Claude
   or you added it; plus the store's totals (regular, savings, estimated, with fees).
+- Coupons: coupon id, name, description, value text, program (manufacturer, store or
+  "for U"), end date, minimum quantity, whether it's clipped, and the ids of the products
+  it covers. A clip result says clipped, already clipped, refused (with the store's
+  reason) or not in the cart.
 - Connection status: whether the extension is connected, which site (Star Market or
   Shaw's), your store's public town name, and whether you're logged in.
 - Error messages, which never include account data.
@@ -28,6 +32,11 @@ token. They are kept in
 memory in the store tab, used only in requests to the store's own website, and never
 sent to the server. The extension doesn't read your name, email, phone, address or
 loyalty card number.
+
+To clip a coupon, the extension also uses the site's clip ids, the coupon client id and
+secret, and your login token. The client id and secret are public values the store page
+holds for every visitor; a small script in the page reads them and hands them to the
+extension. None of these go to Claude or the server.
 
 ## What is never asked for or stored
 

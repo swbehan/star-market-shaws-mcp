@@ -85,3 +85,40 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   `ToolRegistry` before it reaches the bridge.
 - `RequestGuard` also refuses writes to `/cart/preferences` (the cart's store and service
   type) and any checkout, order or payment path under the cart service.
+
+## Coupons and clipping
+
+- `list_coupons` and `estimate_order` read coupons. A coupon's link to products comes from
+  product data (`ProductCouponsOperation`, batched), since the coupon list itself doesn't
+  say which products a coupon covers. The coupon list gives each coupon's program and
+  clipped state.
+- Clipping is a direct call from the store tab (`ClipOperation`). The extension builds
+  the headers itself: the coupon client id and secret, your login token, and a few fixed
+  values. The coupon client lives in the page's own config, which a content script can't
+  read. So a small script in the page (`CouponClientResponder`) answers a `postMessage`
+  from the content script (`CouponClientRequester`) with the public id and secret. It
+  changes nothing, and gives up after 2 s.
+- The clip flow, for up to 10 coupon ids:
+  1. Read the cart.
+  2. Ask for the coupons of the cart's products, in batches (product-coupons).
+  3. Read the coupon list for each coupon's program and clipped state.
+  4. For each coupon: check it is linked to a cart product, wait on the clip pacer
+     (1000 ms), then send one clip request. A coupon not linked is reported as
+     `not-in-cart` and never sent. One already clipped is skipped.
+- The clip pacer is its own `RateLimiter`, apart from the one every request waits for.
+  Operations that make several paced requests call `runtime.pace()` before each.
+- Clip refusals come back from the site as HTTP 200 with an error code per item; the
+  operation turns them into a `refused` result with the store's reason.
+- `RequestGuard` refuses every path under `/j4u/` except `POST .../j4u/api/offers/clip`.
+- `estimate_order` is a pure calculator in the server (`estimateOrder`). It takes the
+  items and coupons from product data, counts each item's best coupon, and lists coupons
+  whose value it can't read exactly as not counted. It writes nothing. The store's cart
+  totals are the final numbers.
+
+## Prompts
+
+An MCP prompt is a canned set of instructions the user starts, such as
+`plan_my_order`. Each is a `Prompt` class (`packages/server/src/prompts/`) with a name,
+arguments and `render()`. `McpServerAdapter` registers them next to the tools, and
+`main.ts` lists them. `plan_my_order` tells Claude to propose a cart and cost breakdown
+first, and not to add items or clip coupons until the user says yes.
