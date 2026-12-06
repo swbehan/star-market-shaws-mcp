@@ -20,7 +20,7 @@ const log = (line: string) => process.stderr.write(`[star-market-shaws-mcp] ${li
 
 const bridge = new BridgeServer({ port: BRIDGE_PORT, allowedOrigin: EXTENSION_ORIGIN });
 const readOnly = process.env.STORE_MCP_READ_ONLY === "1";
-if (readOnly) log("Read-only mode: cart changes are off.");
+if (readOnly) log("Read-only mode: cart changes and coupon clipping are off.");
 const added = new AddedItemsStore(join(configDir(process.env, homedir()), "added-items.json"), log);
 const adapter = new McpServerAdapter(
   createToolRegistry({ readOnly, added }),

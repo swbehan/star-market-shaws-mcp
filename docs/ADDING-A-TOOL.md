@@ -45,8 +45,8 @@ scope, and `RequestGuard` will refuse it anyway.
 - Return `{ text, data }`: `text` is what Claude reads, `data` the same facts as JSON.
 - Throw `StoreMcpError` subclasses for anything the user can act on; `ToolRegistry`
   turns them into messages.
-- Add it to `createToolRegistry.ts`, and update the tool-name test in
-  `tests/server/tools.test.ts`.
+- Add it to `createToolRegistry.ts`, and update the tool-name lists in
+  `tests/server/tools.test.ts` and `tests/server/McpServerAdapter.test.ts`.
 - Test with `FakeBridge`, including a reply that carries a stray personal field (it must
   be rejected, not passed on).
 

@@ -6,7 +6,7 @@ import type { ToolResult } from "./ToolResult";
 export interface Tool<I = unknown> {
   readonly name: string;
   readonly description: string;
-  /** True when the tool changes the cart. Read-only mode refuses these before they run. */
+  /** True when the tool changes the cart or clips coupons. Read-only mode refuses these before they run. */
   readonly writes: boolean;
   readonly input: z.ZodObject;
   execute(input: I, bridge: ExtensionBridge): Promise<ToolResult>;

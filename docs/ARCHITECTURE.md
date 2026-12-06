@@ -100,8 +100,10 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   changes nothing, and gives up after 2 s.
 - The clip flow, for up to 10 coupon ids:
   1. Read the cart.
-  2. Ask for the coupons of the cart's products, in batches (product-coupons).
-  3. Read the coupon list for each coupon's program and clipped state.
+  2. Ask for the coupons of the cart's products, in batches of 30 (product-coupons). An
+     empty cart skips this.
+  3. Read the coupon list for each coupon's program and clipped state, but only if some
+     requested coupon is linked to a cart product.
   4. For each coupon: check it is linked to a cart product, wait on the clip pacer
      (1000 ms), then send one clip request. A coupon not linked is reported as
      `not-in-cart` and never sent. One already clipped is skipped.
@@ -109,7 +111,9 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
   Operations that make several paced requests call `runtime.pace()` before each.
 - Clip refusals come back from the site as HTTP 200 with an error code per item; the
   operation turns them into a `refused` result with the store's reason.
-- `RequestGuard` refuses every path under `/j4u/` except `POST .../j4u/api/offers/clip`.
+- `RequestGuard` refuses every path under `/j4u/` except `.../j4u/api/offers/clip`. The
+  guard checks only the path, so it allows any method there; `ClipOperation` only sends
+  `POST`.
 - `estimate_order` is a pure calculator in the server (`estimateOrder`). It takes the
   items and coupons from product data, counts each item's best coupon, and lists coupons
   whose value it can't read exactly as not counted. An item sold by the pound is priced at

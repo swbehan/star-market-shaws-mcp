@@ -63,8 +63,8 @@ To try it without letting Claude change your cart, add the server with
 claude mcp add star-market -e STORE_MCP_READ_ONLY=1 -- node "$PWD/packages/server/dist/main.js"
 ```
 
-Search, product details, coupon lists, estimates and `get_cart` work; the four
-cart-changing tools (including `clip_coupons`) refuse.
+Search, product details, coupon lists, estimates and `get_cart` work; the four tools
+that change your account refuse: the three cart-changing tools and `clip_coupons`.
 
 ## How it works
 
