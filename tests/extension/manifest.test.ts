@@ -12,4 +12,9 @@ describe("extension manifest", () => {
     for (const script of manifest.content_scripts) expect(script.matches).toEqual(hosts);
     expect(manifest.name).toBe("Star Market for Claude");
   });
+
+  it("leaves the version as a placeholder; the build stamps the package version", () => {
+    const manifest = JSON.parse(readFileSync("packages/extension/manifest.json", "utf8"));
+    expect(manifest.version).toBe("0.0.0");
+  });
 });
