@@ -19,7 +19,7 @@ export function createToolRegistry(deps: {
   added: AddedItemsStore;
 }): ToolRegistry {
   const tools: Tool[] = [
-    new ConnectionStatusTool(supportedBanners()),
+    new ConnectionStatusTool(supportedBanners(), deps.readOnly),
     new SearchProductsTool(),
     new GetProductTool(),
     new GetCartTool(deps.added),

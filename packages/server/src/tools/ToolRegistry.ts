@@ -12,8 +12,9 @@ export class ToolRegistry {
     private readonly options: { readOnly: boolean },
   ) {}
 
+  /** The tools Claude is offered. In read-only mode the write tools aren't offered at all. */
   list(): readonly Tool[] {
-    return this.tools;
+    return this.options.readOnly ? this.tools.filter((tool) => !tool.writes) : this.tools;
   }
 
   async run(name: string, rawInput: unknown, bridge: ExtensionBridge): Promise<ToolResult> {

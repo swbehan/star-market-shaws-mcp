@@ -11,6 +11,9 @@ import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 import { STORE_NAME } from "./ToolRegistry";
 
+const READ_ONLY_NOTE =
+  "Read-only mode is on (STORE_MCP_READ_ONLY=1): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.";
+
 export class ConnectionStatusTool implements Tool<Record<string, never>> {
   readonly name = "connection_status";
   readonly writes = false;
@@ -18,7 +21,10 @@ export class ConnectionStatusTool implements Tool<Record<string, never>> {
     "Check that the Chrome extension is connected and the user is logged in to Star Market or Shaw's. Call this first if another tool reports a connection problem.";
   readonly input = z.object({});
 
-  constructor(private readonly banners: BannerRegistry) {}
+  constructor(
+    private readonly banners: BannerRegistry,
+    private readonly readOnly = false,
+  ) {}
 
   async execute(_input: Record<string, never>, bridge: ExtensionBridge): Promise<ToolResult> {
     if (bridge.state() === "port-taken")
@@ -32,6 +38,7 @@ export class ConnectionStatusTool implements Tool<Record<string, never>> {
       return { text: new NotLoggedInError(home).userMessage(store), data: info };
     }
     const town = info.storeTown ? ` (${info.storeTown} store)` : "";
-    return { text: `Connected to ${store}${town}. You're logged in.`, data: info };
+    const mode = this.readOnly ? ` ${READ_ONLY_NOTE}` : "";
+    return { text: `Connected to ${store}${town}. You're logged in.${mode}`, data: info };
   }
 }

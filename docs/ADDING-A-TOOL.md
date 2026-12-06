@@ -37,7 +37,7 @@ scope, and `RequestGuard` will refuse it anyway.
 ## 3. Add the tool (`packages/server/src/tools/`)
 
 - Create `<Name>Tool.ts` implementing `Tool`: `name` (snake_case), `writes` (true if it
-  changes anything in the user's account; read-only mode refuses those), a `description`
+  changes anything in the user's account; read-only mode hides and refuses those), a `description`
   written for Claude, an `input` zod object (with `.describe()` on each field), and
   `execute(input, bridge)`.
 - Validate the extension's reply again with a strict schema from `shared/src/domain`.

@@ -63,8 +63,10 @@ To try it without letting Claude change your cart, add the server with
 claude mcp add star-market -e STORE_MCP_READ_ONLY=1 -- node "$PWD/packages/server/dist/main.js"
 ```
 
-Search, product details, coupon lists, estimates and `get_cart` work; the four tools
-that change your account refuse: the three cart-changing tools and `clip_coupons`.
+Search, product details, coupon lists, estimates and `get_cart` work. The four tools that
+change your account (the three cart-changing tools and `clip_coupons`) aren't offered to
+Claude at all, and `connection_status` says read-only mode is on, so Claude can tell you
+what it can and can't do.
 
 ## How it works
 

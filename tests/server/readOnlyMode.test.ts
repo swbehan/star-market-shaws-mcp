@@ -30,6 +30,39 @@ describe("read-only mode", () => {
     expect(bridge.calls).toEqual([]);
   });
 
+  it("doesn't offer the write tools to Claude", () => {
+    const names = setup(true)
+      .registry.list()
+      .map((tool) => tool.name);
+    expect(names).toEqual([
+      "connection_status",
+      "search_products",
+      "get_product",
+      "get_cart",
+      "list_coupons",
+      "estimate_order",
+    ]);
+    expect(setup(false).registry.list().length).toBe(10);
+  });
+
+  it("says so in connection_status", async () => {
+    const info = {
+      connected: true,
+      banner: "starmarket",
+      storeName: "Star Market",
+      storeTown: null,
+      loggedIn: true,
+    };
+    const result = await setup(true).registry.run(
+      "connection_status",
+      {},
+      new FakeBridge({ connection: async () => info }),
+    );
+    expect(result.text).toBe(
+      "Connected to Star Market. You're logged in. Read-only mode is on (STORE_MCP_READ_ONLY=1): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.",
+    );
+  });
+
   it("still lists coupons", async () => {
     const { registry } = setup(true);
     const result = await registry.run(

@@ -81,8 +81,9 @@ Errors are classes (`StoreMcpError` subclasses). Each one crosses the WebSocket 
 - `AddedItemsStore` keeps the product ids Claude added in `added-items.json` in the config
   folder. `update_cart_item` and `remove_from_cart` need `user_asked: true` for anything
   else. Every cart reply drops ids that are no longer in the cart, so an item you add back yourself counts as yours.
-- Read-only mode (`STORE_MCP_READ_ONLY=1`): every tool with `writes: true` is refused by
-  `ToolRegistry` before it reaches the bridge.
+- Read-only mode (`STORE_MCP_READ_ONLY=1`): `ToolRegistry.list()` leaves out every tool
+  with `writes: true`, so Claude isn't offered them, and `connection_status` says the mode
+  is on. A write tool called by name anyway is still refused before it reaches the bridge.
 - `RequestGuard` also refuses writes to `/cart/preferences` (the cart's store and service
   type) and any checkout, order or payment path under the cart service.
 
