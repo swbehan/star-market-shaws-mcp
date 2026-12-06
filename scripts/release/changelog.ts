@@ -26,3 +26,10 @@ export function changelogSection(changelog: string, version: string): string | n
     .join("\n")
     .trim();
 }
+
+/** The GitHub Release notes for a version. Throws rather than publish a release with no notes. */
+export function releaseNotesFor(changelog: string, version: string): string {
+  const section = changelogSection(changelog, version);
+  if (!section) throw new Error(`CHANGELOG.md has no notes for ${version}. Add them, then rerun.`);
+  return `${section}\n`;
+}

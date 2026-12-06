@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
-import { changelogSection, prependChangelog } from "./changelog";
+import { prependChangelog, releaseNotesFor } from "./changelog";
 import { authorsAhead, refExists, subjectsSince, tags } from "./git";
 import {
   latestTag,
@@ -49,8 +49,13 @@ function main(args: string[]): void {
   if (action.kind === "propose" && args.includes("--write")) write(action);
   const notesFile = args[args.indexOf("--notes") + 1];
   if (action.kind === "publish" && args.includes("--notes") && notesFile) {
-    writeFileSync(notesFile, `${changelogSection(readChangelog(), action.version) ?? ""}\n`);
+    writeFileSync(notesFile, releaseNotesFor(readChangelog(), action.version));
   }
 }
 
-main(process.argv.slice(2));
+try {
+  main(process.argv.slice(2));
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+}
