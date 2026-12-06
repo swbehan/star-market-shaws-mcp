@@ -5,6 +5,6 @@ export class ReadOnlyModeError extends StoreMcpError {
   readonly code = "read-only";
 
   userMessage(): string {
-    return "Read-only mode is on (STORE_MCP_READ_ONLY=1), so the cart can't be changed. Ask the user to turn it off if they want Claude to fill the cart.";
+    return "Read-only mode is on (STORE_MCP_READ_ONLY=1), so Claude can't change the cart or clip coupons. Ask the user to turn it off if they want Claude to do that.";
   }
 }

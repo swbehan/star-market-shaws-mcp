@@ -24,7 +24,7 @@ describe("read-only mode", () => {
       ["clip_coupons", { coupon_ids: ["66256105"] }],
     ] as const) {
       expect((await registry.run(tool, input, bridge)).text).toBe(
-        "Read-only mode is on (STORE_MCP_READ_ONLY=1), so the cart can't be changed. Ask the user to turn it off if they want Claude to fill the cart.",
+        "Read-only mode is on (STORE_MCP_READ_ONLY=1), so Claude can't change the cart or clip coupons. Ask the user to turn it off if they want Claude to do that.",
       );
     }
     expect(bridge.calls).toEqual([]);

@@ -37,7 +37,7 @@ const cases: [StoreMcpError, string][] = [
   [new InvalidInputError("query is empty"), "Invalid input: query is empty"],
   [
     new ReadOnlyModeError(),
-    "Read-only mode is on (STORE_MCP_READ_ONLY=1), so the cart can't be changed. Ask the user to turn it off if they want Claude to fill the cart.",
+    "Read-only mode is on (STORE_MCP_READ_ONLY=1), so Claude can't change the cart or clip coupons. Ask the user to turn it off if they want Claude to do that.",
   ],
   [new TabNotReadyError(), "Reload your Star Market tab in Chrome, then try again."],
   [new StoreTimeoutError(), "Star Market didn't answer in time. Try again."],
