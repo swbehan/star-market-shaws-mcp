@@ -2,8 +2,15 @@ import type { Cart, CartLine, CouponSaving } from "@smsmcp/shared";
 
 const money = (amount: number) => `$${amount.toFixed(2)}`;
 
+function weightText(line: CartLine): string {
+  const marker = line.soldByWeight ? "sold by weight" : "";
+  const approx = line.weightLb !== null ? `~${line.weightLb} lb` : "";
+  const parts = [approx, marker].filter((part) => part !== "");
+  return parts.length > 0 ? ` (${parts.join(", ")})` : "";
+}
+
 function lineText(line: CartLine): string {
-  const weight = line.weightLb !== null ? ` (~${line.weightLb} lb)` : "";
+  const weight = weightText(line);
   const unavailable = line.available ? "" : " (unavailable)";
   const who = line.addedBy === "claude" ? "Claude" : "you";
   return `${line.name} × ${line.quantity}${weight} — ${money(line.lineTotal)}${unavailable} [id ${line.productId}, added by ${who}]`;

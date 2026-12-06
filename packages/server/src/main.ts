@@ -6,6 +6,7 @@ import { BridgeServer } from "./bridge/BridgeServer";
 import type { Command } from "./cli/Command";
 import { AddedItemsStore } from "./config/AddedItemsStore";
 import { configDir } from "./config/configDir";
+import { readOnlyFromEnv } from "./config/readOnlyFromEnv";
 import { CommandRouter } from "./cli/CommandRouter";
 import { ExtensionPathCommand } from "./cli/ExtensionPathCommand";
 import { HelpCommand } from "./cli/HelpCommand";
@@ -19,7 +20,7 @@ const out = (line: string) => process.stdout.write(`${line}\n`);
 const log = (line: string) => process.stderr.write(`[star-market-shaws-mcp] ${line}\n`);
 
 const bridge = new BridgeServer({ port: BRIDGE_PORT, allowedOrigin: EXTENSION_ORIGIN });
-const readOnly = process.env.STORE_MCP_READ_ONLY === "1";
+const readOnly = readOnlyFromEnv(process.env.STORE_MCP_READ_ONLY, log);
 if (readOnly) log("Read-only mode: cart changes and coupon clipping are off.");
 const added = new AddedItemsStore(join(configDir(process.env, homedir()), "added-items.json"), log);
 const adapter = new McpServerAdapter(

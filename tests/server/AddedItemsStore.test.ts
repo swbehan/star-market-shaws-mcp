@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AddedItemsStore } from "../../packages/server/src/config/AddedItemsStore";
 import { configDir } from "../../packages/server/src/config/configDir";
@@ -68,5 +69,32 @@ describe("configDir", () => {
 
   it("falls back to ~/.config", () => {
     expect(configDir({}, "/home/u")).toBe("/home/u/.config/star-market-shaws-mcp");
+  });
+});
+
+describe("AddedItemsStore with other keys in the file", () => {
+  it("writes unknown store keys back unchanged", () => {
+    const { file } = tempAddedItems();
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify({ starmarket: ["1"], shaws: ["2"], safeway: "junk" }));
+    const store = new AddedItemsStore(file, () => {});
+    expect(store.has("starmarket", "1")).toBe(true);
+    store.add("starmarket", "3");
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({
+      starmarket: ["1", "3"],
+      shaws: ["2"],
+      safeway: "junk",
+    });
+  });
+
+  it("counts a known key with a bad value as empty for that store only", () => {
+    const { file } = tempAddedItems();
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify({ starmarket: 5, shaws: ["2"] }));
+    const store = new AddedItemsStore(file, () => {});
+    expect(store.has("starmarket", "5")).toBe(false);
+    expect(store.has("shaws", "2")).toBe(true);
+    store.add("starmarket", "9");
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ starmarket: ["9"], shaws: ["2"] });
   });
 });

@@ -59,7 +59,7 @@ describe("read-only mode", () => {
       new FakeBridge({ connection: async () => info }),
     );
     expect(result.text).toBe(
-      "Connected to Star Market. You're logged in. Read-only mode is on (STORE_MCP_READ_ONLY=1): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.",
+      "Connected to Star Market. You're logged in. Read-only mode is on (STORE_MCP_READ_ONLY=1 or true): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.",
     );
   });
 

@@ -12,7 +12,7 @@ import type { ToolResult } from "./ToolResult";
 import { STORE_NAME } from "./ToolRegistry";
 
 const READ_ONLY_NOTE =
-  "Read-only mode is on (STORE_MCP_READ_ONLY=1): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.";
+  "Read-only mode is on (STORE_MCP_READ_ONLY=1 or true): Claude can search, read the cart, list coupons and estimate an order, but can't change the cart or clip coupons.";
 
 export class ConnectionStatusTool implements Tool<Record<string, never>> {
   readonly name = "connection_status";

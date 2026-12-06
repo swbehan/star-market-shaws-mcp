@@ -27,7 +27,7 @@ describe("get_cart", () => {
       `Signature SELECT Peanut Butter Chunky - 28 Oz × 1 — $3.49 [id ${PB}, added by you]`,
     );
     expect(result.text).toContain(
-      `Dietz & Watson Oven Roasted Homestyle Turkey Breast × 5 (~1.25 lb) — $12.49 [id ${TURKEY}, added by Claude]`,
+      `Dietz & Watson Oven Roasted Homestyle Turkey Breast × 5 (~1.25 lb, sold by weight) — $12.49 [id ${TURKEY}, added by Claude]`,
     );
     expect(result.text).toContain(
       "Regular $21.48 · Savings $7.24 · Estimated $14.24 · With fees $18.19",
