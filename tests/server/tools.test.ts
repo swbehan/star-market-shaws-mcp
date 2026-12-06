@@ -20,6 +20,7 @@ describe("tools", () => {
       ["remove_from_cart", true],
       ["list_coupons", false],
       ["clip_coupons", true],
+      ["estimate_order", false],
     ]);
   });
 

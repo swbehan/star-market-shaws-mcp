@@ -3,6 +3,7 @@ import type { AddedItemsStore } from "../config/AddedItemsStore";
 import { AddToCartTool } from "./AddToCartTool";
 import { ClipCouponsTool } from "./ClipCouponsTool";
 import { ConnectionStatusTool } from "./ConnectionStatusTool";
+import { EstimateOrderTool } from "./EstimateOrderTool";
 import { GetCartTool } from "./GetCartTool";
 import { GetProductTool } from "./GetProductTool";
 import { ListCouponsTool } from "./ListCouponsTool";
@@ -27,6 +28,7 @@ export function createToolRegistry(deps: {
     new RemoveFromCartTool(deps.added),
     new ListCouponsTool(),
     new ClipCouponsTool(),
+    new EstimateOrderTool(),
   ] as Tool[];
   return new ToolRegistry(tools, { readOnly: deps.readOnly });
 }

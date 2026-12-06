@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ApiChangedError, CouponSchema } from "@smsmcp/shared";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import { formatCoupon } from "./formatCoupon";
+import { productCoupons } from "./productCouponsReply";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 import { productIdInput } from "./cartInputs";
@@ -22,7 +23,6 @@ const Input = z
 type Input = z.infer<typeof Input>;
 
 const Coupons = z.array(CouponSchema);
-const ProductCoupons = z.object({ coupons: Coupons }).passthrough();
 
 export class ListCouponsTool implements Tool<Input> {
   readonly name = "list_coupons";
@@ -43,9 +43,7 @@ export class ListCouponsTool implements Tool<Input> {
   }
 
   private async forProducts(productIds: string[], bridge: ExtensionBridge) {
-    const reply = ProductCoupons.safeParse(await bridge.call("product-coupons", { productIds }));
-    if (!reply.success) throw new ApiChangedError("product-coupons");
-    return reply.data.coupons;
+    return (await productCoupons(productIds, bridge)).coupons;
   }
 
   private async search(query: string, bridge: ExtensionBridge) {
