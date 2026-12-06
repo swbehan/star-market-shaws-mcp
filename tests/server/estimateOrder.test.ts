@@ -1,42 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Coupon, Product } from "@smsmcp/shared";
 import { estimateOrder } from "../../packages/server/src/tools/estimateOrder";
-import { formatEstimate } from "../../packages/server/src/tools/formatEstimate";
-
-const product = (over: Partial<Product> = {}): Product => ({
-  id: "1",
-  upc: "0001",
-  name: "Cheese",
-  size: null,
-  price: 3.49,
-  regularPrice: 3.99,
-  onSale: true,
-  promo: null,
-  promoEnds: null,
-  unitPrice: null,
-  soldByWeight: false,
-  averageWeightLb: null,
-  inStock: true,
-  aisle: null,
-  maxQuantity: null,
-  couponIds: ["c1"],
-  ...over,
-});
-
-const coupon = (over: Partial<Coupon> = {}): Coupon => ({
-  id: "c1",
-  name: "Cheese coupon",
-  description: "",
-  value: "$2.49 each",
-  program: "manufacturer",
-  clipped: false,
-  endsOn: null,
-  minQuantity: null,
-  productIds: ["1"],
-  ...over,
-});
-
-const order = (quantity = 2) => [{ productId: "1", quantity }];
+import { coupon, order, product } from "../fakes/estimateItems";
 
 describe("estimateOrder", () => {
   it("totals regular, member savings and coupon savings", () => {
@@ -145,35 +109,5 @@ describe("estimateOrder", () => {
     });
     expect(e.lines[0]?.coupon).toBeNull();
     expect(e.lines[0]?.notCounted).toHaveLength(1);
-  });
-});
-
-describe("formatEstimate", () => {
-  it("ends with the closing line", () => {
-    const e = estimateOrder(order(), { products: [product()], coupons: [coupon()] });
-    const text = formatEstimate({ ...e, missing: ["9"] });
-    expect(text).toContain("Cheese");
-    expect(text).toContain("9");
-    expect(
-      text.endsWith(
-        "Estimate from current prices and the coupons above. Store-wide promotions (like basket discounts) appear only once items are in the cart; get_cart shows the store's final totals.",
-      ),
-    ).toBe(true);
-  });
-});
-
-describe("formatEstimate lines", () => {
-  it("says a per-pound line is priced at the average weight", () => {
-    const p = product({ soldByWeight: true, averageWeightLb: 1.25 });
-    const text = formatEstimate(estimateOrder(order(2), { products: [p], coupons: [] }));
-    expect(text).toContain("priced at the average weight, ~2.5 lb");
-  });
-
-  it("shows an out-of-stock line without a price, and says it's not in the totals", () => {
-    const p = product({ inStock: false });
-    const line = formatEstimate(estimateOrder(order(), { products: [p], coupons: [] })).split(
-      "\n",
-    )[0];
-    expect(line).toBe("2 × Cheese: out of stock, not in totals [id 1]");
   });
 });
