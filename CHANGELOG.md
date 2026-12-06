@@ -2,6 +2,12 @@
 
 Every release, newest first. Written by the release workflow.
 
+## 0.1.1 - 2026-12-06
+
+### Fixes
+
+- Reading and adding to the cart work again after you visit the coupons page.
+
 ## 0.1.0 - 2026-12-06
 
 First release. Star Market only; Shaw's is planned.
