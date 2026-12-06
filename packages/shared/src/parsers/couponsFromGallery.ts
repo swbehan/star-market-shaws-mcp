@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { Coupon } from "../domain/Coupon";
 import { ApiChangedError } from "../errors/ApiChangedError";
-import { couponProgram, dateOf } from "./couponProgram";
+import { couponProgram } from "./couponProgram";
+import { dateOf } from "./dateOf";
 
 const GalleryOfferSchema = z.object({
   offerId: z.string(),

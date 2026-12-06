@@ -5,6 +5,7 @@ import {
   couponProgram,
   couponsFromGallery,
   couponsFromOffersData,
+  dateOf,
   sitePgm,
 } from "@smsmcp/shared";
 import { fixture } from "../fakes/fixtures";
@@ -22,6 +23,16 @@ describe("couponProgram", () => {
     expect(sitePgm("for-u")).toBe("PD");
     expect(sitePgm("manufacturer")).toBe("MF");
     expect(sitePgm("store")).toBe("SC");
+  });
+});
+
+describe("dateOf", () => {
+  it("gives a date for epoch milliseconds and null for anything else", () => {
+    expect(dateOf("1799942400000")).toBe("2027-01-14");
+    expect(dateOf("")).toBeNull();
+    expect(dateOf(" ")).toBeNull();
+    expect(dateOf("soon")).toBeNull();
+    expect(dateOf(null)).toBeNull();
   });
 });
 
@@ -89,6 +100,19 @@ describe("couponsFromOffersData", () => {
     );
     expect(coupons).toHaveLength(1);
     expect(coupons[0]?.productIds).toEqual(["p1", "p2"]);
+  });
+
+  it("lists a product once when its UPC repeats", () => {
+    const [first] = Object.values(offersData()!.upcs);
+    const twice = { upcs: { A: first!, B: first! } };
+    const coupons = couponsFromOffersData(
+      twice,
+      new Map([
+        ["A", "p1"],
+        ["B", "p1"],
+      ]),
+    );
+    expect(coupons[0]?.productIds).toEqual(["p1"]);
   });
 
   it("trims the value text", () => {

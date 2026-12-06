@@ -9,7 +9,7 @@ const SavingSchema = z.object({
   programCode: z.string().optional().nullable(),
   displayOfferTxt: z.string().optional().nullable(),
   discountMessage: z.string().optional().nullable(),
-  discountAmount: z.union([z.number(), z.string()]).transform(Number),
+  discountAmount: z.union([z.number(), z.string()]).transform(Number).refine(Number.isFinite),
   clipIds: z.array(z.string()).optional().nullable(),
 });
 
@@ -22,10 +22,10 @@ function safeText(text: string | null | undefined): string {
  * What a cart line saves: its coupons and the store's promotions. Clip ids only decide `clipped`; they are never kept.
  * The site sends a plain number (0) instead of a list on lines with nothing applied.
  */
-export function cartSavings(items: unknown): CouponSaving[] {
+export function cartSavings(items: unknown, operation = "cart"): CouponSaving[] {
   if (items == null || typeof items === "number") return [];
   const parsed = z.array(SavingSchema).safeParse(items);
-  if (!parsed.success) throw new ApiChangedError("cart");
+  if (!parsed.success) throw new ApiChangedError(operation);
   return parsed.data.map((saving) => ({
     couponId: saving.offerId,
     kind: couponProgram(saving.programCode) ? "coupon" : "promotion",

@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { Coupon } from "../domain/Coupon";
 import { ApiChangedError } from "../errors/ApiChangedError";
-import { couponProgram, dateOf } from "./couponProgram";
+import { couponProgram } from "./couponProgram";
+import { dateOf } from "./dateOf";
 
 const GateSchema = z.object({
   isClippable: z.boolean().optional(),
@@ -69,9 +70,9 @@ export function couponsFromOffersData(
     for (const raw of Object.values(entry.offers ?? {}).filter(isCoupon)) {
       const parsed = OfferSchema.safeParse(raw);
       if (!parsed.success) throw new ApiChangedError("coupons");
-      const known = byId.get(parsed.data.offerId);
-      if (known) known.productIds.push(productId);
-      else byId.set(parsed.data.offerId, couponFrom(parsed.data, productId));
+      const coupon: Coupon = byId.get(parsed.data.offerId) ?? couponFrom(parsed.data, productId);
+      if (!coupon.productIds.includes(productId)) coupon.productIds.push(productId);
+      byId.set(coupon.id, coupon);
     }
   }
   return [...byId.values()];

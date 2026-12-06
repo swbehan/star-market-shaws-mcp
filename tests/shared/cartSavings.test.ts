@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cartFromReply } from "@smsmcp/shared";
+import { ApiChangedError, cartFromReply } from "@smsmcp/shared";
 import { fixture } from "../fakes/fixtures";
 
 const reply = (name: string) => fixture(name).response as Record<string, unknown>;
@@ -53,5 +53,26 @@ describe("cartFromReply savings", () => {
     expect(cartFromReply(changed, "starmarket").lines[0]?.savings).toEqual([
       { couponId: "1", kind: "coupon", text: "", amount: 1, clipped: true },
     ]);
+  });
+
+  const withItem = (change: Record<string, unknown>, drop: string[] = []) => {
+    const raw = reply("cart-coupons") as { carts: { cartItemsList: Record<string, unknown>[] }[] };
+    const item: Record<string, unknown> = { ...raw.carts[0]!.cartItemsList[0], ...change };
+    for (const key of drop) delete item[key];
+    return { ...raw, carts: [{ cartItemsList: [item] }] };
+  };
+
+  it("names the operation when a saving is unreadable", () => {
+    const bad = withItem({ savings: [{ offerId: "1", discountAmount: "abc" }] });
+    expect(() => cartFromReply(bad, "starmarket", "cart-add")).toThrow(
+      new ApiChangedError("cart-add"),
+    );
+  });
+
+  it("refuses an available line with no total", () => {
+    const bad = withItem({}, ["totalPrice"]);
+    expect(() => cartFromReply(bad, "starmarket", "cart-add")).toThrow(
+      new ApiChangedError("cart-add"),
+    );
   });
 });

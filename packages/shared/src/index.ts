@@ -29,6 +29,7 @@ export * from "./parsers/cartReply";
 export * from "./parsers/cartFromReply";
 export * from "./parsers/cartEntries";
 export * from "./parsers/couponProgram";
+export * from "./parsers/dateOf";
 export * from "./parsers/couponsFromGallery";
 export * from "./parsers/couponsFromOffersData";
 export * from "./parsers/cartSavings";
