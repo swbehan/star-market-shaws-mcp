@@ -1,6 +1,6 @@
 {
   "name": "star-market-shaws-mcp-workspace",
-  "description": "Cart-only MCP server for Star Market and Shaw's. Your AI fills the cart, you check out.",
+  "description": "Cart-only MCP server for Star Market (Shaw's planned). Claude fills your cart; you check out.",
   "license": "MIT",
   "type": "module",
   "engines": {
