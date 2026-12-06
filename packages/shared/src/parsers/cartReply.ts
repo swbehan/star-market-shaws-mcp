@@ -39,11 +39,15 @@ const RefusalSchema = z.object({ errors: z.array(z.unknown()).min(1) });
 /** Digit runs, emails, tokens and UUIDs could be account data, so such a reason is never passed on. */
 export const MAY_HOLD_ACCOUNT_DATA = /\d{4,}|@|eyJ|[0-9a-f]{8}-[0-9a-f]{4}/i;
 
-function reasonOf(error: unknown): string {
-  const message = (error as { message?: unknown } | null)?.message;
+/** A store's refusal text that is safe to pass on, or "no reason given". */
+export function safeReason(message: unknown): string {
   if (typeof message !== "string" || !message.trim()) return "no reason given";
   if (MAY_HOLD_ACCOUNT_DATA.test(message)) return "no reason given";
   return message.slice(0, 200);
+}
+
+function reasonOf(error: unknown): string {
+  return safeReason((error as { message?: unknown } | null)?.message);
 }
 
 /** The store's refusal in a reply body, whatever else the body holds or lacks. */

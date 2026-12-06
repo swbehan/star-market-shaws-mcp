@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   BannerRegistry,
   CartSchema,
+  CouponsOperation,
   GetCartOperation,
   OperationRegistry,
   ProductOperation,
@@ -14,6 +15,7 @@ import { AccountContextLoader } from "../../packages/extension/src/content/Accou
 import { ContentMain } from "../../packages/extension/src/content/ContentMain";
 import { ContentRuntime } from "../../packages/extension/src/content/ContentRuntime";
 import { RateLimiter } from "../../packages/extension/src/content/RateLimiter";
+import { FAKE_COUPON_CLIENT } from "../fakes/accountContext";
 import { FakePageFetcher, LOGGED_IN_USERINFO, USERINFO_PATH } from "../fakes/FakePageFetcher";
 import { fixture } from "../fakes/fixtures";
 
@@ -25,14 +27,17 @@ function contentMain(
   searchBody: unknown = {},
 ) {
   const fetcher = new FakePageFetcher(replies);
-  const runtime = new ContentRuntime(fetcher, async () => searchBody);
+  const runtime = new ContentRuntime(fetcher, async () => searchBody, new RateLimiter(0));
   return new ContentMain({
     operations: new OperationRegistry([
       new ProductOperation(guard),
       new SearchOperation(guard),
       new GetCartOperation(guard),
+      new CouponsOperation(guard),
     ]),
-    contexts: new AccountContextLoader(fetcher, banners, "www.starmarket.com"),
+    contexts: new AccountContextLoader(fetcher, banners, "www.starmarket.com", async () => ({
+      ...FAKE_COUPON_CLIENT,
+    })),
     runtime,
     limiter: new RateLimiter(0),
     storeLocation: () => ({ town: "Exampletown" }),
@@ -55,6 +60,20 @@ describe("ContentMain", () => {
     expect(reply.ok).toBe(true);
     if (reply.ok) expect(CartSchema.parse(reply.data).lines).toHaveLength(2);
     for (const secret of ["555-000-1111", "99999", "eyJfake.token.value"])
+      expect(JSON.stringify(reply)).not.toContain(secret);
+  });
+
+  it("lists coupons and returns no account details or coupon client", async () => {
+    const main = contentMain({
+      ...loggedIn,
+      "/abs/pub/xapi/offers/companiongalleryoffer": {
+        status: 200,
+        body: fixture("coupons-gallery").response,
+      },
+    });
+    const reply = await main.handle({ id: "10", operation: "coupons", params: {} });
+    expect(reply.ok && Array.isArray(reply.data) && reply.data.length).toBe(10);
+    for (const secret of ["555-000-1111", "eyJfake", ...Object.values(FAKE_COUPON_CLIENT)])
       expect(JSON.stringify(reply)).not.toContain(secret);
   });
 

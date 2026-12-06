@@ -11,6 +11,9 @@ export const OperationNameSchema = z.enum([
   "cart-add",
   "cart-update",
   "cart-remove",
+  "coupons",
+  "product-coupons",
+  "clip",
 ]);
 export type OperationName = z.infer<typeof OperationNameSchema>;
 

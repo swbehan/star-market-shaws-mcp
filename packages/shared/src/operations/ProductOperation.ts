@@ -5,6 +5,7 @@ import { InvalidInputError } from "../errors/InvalidInputError";
 import { CatalogResponseSchema, OffersDataSchema, productsFrom } from "../parsers/catalogResponse";
 import type { AccountContext } from "./AccountContext";
 import { DirectOperation } from "./DirectOperation";
+import { PRODUCT_SUBSCRIPTION_KEY } from "./productSubscriptionKey";
 import type { SiteRequest } from "./SiteRequest";
 
 const ParamsSchema = z.strictObject({
@@ -15,8 +16,6 @@ type Params = z.infer<typeof ParamsSchema>;
 const ReplySchema = z.object({
   catalog: z.object({ response: CatalogResponseSchema.extend({ offersData: OffersDataSchema }) }),
 });
-
-const SUBSCRIPTION_KEY = "6c21edb7bcda4f0e918348db16147431";
 
 export class ProductOperation extends DirectOperation<Params, Product> {
   readonly name = "product";
@@ -33,7 +32,11 @@ export class ProductOperation extends DirectOperation<Params, Product> {
     Object.entries({ ...query, includeOffer: "true", pgm: "abs", guest: "false" }).forEach(
       ([k, v]) => url.searchParams.set(k, v),
     );
-    return { method: "GET", url, headers: { "ocp-apim-subscription-key": SUBSCRIPTION_KEY } };
+    return {
+      method: "GET",
+      url,
+      headers: { "ocp-apim-subscription-key": PRODUCT_SUBSCRIPTION_KEY },
+    };
   }
 
   protected parse(body: unknown, params: Params): Product {
