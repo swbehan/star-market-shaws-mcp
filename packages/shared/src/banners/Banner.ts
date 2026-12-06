@@ -6,5 +6,7 @@ export interface Banner {
   readonly displayName: string;
   readonly host: string;
   readonly homeUrl: string;
+  /** Off means the banner is built but never offered, requested or granted a host permission. */
+  readonly enabled: boolean;
   ownsUrl(url: URL): boolean;
 }

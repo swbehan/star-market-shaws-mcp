@@ -42,8 +42,8 @@ const cases: [StoreMcpError, string][] = [
   [new TabNotReadyError(), "Reload your Star Market tab in Chrome, then try again."],
   [new StoreTimeoutError(), "Star Market didn't answer in time. Try again."],
   [
-    new NoStoreTabError(),
-    "No store tab is open in Chrome. Open starmarket.com or shaws.com, log in, then try again.",
+    new NoStoreTabError(["https://www.starmarket.com/"]),
+    "No Star Market tab is open in Chrome. Open https://www.starmarket.com/, log in, then try again. This version supports Star Market only.",
   ],
 ];
 

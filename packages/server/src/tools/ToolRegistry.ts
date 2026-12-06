@@ -1,10 +1,16 @@
-import { InvalidInputError, ReadOnlyModeError, StoreMcpError } from "@smsmcp/shared";
+import {
+  InvalidInputError,
+  ReadOnlyModeError,
+  StoreMcpError,
+  storeNames,
+  supportedBanners,
+} from "@smsmcp/shared";
 import type { ExtensionBridge } from "../bridge/ExtensionBridge";
 import type { Tool } from "./Tool";
 import type { ToolResult } from "./ToolResult";
 
-/** Used in error messages, since the server can't know which of the two sites the browser uses. */
-export const STORE_NAME = "Star Market/Shaw's";
+/** Used in error messages, since the server can't know which enabled store the browser uses. */
+export const STORE_NAME = storeNames(supportedBanners());
 
 export class ToolRegistry {
   constructor(

@@ -19,7 +19,7 @@ export class StoreTabLocator {
       (a, b) => Number(b.active) - Number(a.active) || b.lastAccessed - a.lastAccessed,
     );
     const best = candidates[0];
-    if (!best) throw new NoStoreTabError();
+    if (!best) throw new NoStoreTabError(this.banners.all().map((banner) => banner.homeUrl));
     return best.id;
   }
 

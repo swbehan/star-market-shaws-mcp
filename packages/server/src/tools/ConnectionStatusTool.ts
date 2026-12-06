@@ -18,7 +18,7 @@ export class ConnectionStatusTool implements Tool<Record<string, never>> {
   readonly name = "connection_status";
   readonly writes = false;
   readonly description =
-    "Check that the Chrome extension is connected and the user is logged in to Star Market or Shaw's. Call this first if another tool reports a connection problem.";
+    "Check that the Chrome extension is connected and the user is logged in to Star Market. Call this first if another tool reports a connection problem.";
   readonly input = z.object({});
 
   constructor(

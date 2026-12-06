@@ -40,7 +40,7 @@ const coupon = (over: Partial<Coupon> = {}): Coupon => ({
 describe("estimate_order", () => {
   const registry = createToolRegistry({ readOnly: false, added: tempAddedItems().store });
   const reply = (body: unknown) => new FakeBridge({ "product-coupons": async () => body });
-  const changed = new ApiChangedError("product-coupons").userMessage("Star Market/Shaw's");
+  const changed = new ApiChangedError("product-coupons").userMessage("Star Market");
   const input = { items: [{ product_id: "1", quantity: 2 }] };
 
   it("asks the store, then estimates", async () => {

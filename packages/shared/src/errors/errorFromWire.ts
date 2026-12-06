@@ -20,7 +20,7 @@ const FACTORIES: Record<string, (detail: string) => StoreMcpError> = {
   "invalid-input": (detail) => new InvalidInputError(detail),
   "tab-not-ready": () => new TabNotReadyError(),
   "store-timeout": () => new StoreTimeoutError(),
-  "no-store-tab": () => new NoStoreTabError(),
+  "no-store-tab": (detail) => new NoStoreTabError(detail.split(" ").filter(Boolean)),
   "cart-rejected": (detail) => new CartRejectedError(detail),
   "read-only": () => new ReadOnlyModeError(),
 };

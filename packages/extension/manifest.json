@@ -1,24 +1,24 @@
 {
   "manifest_version": 3,
-  "name": "Star Market & Shaw's for Claude",
+  "name": "Star Market for Claude",
   "version": "0.1.0",
-  "description": "Lets Claude Code search Star Market and Shaw's and fill your cart. It can't check out.",
+  "description": "Lets Claude Code search Star Market and fill your cart. It can't check out.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArAfsIqLDZhqh49wts/xN3adaa5Y5BheD8xDz1lKsh0mpSxNd0Ks0M5z25vT7ybNLIz8m7eNq/tns4ZV0o3wsBdiG23WhBqbUaQ+/pKBSqY+JFPbDiKl7guPtef3dhs8LgRRvla+SP3r5/xlJ2DQRO0ziTaKr13bhrTeMI0cuZ9PxnFKqN5xZM6uzsLb9iq/xTsmR1xka1KQOcXYoC9DA5qO2NSS6/gmuBX+qtUHNcmhS3FWehELQ5TQNDuO5EwM3jCh7gVrHkVPoLjzIuq/nPxL+fFrcOumOOVqXMZYDGzzij4ZAMXnzzhYIXfAVbK1wdw01KoBv2XkL94IGanJ8YwIDAQAB",
   "permissions": ["alarms"],
-  "host_permissions": ["https://www.starmarket.com/*", "https://www.shaws.com/*"],
+  "host_permissions": ["https://www.starmarket.com/*"],
   "background": { "service_worker": "background.js", "type": "module" },
   "content_scripts": [
     {
-      "matches": ["https://www.starmarket.com/*", "https://www.shaws.com/*"],
+      "matches": ["https://www.starmarket.com/*"],
       "js": ["page.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["https://www.starmarket.com/*", "https://www.shaws.com/*"],
+      "matches": ["https://www.starmarket.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }
   ],
-  "action": { "default_popup": "popup.html", "default_title": "Star Market & Shaw's for Claude" }
+  "action": { "default_popup": "popup.html", "default_title": "Star Market for Claude" }
 }
